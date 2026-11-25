@@ -490,6 +490,12 @@ $("zoom-pct").onclick = () => setZoom(1);
   window.__pinching = () => multi;
 }
 
+/* The day on THIS device, as the date box wants it (YYYY-MM-DD). Never toISOString():
+   that is the UTC day, and from 7 PM Eastern (8 PM in summer) it offered tomorrow (card #548). */
+function localDay(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
 function onPageTap(ev, wrap) {
   if (!mode || ev.target.closest(".placed")) return;
   if (window.__pinching && window.__pinching()) return;   // a finger of a pinch lifting, however slowly
@@ -498,7 +504,7 @@ function onPageTap(ev, wrap) {
   pendingTap = { page: +wrap.dataset.page, x: ev.clientX - r.left, y: ev.clientY - r.top, wrap };
   if (mode === "sign") openPad("place");
   else if (mode === "text") { $("text-input").value = ""; $("textbox").style.display = "flex"; $("text-input").focus(); }
-  else if (mode === "date") { $("date-input").value = new Date().toISOString().slice(0, 10); $("datebox").style.display = "flex"; }
+  else if (mode === "date") { $("date-input").value = localDay(new Date()); $("datebox").style.display = "flex"; }
   else placeStamp(mode.slice(6));
 }
 
