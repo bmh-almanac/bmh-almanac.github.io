@@ -8155,7 +8155,7 @@ function finNutList(m0){
     <div class="cap">the nut — every bill recorded for ${mon}</div>${skippedHtml}</div>`;
   const owed = ps.owed;
   return `<div class="nut">
-    <div class="cap">the nut — ${open.length} due in ${mon} · ${money(owed)} open · drag a bill over as you pay it</div>
+    <div class="cap">the nut — ${open.length} due in ${mon} · ${money(owed)} open · tap a bill as you pay it, or drag it over</div>
     ${open.map(x => {
       const can = !!(x.bill_type && x.bill_id);
       return `<div class="bill${x.state === "unmarked" ? " late" : ""}${can ? "" : " inert"}"
@@ -13246,6 +13246,19 @@ function wireFin(){
       ev.dataTransfer.setData("text/plain", FIN.drag);
     });
     c.addEventListener("dragend", () => { c.classList.remove("dragging"); FIN.drag = null; });
+    /* THE CARD ANSWERS A TAP (card #552). The drag was its only door, so a
+       drag that would not land left a paid bill with no way into MONTHLY.
+       Tap or right-click: the same write as the drop. A real drag suppresses
+       the click, so the two never collide; the skip button keeps its own tap. */
+    const route = ev => {
+      if(ev.target.closest(".skipb")) return;
+      ev.preventDefault();
+      ev.stopPropagation();                        // the menu must outlive this click
+      openBill(ev, c.dataset.bt, c.dataset.bid,
+               (c.querySelector("span") || {}).textContent, (c.querySelector("b") || {}).textContent);
+    };
+    c.addEventListener("click", route);
+    c.addEventListener("contextmenu", route);
   });
   /* not taken this month / undo (card #462) — one bill, one cycle, his word */
   R.querySelectorAll(".nut .skipb").forEach(b => b.addEventListener("click", async ev => {
@@ -13446,6 +13459,31 @@ async function openCat(ev, t, opts = {}){
    own date (cross-month — an Aug-2 fuel stop usually belongs to a July load),
    then the accounted mark and its undo. Every action is a producer write and
    refuses in the spine's words when the ruling excludes it. */
+/* A BILL CARD'S MENU (card #552) — Bryan, 2026-11-28: "just need a way to
+   move items to monthly once they are paid". One line: paid by his hand, the
+   exact write a drop on MONTHLY makes (payMonthlyByHand), so a bill with no
+   bank row yet can be recorded without a drag — on the Fold, in a narrow
+   window, or with a mouse that will not let go. */
+function openBill(ev, bill_type, bill_id, title, amount){
+  closeMove();
+  const m = document.createElement("div");
+  m.className = "movemenu";
+  m.innerHTML = `<div class="mh">${esc(title || "this bill")}${amount ? " · " + esc(amount) : ""}
+      <span>a bill on the nut</span></div>
+    <button class="mi monthly" data-act="paid">PAID — record it in MONTHLY<i>by your hand · its bank row attaches when it lands</i></button>
+    <button class="mi off" data-act="x">never mind</button>`;
+  document.body.appendChild(m);
+  MOVEMENU = m;
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(6, Math.min(ev.clientX, innerWidth - w - 6)) + "px";
+  m.style.top = Math.max(6, Math.min(ev.clientY, innerHeight - h - 6)) + "px";
+  m.querySelectorAll(".mi").forEach(b => b.addEventListener("click", () => {
+    closeMove();
+    if(b.dataset.act === "paid")
+      payMonthlyByHand(bill_type, bill_id, $("room").querySelector('.lane[data-row="monthly"]'));
+  }));
+}
+
 async function openAcct(ev, t){
   closeMove();
   const m = document.createElement("div");
