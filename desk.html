@@ -8158,13 +8158,16 @@ function finNutList(m0){
     <div class="cap">the nut — ${open.length} due in ${mon} · ${money(owed)} open · tap a bill as you pay it, or drag it over</div>
     ${open.map(x => {
       const can = !!(x.bill_type && x.bill_id);
+      /* NOT TAKEN THIS MONTH LIVES IN THE CARD'S MENU (card #555). It sat
+         here, mid-card, and wrote on one tap: on 2026-11-28 he hit it by
+         accident twice and two paid bills read "not taken". The card's face
+         now carries no button at all; data-cyc hands the menu the cycle. */
       return `<div class="bill${x.state === "unmarked" ? " late" : ""}${can ? "" : " inert"}"
-       ${can ? `draggable="true" data-bt="${esc(x.bill_type)}" data-bid="${esc(x.bill_id)}"` : ""}
+       ${can ? `draggable="true" data-bt="${esc(x.bill_type)}" data-bid="${esc(x.bill_id)}" data-cyc="${esc(x.cycle_key || "")}"` : ""}
        title="${esc(x.sub || "")}">
       <span>${esc(x.title)}</span>
       <em>${x.state === "unmarked" ? "date passed — unmarked"
-           : x.state === "today" ? "today" : esc(x.sub || "due")}${
-           can && x.cycle_key ? " · " + skipBtn(x, true) : ""}</em>
+           : x.state === "today" ? "today" : esc(x.sub || "due")}</em>
       <b>${x.amount == null ? "——" : money(x.amount)}</b></div>`;}).join("")}
     ${skippedHtml}
   </div>`;
@@ -13255,28 +13258,18 @@ function wireFin(){
       ev.preventDefault();
       ev.stopPropagation();                        // the menu must outlive this click
       openBill(ev, c.dataset.bt, c.dataset.bid,
-               (c.querySelector("span") || {}).textContent, (c.querySelector("b") || {}).textContent);
+               (c.querySelector("span") || {}).textContent, (c.querySelector("b") || {}).textContent,
+               c.dataset.cyc);
     };
     c.addEventListener("click", route);
     c.addEventListener("contextmenu", route);
   });
-  /* not taken this month / undo (card #462) — one bill, one cycle, his word */
-  R.querySelectorAll(".nut .skipb").forEach(b => b.addEventListener("click", async ev => {
+  /* undo a "not taken this month" (card #462) — one bill, one cycle, his word.
+     The mark itself is made from the bill card's menu (card #555); both go
+     through skipBill, the one writer. */
+  R.querySelectorAll(".nut .skipb").forEach(b => b.addEventListener("click", ev => {
     ev.stopPropagation();
-    const on = b.dataset.skip === "1";
-    b.disabled = true;
-    try{
-      const r = await fetch(url("/api/fin/skip"), {method:"POST",
-        headers:{...hdr(), "Content-Type":"application/json"},
-        body: JSON.stringify({bill_type: b.dataset.bt, bill_id: b.dataset.bid,
-                              cycle_key: b.dataset.cyc, on})});
-      const out = await r.json().catch(() => ({}));
-      if(!r.ok){ b.disabled = false; finSay(out.error || `the spine refused (${r.status}) — nothing was written`, true); return; }
-      try{ State.standings = await grab("/api/standings"); }catch(_){}
-      renderRoom();
-      finSay(on ? `${out.name || "bill"} — not taken this month; off the nut's open list, back next month`
-                : `${out.name || "bill"} is open again for this month`, false);
-    }catch(e){ b.disabled = false; finSay("the spine did not answer — nothing was written: " + (e.message||e), true); }
+    skipBill(b.dataset.bt, b.dataset.bid, b.dataset.cyc, b.dataset.skip === "1", b);
   }));
   R.querySelectorAll(".lane").forEach(z => {
     z.addEventListener("dragover", ev => { ev.preventDefault(); z.classList.add("over"); });
@@ -13463,14 +13456,18 @@ async function openCat(ev, t, opts = {}){
    move items to monthly once they are paid". One line: paid by his hand, the
    exact write a drop on MONTHLY makes (payMonthlyByHand), so a bill with no
    bank row yet can be recorded without a drag — on the Fold, in a narrow
-   window, or with a mouse that will not let go. */
-function openBill(ev, bill_type, bill_id, title, amount){
+   window, or with a mouse that will not let go.
+   NOT TAKEN THIS MONTH is the menu's second line (card #555): it left the
+   card's face, where one stray tap wrote it. Two deliberate taps now, with
+   the bill and its amount named above the line. No cycle, no line. */
+function openBill(ev, bill_type, bill_id, title, amount, cycle_key){
   closeMove();
   const m = document.createElement("div");
   m.className = "movemenu";
   m.innerHTML = `<div class="mh">${esc(title || "this bill")}${amount ? " · " + esc(amount) : ""}
       <span>a bill on the nut</span></div>
     <button class="mi monthly" data-act="paid">PAID — record it in MONTHLY<i>by your hand · its bank row attaches when it lands</i></button>
+    ${cycle_key ? `<button class="mi" data-act="skip">NOT TAKEN THIS MONTH<i>the payee took nothing · off the open list, back next month · undo stays on the card</i></button>` : ""}
     <button class="mi off" data-act="x">never mind</button>`;
   document.body.appendChild(m);
   MOVEMENU = m;
@@ -13481,7 +13478,27 @@ function openBill(ev, bill_type, bill_id, title, amount){
     closeMove();
     if(b.dataset.act === "paid")
       payMonthlyByHand(bill_type, bill_id, $("room").querySelector('.lane[data-row="monthly"]'));
+    else if(b.dataset.act === "skip")
+      skipBill(bill_type, bill_id, cycle_key, true);
   }));
+}
+
+/* NOT TAKEN THIS MONTH and its UNDO — one writer (cards #462, #555). `on`
+   true marks the cycle skipped, false opens it again; a refusal is said in
+   the spine's own words and nothing is written. */
+async function skipBill(bill_type, bill_id, cycle_key, on, btn){
+  if(btn) btn.disabled = true;
+  try{
+    const r = await fetch(url("/api/fin/skip"), {method:"POST",
+      headers:{...hdr(), "Content-Type":"application/json"},
+      body: JSON.stringify({bill_type, bill_id, cycle_key, on})});
+    const out = await r.json().catch(() => ({}));
+    if(!r.ok){ if(btn) btn.disabled = false; finSay(out.error || `the spine refused (${r.status}) — nothing was written`, true); return; }
+    try{ State.standings = await grab("/api/standings"); }catch(_){}
+    renderRoom();
+    finSay(on ? `${out.name || "bill"} — not taken this month; off the nut's open list, back next month`
+              : `${out.name || "bill"} is open again for this month`, false);
+  }catch(e){ if(btn) btn.disabled = false; finSay("the spine did not answer — nothing was written: " + (e.message||e), true); }
 }
 
 async function openAcct(ev, t){
