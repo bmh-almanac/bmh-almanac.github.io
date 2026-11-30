@@ -12867,8 +12867,13 @@ function wireCards(){
    anything else to leave the button as it set itself (CLOSED, RECORDED).
    holdToAct, not wireHold — the money room's tab once owned wireHold (its
    drag-to-read stones, retired for THE GRADE, card #463); keep the name free. */
+/* When a touch or pen last lifted, ONE time for every hold on the page, not
+   one per button (#553): a touch's late mousedown lands on whatever is under
+   the finger by then, and that can be another hold (the RULE bar opens its
+   sheet, and the sheet's HOLD TO RECORD sits under the same finger). */
+let holdLift = -Infinity;
 function holdToAct(btn, o, onHeld, signal){
-  let t = 0, anim = null;
+  let t = 0, anim = null, holding = false;
   const r2 = btn.querySelector(".r2"), cc = btn.querySelector(".cc");
   const rest = () => { btn.disabled = false; cc.textContent = o.idle;
     r2.getAnimations().forEach(a => a.cancel()); r2.style.transform = "scaleX(0)"; };
@@ -12877,14 +12882,25 @@ function holdToAct(btn, o, onHeld, signal){
      hold — its listeners, its timer and its fill — with everything else */
   const ls = signal ? { signal } : undefined;
   if(signal) signal.addEventListener("abort", () => { clearTimeout(t); if(anim) anim.cancel(); }, { once:true });
-  btn.addEventListener("pointerdown", e => {
-    e.preventDefault(); e.stopPropagation();
+  /* TWO DOORS, ONE PRESS (#553). While macOS reads another mouse button as
+     held (the right one, all morning on 11-28), the browser sends a left
+     press as a move: no pointerdown, no pointerup, only mousedown and
+     mouseup. So a left mousedown starts the hold too, unless a hold is
+     already running (its pointerdown started this press), and unless a
+     touch or pen lifted under a second ago: the mousedown, mouseup and
+     click a touch sends after the finger lifts are that touch's own.
+     'holding' says a press is being held. It is a flag, not the words: a
+     page hidden mid-press leaves the words reading HOLDING with no hold
+     behind them, and that must not shut the door on his next press. */
+  const start = () => {
     if(btn.disabled || document.visibilityState !== "visible") return;
+    holding = true;
     cc.textContent = "HOLDING";
     anim = r2.animate({transform:["scaleX(0)","scaleX(1)"]},
       {duration:640, easing:"cubic-bezier(.22,.61,.36,1)", fill:"forwards"});
     const t0 = performance.now();
     t = setTimeout(async () => {
+      holding = false;                          // the press is over as a hold, whatever comes next
       if(performance.now() - t0 < 620) return;
       if(document.visibilityState !== "visible") return;
       btn.disabled = true; cc.textContent = o.busy;
@@ -12893,9 +12909,18 @@ function holdToAct(btn, o, onHeld, signal){
       catch(err){ toast(o.refused + " — " + (err.message || err)); }
       if(!took) rest();
     }, 640);
+  };
+  btn.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); start(); }, ls);
+  btn.addEventListener("mousedown", e => {
+    if(e.button !== 0) return;                  // the right button keeps its own menu
+    e.preventDefault(); e.stopPropagation();
+    if(holding || performance.now() - holdLift < 1000) return;
+    start();
   }, ls);
-  ["pointerup","pointerleave","pointercancel"].forEach(ev => btn.addEventListener(ev, e => {
-    clearTimeout(t); if(anim) anim.cancel();
+  ["pointerup","pointerleave","pointercancel","mouseup","mouseleave"].forEach(ev => btn.addEventListener(ev, e => {
+    if(e.type === "mouseup" && e.button !== 0) return;
+    if(e.type.startsWith("pointer") && e.pointerType !== "mouse") holdLift = performance.now();
+    holding = false; clearTimeout(t); if(anim) anim.cancel();
     /* a CANCEL is the browser taking the gesture for a scroll, not his
        release — panning past a RULE bar must not toast a refusal at him */
     if(cc.textContent === "HOLDING"){ rest(); if(e.type !== "pointercancel") toast(o.released); }
