@@ -582,6 +582,7 @@ const S = {
   peaks: new Map(),       // msg id -> [0..1] buckets (this glass's tape memory)
   rec: null,              // {stream, ctx, proc, analyser, chunks, t0, key}
   vuRaf: 0, holdT: 0,
+  away: 0, sending: false, opening: false, arriving: 0, unspoken: 0,   // card #567: a talk that holds while he is in another app
   /* ATLAS IS THE LANDING (his ask 2026-09-14: "where is the central place to go
      to access/interact this intelligence"). The dial had five equal positions
      and defaulted to `analysis`, so the answer to "where do I go" was "choose
@@ -595,6 +596,24 @@ const S = {
   stream: null,           // the atlas turn's AbortController while its stream is open
   atlas: null,            // GET /api/atlas — armed / seat
 };
+
+/* ON THE AIR (card #567, his ask 2026-12-01: "stay alive in the background, the
+   way phone calls ... keep running"). The page used to speak only while it was
+   the thing on his screen, and leaving it killed the talk. A talk he opened
+   himself now stays on the air behind another app for RESUME_MS: the answer he
+   asked for is still followed and still spoken, and the mic comes back when he
+   does (wireTalk). With no talk on, the old law stands: a hidden page says
+   nothing.
+   Ten minutes is my number, not his: long enough for a look at the map or a
+   phone call, short enough that the app reopened an hour later does not open a
+   mic nobody asked for. His feel rules it. */
+const RESUME_MS = 10 * 60 * 1000;
+/* S.away is stamped by wireTalk's listener, which runs AFTER the page-level one
+   below. For that one moment a talk that is on reads as just left: on the air. */
+function onAir(){
+  if(document.visibilityState === "visible") return true;
+  return !!S.loop && Date.now() - (S.away || Date.now()) < RESUME_MS;
+}
 
 /* ══ the mode selector — one set, three voices (card #131) ══ */
 /* The seat's name — his ruling 2026-10-03: "Goose", the RIO in the back seat who
@@ -1373,7 +1392,7 @@ function wordTimes(el, dur){
 }
 /* sentence clips (card #224): the voice starts on the first finished sentence
    while ATLAS is still generating — buddy's signature moment. Gated like an
-   arrival (visible, not muted); a tune, a pagehide or a new turn stops them;
+   arrival (on the air — visible, or a live talk, card #567 — and not muted); a tune, a pagehide or a new turn stops them;
    the ▶ replay is the full WAV cut at the end, never both at once. */
 const CLIPS = { q: [], busy: false, gen: 0, audio: null, played: 0, dropped: 0, sayId: null, closed: true, voicedFinal: null, tag: "ATL" };
 function stopClips(){
@@ -1381,7 +1400,7 @@ function stopClips(){
   if(CLIPS.audio){ try{ CLIPS.audio.pause(); }catch(e){} CLIPS.audio = null; }
 }
 function queueClip(sayId, n){
-  if(muted() || document.visibilityState !== "visible"){ CLIPS.dropped++; return; }
+  if(muted() || !onAir()){ CLIPS.dropped++; return; }
   CLIPS.q.push({ sayId, n });
   if(!CLIPS.busy) playClips();
 }
@@ -1406,7 +1425,7 @@ async function playClips(){
       await new Promise(res => {
         a.addEventListener("ended", res, { once:true });
         a.addEventListener("error", res, { once:true });
-        a.play().catch(res);
+        a.play().catch(e => { noteRefused(e); res(); });
       });
       if(gen === CLIPS.gen) CLIPS.played++;
     }catch(e){ CLIPS.dropped++; }
@@ -1465,6 +1484,7 @@ async function hearRow(m, el, isArrival){
   if(muted()){ settleRow(m, el, a); S.reopenMic?.(); return; }
   try{ await a.play(); }catch(e){
     /* autoplay refused (no gesture yet) — the row stands, ▶ is the door */
+    noteRefused(e);
     if(gen === S.gen){ stopPlayback(); markDone(el); }
     S.reopenMic?.(); return;
   }
@@ -1500,6 +1520,25 @@ async function hearRow(m, el, isArrival){
       S.reopenMic?.();                    // the loop: his mic again
     }, 240));
   }, { once:true });
+}
+/* an arrival's voice, counted from the moment it is asked for until it is
+   playing or given up — so a mic that comes back (card #567) never opens into
+   a voice that is still on its way */
+function arrive(m, el){
+  S.arriving++;
+  return hearRow(m, el, true).finally(() => { S.arriving--; });
+}
+/* a voice the phone would not start behind another app is said, not swallowed:
+   his return tells him it is on the glass (card #567) */
+function noteRefused(e){
+  if(e && e.name === "AbortError") return;        // our own stop, not the phone's no
+  if(document.visibilityState !== "visible") S.unspoken++;
+}
+/* is a turn still in the air? — his words being read, the answer being
+   written, or its voice being fetched or spoken */
+function answering(){
+  return !!(S.sending || S.waiting || S.stream || S.arriving || CLIPS.busy || CLIPS.q.length ||
+            (S.audio && !S.audio.paused));
 }
 function markDone(el){ el.classList.add("done"); el.querySelectorAll(".w").forEach(w => { w.classList.add("lit"); w.classList.remove("now"); }); }
 async function settleRow(m, el, a){
@@ -1602,7 +1641,7 @@ function follow(){
   if(Date.now() - S.waiting.t0 > 360000){ clearWait(); return; }   // 6-min cap
   S.waiting.followT = setTimeout(async () => {
     if(!S.waiting) return;
-    if(document.visibilityState !== "visible"){ follow(); return } // clock keeps true time
+    if(!onAir()){ follow(); return } // clock keeps true time; a live talk is still followed behind another app (card #567)
     try{
       const d = await grab(`/api/threads/${S.run}/messages`);
       const known = new Set(S.msgs.map(m => m.id));
@@ -1623,8 +1662,8 @@ function follow(){
           markDone(el); S.reopenMic?.(); afterglow(sayId);
         }else if(landed.kind === "answer" && el && CLIPS.played > 0 && CLIPS.sayId === sayId){
           markDone(el); S.reopenMic?.(); primePeaks(landed).catch?.(() => {});   // the clips already spoke this one
-        }else if(landed.kind === "answer" && el && document.visibilityState === "visible"){
-          hearRow(landed, el, true).then(() => primePeaks(landed));  // THE BREAK
+        }else if(landed.kind === "answer" && el && onAir()){
+          arrive(landed, el).then(() => primePeaks(landed));  // THE BREAK
           /* a PREPPED pad still files its pin? chips — now AFTER the voice cut
              and the distiller, 10-40s out — so it keeps looking longer (card #405) */
           if(landed.mode === "brainstorm") afterglow(sayId, 7);
@@ -1833,8 +1872,8 @@ async function readAtlasStream(r, body, ctrl, onMeta, mode = "atlas"){
           primePeaks(m).catch?.(() => {});
         };
         settle();
-      }else if(el && document.visibilityState === "visible"){
-        hearRow(m, el, true).then(() => primePeaks(m));  // THE BREAK
+      }else if(el && onAir()){
+        arrive(m, el).then(() => primePeaks(m));  // THE BREAK
       }
       await refill();      // tool rows or chips this glass missed land now, not at the next tune
       loadRuns();
@@ -2018,21 +2057,27 @@ function wireTalk(){
     S.rec = null;
   };
   function endLoop(msg){
-    S.loop = false; S.emptyTakes = 0;
+    S.loop = false; S.emptyTakes = 0; S.away = 0;
     stopTracks(); cap("TALK");
     if(msg) toast(msg);
   }
   async function startTake(){
-    if(S.rec || document.visibilityState !== "visible" || !S.loop) return;
+    if(S.rec || S.opening || !S.loop) return;
+    /* behind another app the phone gives a web page no dependable mic: the
+       talk holds, and his return opens it (card #567) */
+    if(document.visibilityState !== "visible") return;
     let stream;
+    S.opening = true;   // one mic at a time (card #567): his return and the end of a voice can both ask
     try{
       stream = await navigator.mediaDevices.getUserMedia({ audio: {
         channelCount:1, echoCancellation:true, noiseSuppression:true } });
     }catch(err){
+      S.opening = false;
       endLoop("the mic refused — the keyboard mic is the floor that never breaks");
       thud(); return;
     }
-    if(!S.loop){ stream.getTracks().forEach(t => t.stop()); return; }  // muted while asking
+    S.opening = false;
+    if(!S.loop || document.visibilityState !== "visible"){ stream.getTracks().forEach(t => t.stop()); return; }  // muted, or gone, while asking
     const ctx = new (window.AudioContext||window.webkitAudioContext)();
     const src = ctx.createMediaStreamSource(stream);
     const proc = ctx.createScriptProcessor(4096, 1, 1);
@@ -2098,6 +2143,7 @@ function wireTalk(){
     dv.setUint16(34,16,true); ws(36,"data"); dv.setUint32(40, pcm.length*2, true);
     new Int16Array(wav, 44).set(pcm);
     cap("READING…");
+    S.sending = true;
     try{
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 30000);
@@ -2116,6 +2162,7 @@ function wireTalk(){
         : (err.message || String(err)));
       if(S.loop){ cap("LISTENING · TAP = MUTE"); startTake(); return; }
     }finally{
+      S.sending = false;
       if(!S.rec) cap(S.loop ? "MIC CLOSED · ANSWER COMING" : "TALK");
     }
   }
@@ -2132,12 +2179,46 @@ function wireTalk(){
       stopPlayback(); endLoop("quiet — tap TALK to open the mic again"); return; }
     if(S.loop){ endLoop("mic closed — the answer still lands in the run"); return; }
     if(!S.run){ toast("tune to a channel first — the log is the ☰, top right"); return; }
-    S.loop = true; S.emptyTakes = 0;
+    S.loop = true; S.emptyTakes = 0; S.away = 0;
     startTake();
   });
+  /* A TALK HOLDS WHEN HE LEAVES THE APP (card #567, his ask 2026-12-01).
+     Hidden used to be abort: the loop died, the answer was cut off, and he
+     came back to a dead channel. What a web page can keep, it now keeps:
+       · the mic still CLOSES the moment the page is hidden. A call taking the
+         screen must still kill it, and the phone gives a web page no
+         dependable mic behind another app anyway (cut within seconds to a
+         minute). What he had already said is SENT, not thrown away.
+       · the answer keeps coming and keeps SPEAKING (onAir).
+       · the loop stays on with no mic, and the mic reopens by itself when he
+         comes back inside RESUME_MS. Past that he has moved on: the talk
+         closes in words and TALK starts the next one.
+     It cannot LISTEN behind another app, and nothing here outlives the app
+     being closed: a web page cannot do either. */
   document.addEventListener("visibilitychange", () => {
-    /* hidden = abort: a call taking the screen kills the mic and the loop */
-    if(document.hidden && (S.rec || S.loop)) endLoop(null);
+    if(document.hidden){
+      if(!S.loop) return;
+      if(!S.away) S.away = Date.now();
+      if(S.rec){ if(S.rec.spoke) finishTake("left"); else stopTracks(); }
+      return;
+    }
+    const away = S.away; S.away = 0;
+    if(S.unspoken){
+      S.unspoken = 0;
+      toast("the answer could not speak behind the other app — it is on the glass, ▶ plays it");
+    }
+    if(!S.loop || !away) return;
+    if(Date.now() - away > RESUME_MS){
+      endLoop("the talk closed while you were away — tap TALK to open the mic"); return; }
+    if(S.rec) return;
+    /* a voice the phone PAUSED behind the other app (the map spoke, a call came)
+       never ends by itself: let it go, or the mic would wait on it for good */
+    if(CLIPS.audio && CLIPS.audio.paused && !CLIPS.audio.ended) stopClips();
+    if(S.audio && S.audio.paused && !S.audio.ended) stopPlayback();
+    /* a turn still in the air reopens the mic itself when its voice ends */
+    if(answering()){ cap("MIC CLOSED · ANSWER COMING"); return; }
+    S.emptyTakes = 0;
+    startTake();
   });
   addEventListener("pagehide", () => endLoop(null));
   S.reopenMic = () => {   // the loop's turn-taking: the answer finished — his mic again
@@ -2257,7 +2338,7 @@ async function boot(){
 }
 document.addEventListener("visibilitychange", () => {
   if(document.hidden){
-    if(S.audio) S.audio.pause();     // the light freezes with the voice
+    if(S.audio && !onAir()) S.audio.pause();     // the light freezes with the voice; a live talk keeps speaking (card #567)
     releaseWake();
   }else{
     if(S.waiting) holdWake();

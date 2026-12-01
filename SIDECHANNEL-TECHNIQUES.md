@@ -97,7 +97,7 @@ async function playAnswer(id, textEl){
 }
 ```
 
-**Autoplay law (the three-conditions gate):** the voice speaks unbidden only when (1) the answer just landed, (2) the document is visible, and (3) he is standing on the side-channel surface. Anywhere else, the row renders with a play control and stays silent. `almanac.mute` silences voice too. An answer that lands while hidden is **deferred, not fired** — the voice plays the first time he actually looks (the detent's reveal-deferral law, applied to sound).
+**Autoplay law (the three-conditions gate):** the voice speaks unbidden only when (1) the answer just landed, (2) the document is visible, and (3) he is standing on the side-channel surface. Anywhere else, the row renders with a play control and stays silent. `almanac.mute` silences voice too. An answer that lands while hidden is **deferred, not fired** — the voice plays the first time he actually looks (the detent's reveal-deferral law, applied to sound). **Amended 2026-12-01 (card #567, his ask):** a talk he opened with TALK stays on the air for ten minutes after he leaves the page. The answer he asked for is followed and spoken behind the other app. His mic is closed there, and what he had already said is sent. The mic reopens by itself when he comes back inside those ten minutes. With no talk on, the law stands as written.
 
 ### 1.3 The karaoke reveal — light follows voice, honestly
 
