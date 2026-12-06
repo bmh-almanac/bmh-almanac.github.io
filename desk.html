@@ -2866,6 +2866,405 @@ body.hot .act .h .n{color:var(--hot)}
 /* dark type on the amber/green map pins needs cream once amber runs deep */
 :root.paper .lpin.pfuel2,:root.paper .spin.pfuel{color:#FFF6E2}
 :root.paper .hlStop .pu{color:#FFF6E2}
+/* ══ DEEP FIELD · THE FRAME (card #581; his word 12-05: "this is the one. Build it") ══
+   Every rule below holds ONLY while body.deep is set, and the page never sets it: the sky's
+   renderer does, after its first good frame (ALMANAC_DESK.frame(true)). Without the class
+   today's masthead, field and card render from the rules above, untouched. #deepline and
+   #deepsun are the only new nodes; both are display:none until the class stands.
+   The look is the picked mockup's (DEEP FIELD, 12-05): the masthead on a grid over today's DOM, the
+   storm line still, the worlds on their picked seats, the temperature on its own line under
+   the sky, the canon card as a plate (the canon, the daily minimum on its own row, Q4, the
+   two doors, the version). Daylight under the class is COOL on the home page; rooms keep
+   today's paper. Three things that pulse today hold still here: the storm, the docket pill,
+   and (with the renderer) GLASS's fresh ring. */
+#deepline,#deepsun{display:none}
+body.deep .stage:not(.entered)::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:-1;
+  pointer-events:none;background:linear-gradient(180deg,rgba(4,6,11,.72),rgba(4,6,11,.4) 70%,rgba(4,6,11,0))}
+:root.paper body.deep .stage:not(.entered)::before{background:linear-gradient(180deg,rgba(228,234,243,.8),rgba(228,234,243,0))}
+:root.paper body.deep .sky{background:radial-gradient(1100px 700px at 50% 40%,rgba(246,249,253,.85),transparent 70%),
+  radial-gradient(760px 520px at 14% 76%,rgba(150,170,200,.2),transparent 70%),#E4EAF3}
+:root.paper body.deep.hot .sky{background:radial-gradient(1200px 760px at 50% 30%,rgba(214,88,60,.2),transparent 70%),
+  radial-gradient(760px 520px at 14% 78%,rgba(179,39,26,.12),transparent 70%),#E1E6EF}
+/* the field's own inks: brighter dims for 12 px words (the rooms keep today's) */
+body.deep :is(.bar,.skyalarm,.fieldwrap){--ink:#EEF2F6;--mid:#B9C3CD;--dim:#97A3AF;--etch:#7C8894;--line:rgba(160,180,210,.17)}
+:root.paper body.deep :is(.bar,.skyalarm,.fieldwrap){--glass:rgba(246,249,253,.88);--line:rgba(40,58,90,.22);
+  --ink:#121924;--mid:#323E50;--dim:#4B586B;--etch:#627085}
+/* THE MASTHEAD: today's eleven nodes on a grid (.right steps aside). The pill's words live on
+   #deepline. The version keeps its masthead cell beside the READ stamp on the Fold and the Mac; on a
+   phone it moves to the card's foot, where his thumb reaches it (deepClass; deepFrame puts it back). */
+body.deep .bar{display:grid;align-items:center;max-width:1440px;width:100%;margin:0 auto;transition:none}
+body.deep .bar .right{display:contents}
+body.deep #pill{display:none}
+body.deep .bar .wm{grid-area:wm;font:800 16px/1 var(--mono);letter-spacing:.42em;white-space:nowrap}
+body.deep .bar .d{grid-area:d;min-width:0;font:700 12px/1.2 var(--mono);letter-spacing:.12em;white-space:nowrap}
+body.deep .bar .hand{grid-area:hand;justify-self:start;min-height:44px;gap:8px;padding:0 14px 0 12px;
+  font:800 13px/1 var(--mono);letter-spacing:.1em;background:rgba(var(--key),.08);border-color:rgba(var(--key),.5);animation:none}
+body.deep .bar .hand::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 3px rgba(var(--key),.18),0 0 12px rgba(var(--key),.9)}
+body.deep .bar .hand.unk::before{width:8px;height:8px;background:none;border:1.5px dashed currentColor;box-shadow:none}
+body.deep .bar .hand::after{font-size:12px}
+body.deep .bar .hand.fresh{text-shadow:0 0 10px rgba(var(--key),.8)}
+body.deep .bar :is(#lamp,#skyBtn,#readstamp,#home){min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+body.deep .bar :is(#lamp,#skyBtn,#home){padding:0 12px;border-radius:10px;font-size:12px;letter-spacing:.1em;white-space:nowrap}
+body.deep .bar #lamp{grid-area:lamp} body.deep .bar #skyBtn{grid-area:sky} body.deep .bar #home{grid-area:home}
+body.deep .bar #readstamp{grid-area:stamp;justify-self:end;padding:0 4px;font:700 12px/1.25 var(--mono);letter-spacing:.06em;color:var(--dim)}
+body.deep .bar #readstamp:hover{color:var(--ink)}
+body.deep .bar #readstamp.stale{color:var(--hot)}
+body.deep .bar #shellv{grid-area:ver;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 4px;font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--etch);white-space:nowrap}
+:root.paper body.deep .bar .hand{background:rgba(246,249,253,.72)}
+@media (max-width:599px){
+  body.deep .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"wm wm sky" "d d sky" "hand stamp lamp";
+    gap:2px 6px;padding:4px 10px 2px}
+  body.deep .bar .wm{align-self:end;font-size:15px;letter-spacing:.36em}
+  body.deep .bar .d{align-self:start;font-family:var(--sans);letter-spacing:0}
+  body.deep .bar .hand{gap:7px;padding:0 11px 0 10px;font-size:12.5px;letter-spacing:.04em}
+  body.deep .bar #readstamp{max-width:62px;white-space:normal;text-align:right;letter-spacing:0}
+  body.deep .bar :is(#lamp,#skyBtn){padding:0 9px;letter-spacing:.04em}
+  /* in a room THE FIELD takes the wordmark's place; the rest is the field's masthead (P1-FIX F4) */
+  body.deep .stage.entered .bar{grid-template-areas:"home home sky" "d d sky" "hand stamp lamp"}
+  body.deep .stage.entered .bar .wm{display:none}
+}
+@media (max-width:355px){ body.deep .bar .hand{gap:6px;padding:0 8px;font-size:12px;letter-spacing:0} }
+@media (min-width:600px) and (max-width:1279px){
+  body.deep .bar{grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-areas:"wm d d d sky" "hand hand ver stamp lamp";
+    gap:4px 8px;padding:8px 18px 4px}
+  body.deep .stage.entered .bar{grid-template-areas:"wm d d home sky" "hand hand ver stamp lamp"}
+}
+@media (min-width:1280px){
+  body.deep .bar{grid-template-columns:auto auto auto auto minmax(0,1fr) auto auto auto auto;
+    grid-template-areas:"wm d sky hand . home ver stamp lamp";gap:8px 14px;padding:10px 26px}
+}
+/* in a room today's small type (07-29) stays, but nothing he taps falls under 12 px */
+body.deep .stage.entered .bar{padding-top:4px;padding-bottom:4px}
+body.deep .stage.entered .bar .hand{padding:0 11px 0 10px;font-size:12px}
+body.deep .stage.entered .bar .d{font-size:12px}
+/* (P1-FIX F4) today's room bar keeps 26 px at its sides and an 8.5 px pill: under the class a room's masthead
+   keeps the field's side padding and the field's pill, so the pill never runs over the READ stamp */
+@media (max-width:599px){
+  body.deep .stage.entered .bar{padding-left:10px;padding-right:10px}
+  body.deep .stage.entered .bar .hand{padding:0 11px 0 10px;font-size:12.5px}
+}
+@media (max-width:355px){ body.deep .stage.entered .bar .hand{padding:0 8px;font-size:12px} }
+@media (min-width:600px) and (max-width:1279px){ body.deep .stage.entered .bar{padding-left:18px;padding-right:18px} }
+/* THE STORM LINE: the one loud thing, held still (it does not scream under the class) */
+body.deep .skyalarm{flex:0 0 auto;min-height:44px;margin:2px 0 0;padding:9px 16px;animation:none;filter:none;
+  font:850 15.5px/1.2 var(--sans);letter-spacing:.01em;
+  background:linear-gradient(90deg,#E8341A,#FF4A22 60%,#E8341A);
+  box-shadow:0 0 34px -2px rgba(255,60,20,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+body.deep .skyalarm .sub{margin-top:2px;font:800 12px/1.3 var(--mono);letter-spacing:.1em}
+/* (P2B-1-FIX, B15) the storm line's glow falls on the sky as in the mock: it paints over the scroller (whose canvas would
+   hide it); by day it throws no shadow at all onto the pale sky (daylight's sky is never warm: proof 7) */
+body.deep .stage:not(.entered) .skyalarm{position:relative;z-index:1}
+:root.paper body.deep .skyalarm{box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media (max-width:599px){ body.deep .skyalarm{padding:6px 10px 6px 12px;font-size:14.5px} }
+@media (min-width:600px){
+  body.deep .skyalarm:not(.calm){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+  body.deep .skyalarm .sub{margin-top:0}
+}
+@media (min-width:600px) and (max-width:1099px){ body.deep .skyalarm{font-size:18px} }
+@media (min-width:1100px){ body.deep .skyalarm:not(.calm){justify-content:center;padding:10px 26px;font-size:21px} }
+@media (max-width:700px){
+  body.deep .skyalarm.calm{display:flex;align-items:center;min-height:44px;margin:0;padding:4px 12px;
+    background:transparent;box-shadow:none;font:700 12px/1.3 var(--mono);letter-spacing:.1em}
+}
+/* THE FIELD: the sky (#orbs at --sky-h), the temperature line, the plate. One column on a phone and a
+   fold; on the wide class the sky sits beside the plate. Seats come from DEEP_SEATS (deepSettle). */
+body.deep .field{transition:none}
+body.deep .stage:not(.entered) .field{width:100%;max-width:1440px;margin:0 auto}
+body.deep .stage:not(.entered) #orbs{position:relative;height:var(--sky-h,362px)}
+body.deep .stage.entered :is(.consider,#deepline){display:none}
+body.deep .stage:not(.entered) #deepline{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;
+  min-height:18px;padding:2px 26px 0;position:relative;z-index:2;text-align:center}
+body.deep #deepline .dl-p{font:800 12px/1.2 var(--mono);letter-spacing:.12em;color:rgb(150,190,235);white-space:nowrap}
+body.deep.hot #deepline .dl-p{color:#FF7A4D;text-shadow:0 0 14px rgba(255,80,30,.6)}
+body.deep #deepline .dl-p.err{color:var(--hot);text-shadow:none}
+body.deep #deepline .dl-f{font:600 12px/1.2 var(--mono);color:var(--mid)}
+body.deep #deepline .dl-f b{color:#FFB39A;font-weight:800}
+:root.paper body.deep #deepline .dl-p{color:#2A5A9A}
+:root.paper body.deep.hot #deepline .dl-p,:root.paper body.deep #deepline .dl-p.err{color:#B3271A;text-shadow:none}
+:root.paper body.deep #deepline .dl-f b{color:#B3271A}
+@media (max-width:599px){
+  body.deep .stage:not(.entered) #deepline{gap:2px 6px;padding:0 8px}
+  body.deep #deepline .dl-p{letter-spacing:.02em}
+  body.deep #deepline .dl-f{font-family:var(--sans);font-weight:650}
+}
+body.deep.w-wide .stage:not(.entered) .field{display:grid;grid-template-columns:minmax(0,1fr) 460px;
+  grid-template-areas:"sky plate" "line plate";align-items:start;column-gap:26px;padding:0 26px}
+body.deep.w-wide .stage:not(.entered) :is(#orbs,.core,#deepsun){grid-area:sky}
+body.deep.w-wide .stage:not(.entered) #deepline{grid-area:line;align-self:start;padding:0 4px}
+/* THE SPINE: the sun at the sky's centre; its words under the core (on a phone the two small lines
+   are read aloud, not shown). #deepsun is the control the renderer will wire. */
+body.deep .stage:not(.entered) .core{left:var(--sx,50%);top:var(--sy,174px);width:calc(2*var(--sr,40px));
+  height:calc(2*var(--sr,40px));display:block}
+body.deep .stage:not(.entered) .core>div{position:absolute;left:50%;top:calc(50% + 24px);transform:translateX(-50%);
+  width:max-content;max-width:240px;text-align:center}
+body.deep .core .t{font:800 12px/1 var(--mono);letter-spacing:.26em;margin-right:-.26em;color:rgba(255,240,214,.94);
+  text-shadow:0 1px 8px rgba(0,0,0,.9)}
+body.deep .core .s{margin-top:7px;font:600 12px/1.45 var(--mono);letter-spacing:.02em;color:var(--dim);
+  text-shadow:0 1px 8px rgba(0,0,0,.9)}
+body.deep.w-phone .core .t{letter-spacing:.14em;margin-right:-.14em}
+body.deep.w-phone .core .s{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.deep.w-wide .core .t{font-size:14px} body.deep.w-wide .core .s{font-size:13px}
+:root.paper body.deep .core .t{color:#4E3300;text-shadow:0 1px 6px rgba(240,245,252,.9)}
+:root.paper body.deep .core .s{color:#3B4759;text-shadow:0 1px 6px rgba(240,245,252,.9)}
+body.deep .stage:not(.entered) #deepsun[data-live]{display:block;position:absolute;left:var(--sx,50%);top:var(--sy,174px);
+  width:max(44px,calc(2*var(--sr,40px)));height:max(44px,calc(2*var(--sr,40px)));transform:translate(-50%,-50%);
+  margin:0;padding:0;border:0;border-radius:50%;background:none}
+body.deep .stage.insys #deepsun{display:none}
+/* (P2B-1) the canvas draws the spine's sun: on the field today's moon disc (and its paper seal) steps aside; the box stays */
+body.deep .stage:not(.entered) .core{background:none;box-shadow:none}
+/* THE WORLDS: the DOM keeps the hit box and the words; the seat is the ball's centre */
+body.deep .stage:not(.entered) .orb:not(.sysorb){gap:5px;
+  transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,0px)))}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .ball{transition:none}   /* a seat is measured at once, never mid-glide */
+body.deep .stage:not(.entered) .orb:not(.sysorb) .fig .n{font:800 clamp(20px,calc(var(--bd,80px)*.25),42px)/1 var(--sans);
+  letter-spacing:-.01em;color:#fff;white-space:nowrap;
+  text-shadow:0 0 2px rgba(0,0,0,.85),0 1px 8px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.55)}
+body.deep .stage:not(.entered) .orb.ringorb .fig .n{font-size:clamp(20px,calc(var(--bd,80px)*.25),34px)}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .fig .u{margin-top:3px;font:800 12px/1 var(--sans);letter-spacing:.06em;
+  color:rgba(255,255,255,.9);white-space:nowrap;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 6px rgba(0,0,0,.9)}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .fig .u:empty{display:none}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .name{font:800 13px/1 var(--mono);letter-spacing:.14em;margin-right:-.14em;
+  color:var(--ink);filter:none;transition:none;text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .sig{top:calc(100% + 5px);width:max-content;max-width:var(--sig-w,200px);
+  white-space:normal;text-align:center;text-wrap:balance;font:600 12px/1.3 var(--mono);letter-spacing:.01em;
+  text-shadow:0 1px 6px rgba(0,0,0,.95)}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .sig b{color:var(--ink);font-weight:800}
+body.deep.w-mid .stage:not(.entered) .orb:not(.sysorb) .name{font-size:14px}
+body.deep.w-wide .stage:not(.entered) .orb:not(.sysorb) .name{font-size:15px}
+body.deep:is(.w-mid,.w-wide) .stage:not(.entered) .orb:not(.sysorb) .fig .u{font-size:13px}
+body.deep.w-wide .stage:not(.entered) .orb:not(.sysorb) .sig{font-size:13px}
+/* the phone hides MONEY's, LEARN's and SOUL's captions as picked; a caption that carries its read age always shows */
+body.deep.w-phone .stage:not(.entered) .orb:is([data-i="3"],[data-i="4"],[data-i="5"]) .sig:not(:has(.readage)){display:none}
+:root.paper body.deep .stage:not(.entered) .orb:not(.sysorb) .name{color:#121924;
+  text-shadow:0 1px 6px rgba(240,245,252,.95),0 0 2px rgba(240,245,252,.9)}
+:root.paper body.deep .stage:not(.entered) .orb:not(.sysorb) .sig{color:#323E50;text-shadow:0 1px 5px rgba(240,245,252,.95)}
+:root.paper body.deep .stage:not(.entered) .orb:not(.sysorb) .sig b{color:#121924}
+/* THE PLATE: today's card, in today's DOM order, on a grid: the canon, its reason and the two acts, the daily
+   minimum (live boxes and their words, their own row), Q4, the doors, the version. */
+body.deep .stage:not(.entered) .consider{position:relative;left:auto;bottom:auto;transform:none;z-index:2;
+  width:min(660px,calc(100% - 20px));margin:6px auto 0;padding:12px 15px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(14,18,27,.80),rgba(8,10,16,.88));border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -24px rgba(0,0,0,.9);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:0;
+  grid-template-areas:"lbl lbl" "q q" "rz acts" "cml cml" "band band" "cue cue" "ver ver"}
+:root.paper body.deep .stage:not(.entered) .consider{background:linear-gradient(180deg,rgba(248,250,254,.90),rgba(240,244,250,.94));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 26px 60px -24px rgba(30,52,96,.38)}
+body.deep .consider .lbl{grid-area:lbl;display:flex;align-items:center;gap:10px;padding:0;border:0;border-radius:0;
+  font:800 12px/1.25 var(--mono);letter-spacing:.08em;color:var(--amber)}
+body.deep .consider .lbl::after{content:"";flex:1 1 auto;min-width:12px;height:1px;
+  background:linear-gradient(90deg,rgba(var(--key),.45),transparent)}
+body.deep .consider .q{grid-area:q;margin-top:7px;font:650 17px/1.3 var(--sans);letter-spacing:-.006em;text-wrap:pretty}
+body.deep .consider .rz{grid-area:rz;align-self:stretch;display:flex;align-items:center;margin-top:7px;padding-top:5px;
+  border-top:1px solid var(--line);font:600 12px/1.3 var(--sans);color:var(--dim)}
+body.deep .consider .acts{grid-area:acts;align-items:center;gap:6px;margin:7px 0 0;padding:5px 0 0 10px;border-top:1px solid var(--line)}
+body.deep .consider .acts .btn{min-height:44px;padding:0 10px;border-radius:10px;font-size:12px;letter-spacing:.06em}
+body.deep .consider .cml{grid-area:cml;gap:4px 12px;margin-top:6px;padding-top:4px;border-top:1px solid var(--line)}
+body.deep .consider .cmli{min-height:44px;min-width:44px;gap:8px}
+body.deep .consider .cmli input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;
+  display:grid;place-items:center;border:2px solid rgba(90,160,255,.95);border-radius:6px;background:transparent}
+body.deep .consider .cmli input:checked{background:rgb(90,160,255);box-shadow:0 0 12px -2px rgba(90,160,255,.8)}
+body.deep .consider .cmli input:checked::after{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;
+  transform:translateY(-1px) rotate(-45deg)}
+body.deep .consider .cmli input:focus-visible{outline:2px solid var(--mid);outline-offset:2px}
+body.deep .consider .cmli span{font:650 14px/1.15 var(--sans)}
+body.deep .consider .cmls{font:850 18px/1 var(--sans);letter-spacing:0;color:var(--ink)}
+body.deep .consider .cmls .readage{font:700 12px/1 var(--mono)}
+/* (P1-FIX F3) THE DAILY MINIMUM HOLDS HIS WORDS. A phone: three equal columns, the box on top and its words under
+   it (two lines, then an ellipsis); the tally at the row's top right, level with the boxes, taking no taps; with a
+   read age it takes its own line under the boxes. The Fold: the box and its words side by side in three columns,
+   the tally the fourth. The Mac: one practice per row, whole words. A fourth practice wraps; the words stay whole in
+   the DOM (and PLANNING's room lists them in full). */
+body.deep .consider .cml:not([hidden]){position:relative;display:grid;align-items:center;column-gap:10px;row-gap:2px}
+body.deep .consider .cmli{min-width:0}
+body.deep:is(.w-phone,.w-mid) .consider .cmli span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;overflow-wrap:anywhere}
+body.deep.w-phone .consider .cml:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+body.deep.w-phone .consider .cmli{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;padding:5px 0 4px}
+body.deep.w-phone .consider .cmli span{font:650 12.5px/1.2 var(--sans)}
+body.deep.w-phone .consider .cmls{position:absolute;right:0;top:11px;pointer-events:none}
+body.deep.w-phone .consider .cmls:has(.readage){position:static;grid-column:1/-1;justify-self:end;padding:0;
+  font:700 12px/14px var(--mono);letter-spacing:.02em}   /* (P2A R-b) the age line: 12 px mono on a 14 px line */
+body.deep.w-mid .consider .cml:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr)) auto;column-gap:14px;margin-top:4px}
+/* the Fold's sky is at its floor (.72) at 750x830: the plate gives 6 px of air (top 16 -> 14, minimum 6 -> 4,
+   Q4 8 -> 6) so Q4 starts 48 px above the foot */
+body.deep.w-mid .stage:not(.entered) .consider{padding-top:14px}
+body.deep.w-mid .consider .qband{margin-top:6px}
+body.deep.w-mid .consider .cmli span{font:650 13.5px/1.2 var(--sans)}
+body.deep.w-mid .consider .cmls{grid-column:4;grid-row:1}
+body.deep.w-wide .consider .cml:not([hidden]){grid-template-columns:minmax(0,1fr) auto;column-gap:14px}
+body.deep.w-wide .consider .cmli{grid-column:1}
+body.deep.w-wide .consider .cmli span{line-height:1.25;overflow-wrap:anywhere}
+body.deep.w-wide .consider .cmls{grid-column:2;grid-row:1}
+body.deep .consider .qband{grid-area:band;margin:8px 0 0;padding:8px 0 0;border-radius:0;border-top:1px solid var(--line);
+  background:none;overflow:visible}
+body.deep .consider .qband .qq{font-size:24px}
+body.deep .consider .qband .qline{min-height:48px;margin-top:7px;padding:6px 12px 6px 10px;border-radius:12px}
+body.deep .consider .qband :is(.qleft span,.qfig small){font-size:12px}
+/* (P2B-1-FIX, B7) on a phone the Q4 row is on the first screen (A16) while most of the band is below it, so today's drive
+   (it waits until 35 % of the band is seen) would hold the truck at the start of an empty road at rest: until the drive
+   plays, the road shows where the quarter stands */
+body.deep .stage:not(.entered) .consider .qband.arrive:not(.go) :is(.qdone,.qtruck,.qdust){animation:none}
+body.deep .consider .qlook{min-height:44px}
+body.deep .consider .cuerow{grid-area:cue;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+body.deep .consider .cuerow .daycue{display:flex;align-items:center;justify-content:center;width:auto;min-height:48px;margin:0;
+  padding:0 10px;text-align:center;font:800 13px/1.1 var(--mono);letter-spacing:.06em;border-radius:12px;
+  background:rgba(var(--key),.07);border:1px solid rgba(var(--key),.4)}
+body.deep .consider #shellv{grid-area:ver;justify-self:end;display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;margin-top:2px;
+  padding:0 2px;font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--etch)}
+@media (max-width:519px){
+  body.deep .stage:not(.entered) .consider{width:calc(100% - 14px);margin-top:2px;padding:9px 12px 11px}
+  body.deep .consider .lbl::after{display:none}
+  body.deep .consider .q{font-size:16.5px}
+  body.deep .consider .qband{margin-top:6px;padding-top:6px}
+  body.deep .consider .qband .qline{min-height:44px;margin-top:6px}
+}
+@media (min-width:600px){
+  body.deep .stage:not(.entered) .consider{padding:16px 20px}
+  body.deep .consider .lbl{white-space:nowrap}
+  body.deep .consider .q{font-size:21px}
+  body.deep .consider .qband .qq{font-size:30px}
+}
+body.deep.w-wide .stage:not(.entered) .consider{grid-area:plate;align-self:start;width:auto;margin:14px 0 0;padding:16px 24px 14px}
+body.deep.w-wide .consider .q{font-size:24px;line-height:1.32}
+/* (frame C2) THE DAY under the fold: its smallest words reach 12 px */
+body.deep .dayroom .cap2,body.deep .dayroom .sub{font-size:12px}
+body.deep .hlStop .role,body.deep .hlChip,body.deep .hlStamp{font-size:12px}
+/* ══ DEEP FIELD · THE RENDERER'S HOME (card #581, port step P2A) ══
+   #deep, the first child of #field, is display:none until the class stands. Under the class, on the
+   field: inside the scroller, as wide as the scroller and --deep-h tall (the renderer writes both
+   numbers on the canvas: the larger of the field's height and the scroller's, so it never adds scroll
+   range), under everything in the scroller, its top and bottom 24 px fading out. Today's ground
+   layers step aside for it; today's orb paint and the spine's disc stay (P2B). The pill's
+   " · CLASSIC" is the renderer's fault mark, the one he can read: one global rule, so the page's own
+   writes to the pill's text never fight it. With the switch off it is never set (his choice). */
+#deep{display:none}
+#shellv[data-deep-off]::after{content:" · CLASSIC"}
+/* (P2A-FIX, awaiting the lead's word: it widens S4's one rule) on a phone today's masthead runs off the glass
+   (the pill sits at x 490 at 360), so there the same mark leaves the pill for one small red line in the
+   masthead's empty top strip, the reason in words (a phone has no title to hover); taps pass through it */
+@media (max-width:700px){
+  #shellv[data-deep-off]::after{content:"CLASSIC · " attr(data-deep-off);position:fixed;left:26px;top:12px;
+    max-width:calc(100vw - 52px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--hot);pointer-events:none}
+}
+body.deep .sky,body.deep canvas.stars,body.deep .grid{display:none}
+body.deep .stage:not(.entered) .fieldwrap{isolation:isolate}
+body.deep .stage:not(.entered) #deep{display:block;position:absolute;left:calc(50% - var(--deep-w,100%)/2);top:0;
+  width:var(--deep-w,100%);height:var(--deep-h,100%);z-index:-1;pointer-events:none}
+body.deep .stage.entered #deep{display:none}   /* P3 gives the canvas the room */
+/* (P2B-1) THE PICTURE. The canvas draws the eight worlds: on the field each ball keeps only its box (the seat and the hit
+   box) and its words; the paint steps aside (!important only for the seven balls painted by the template's inline style).
+   The canvas fades its own 24 px edges in its shader now (soft things fade, every body is drawn whole), so #deep has no
+   mask. The hover cue is the name. In a room the rail keeps today's paint and GLASS's fresh ring holds still (BUILD-BRIEF A8). */
+body.deep .stage:not(.entered) .orb:not(.sysorb) .ball{background:none !important;box-shadow:none !important;filter:none !important;animation:none !important}
+body.deep .stage:not(.entered) .orb:not(.sysorb) .ball::after{display:none}
+body.deep .stage:not(.entered) .orb:not(.sysorb):hover .name{color:#fff}
+:root.paper body.deep .stage:not(.entered) .orb:not(.sysorb):hover .name{color:#000}
+body.deep .stage.entered .orb.ringorb.fresh .ball{animation:none;box-shadow:0 0 44px -4px rgba(var(--h),.9)}
+/* (R-a) his first screen reaches the glass's foot: on the field the closed room's empty 16 px under the
+   scroller go, so a row that ends 6 px above the foot is whole */
+body.deep .stage:not(.entered) .room{padding-bottom:0}
+/* ══ DEEP FIELD · THE MARKS AND THE PROOF (card #581, port step P2B-2). Every rule under body.deep; every new class df-.
+   The marks: one svg per world at its ball's centre, drawn past its edges, taking no tap (the mock's .orb/.mk, renamed).
+   A front moonlet is solid amber lit on its sunward side; a fold moonlet a dim hollow ring one orbit further out; the
+   numeral (from 4 up) at the sunward upper limb. PROOF: a tap on the sun; each world's lines stand where its name stood,
+   and the ledger takes the plate's place. Nothing under 12 px; every control 44 px. */
+body.deep .df-m,body.deep .df-k,body.deep .df-p,body.deep #deepledger{display:none}
+body.deep .stage:not(.entered) .orb svg.df-m{display:block;position:absolute;left:calc(50% - 1px);top:calc(var(--bd,80px)/2 - 1px);
+  overflow:visible;pointer-events:none}
+body.deep .df-m .df-o{fill:none;stroke-width:.6}
+body.deep .df-m .df-gf stop{stop-color:rgba(255,196,96,.30)}
+body.deep .df-m .df-gd stop{stop-color:rgba(196,206,220,.24)}
+body.deep .df-m .df-ou{stroke:var(--unknown);stroke-width:1.1;stroke-dasharray:2.4 3.4;stroke-linecap:round}
+body.deep .df-m .df-os{stroke-width:.7;stroke-linecap:round}
+body.deep .df-m :is(.df-cr.df-off){fill:none;stroke:rgba(206,214,224,.80);stroke-width:.9}
+body.deep .df-m .df-b.df-d{fill:none;stroke:rgba(206,214,224,.47);stroke-width:.8}
+body.deep .df-m .df-pm:not(.df-on){fill:none;stroke:rgba(214,230,255,.92);stroke-width:.9}
+body.deep .df-m .df-mn .df-rg{fill:none;stroke:rgba(230,212,255,.90);stroke-width:.75;stroke-linecap:round}
+body.deep .df-m .df-ld{display:none}
+body.deep .stage:not(.entered) .orb .df-k{display:flex;position:absolute;left:var(--mx);top:var(--my);align-items:baseline;gap:6px;
+  pointer-events:none;transform:translate(-50%,-50%);width:max-content}
+body.deep .stage:not(.entered) .orb .df-k[hidden]{display:none}
+body.deep .df-k.df-l{flex-direction:row-reverse}
+body.deep .df-k span{font:850 15px/1 var(--sans);white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 2px #000}
+body.deep .df-k .df-kf{color:var(--amber)}
+body.deep .df-k .df-kd{color:var(--dim);font-size:13px}
+body.deep .df-k .df-ku{color:var(--unknown);font-size:15px}
+body.deep.w-wide .df-k span{font-size:18px} body.deep.w-wide .df-k .df-kd{font-size:15px}
+body.deep.w-wide .df-k{gap:8px}
+/* paper: the same marks in ink-weight tones */
+:root.paper body.deep .df-k span{text-shadow:0 1px 5px rgba(240,245,252,.95)}
+:root.paper body.deep .df-k .df-kf{color:#8A4A00} :root.paper body.deep .df-k .df-kd{color:#3B4759}
+:root.paper body.deep .df-m .df-gf stop{stop-color:rgba(120,72,0,.42)} :root.paper body.deep .df-m .df-gd stop{stop-color:rgba(40,58,90,.34)}
+:root.paper body.deep .df-m .df-oc{stroke:rgba(30,90,40,.30)} :root.paper body.deep .df-m .df-os{stroke:rgba(70,40,130,.50)}
+:root.paper body.deep .df-lg-f stop:nth-child(1){stop-color:#F0A632} :root.paper body.deep .df-lg-f stop:nth-child(2){stop-color:#B86A00} :root.paper body.deep .df-lg-f stop:nth-child(3){stop-color:#6E3C00}
+:root.paper body.deep .df-lg-cr stop:nth-child(1){stop-color:#5FBE6E} :root.paper body.deep .df-lg-cr stop:nth-child(2){stop-color:#2C7A3A} :root.paper body.deep .df-lg-cr stop:nth-child(3){stop-color:#154A22}
+:root.paper body.deep .df-lg-mn stop:nth-child(1){stop-color:#A583EC} :root.paper body.deep .df-lg-mn stop:nth-child(2){stop-color:#6A42B0} :root.paper body.deep .df-lg-mn stop:nth-child(3){stop-color:#3A1F72}
+:root.paper body.deep .df-lg-pm stop:nth-child(1){stop-color:#6FA2F4} :root.paper body.deep .df-lg-pm stop:nth-child(2){stop-color:#2A62C4} :root.paper body.deep .df-lg-pm stop:nth-child(3){stop-color:#143C86}
+:root.paper body.deep .df-m .df-cr.df-off{stroke:rgba(34,46,68,.78)} :root.paper body.deep .df-m .df-b.df-d{stroke:rgba(34,46,68,.52)}
+:root.paper body.deep .df-m .df-pm:not(.df-on){stroke:rgba(30,70,150,.85)} :root.paper body.deep .df-m .df-mn .df-rg{stroke:rgba(80,50,150,.85)}
+/* quiet: the sun is out, so nothing in orbit has a lit side; the words hold as served */
+body.deep #orbs[data-quiet] .df-m .df-b.df-f{fill:#D9A244} body.deep #orbs[data-quiet] .df-m .df-cr.df-on{fill:#9CCB96}
+body.deep #orbs[data-quiet] .df-m :is(.df-mn.df-plain,.df-mn .df-lit){fill:#B49AE0} body.deep #orbs[data-quiet] .df-m .df-pm.df-on{fill:#BFD6F6}
+/* R-c: where two clauses fall on two lines, the separator between them is the line break itself */
+body.deep .stage:not(.entered) .orb .sig .df-s.df-brk{display:block;height:0;overflow:hidden;visibility:hidden}
+/* the sun is a control under the worlds: a world on top wins its tap; the sky between them is the sun's */
+body.deep #deepsun:focus-visible{outline:2px solid rgba(255,240,214,.85);outline-offset:-8px}
+body.deep .stage.insys #deepsun[data-live]{display:none}   /* RADIO's constellation open: the sun's button is not there (P1's live rule outweighed its insys rule) */
+body.deep .stage:not(.entered):not(.insys) #orbs{pointer-events:none}
+body.deep .stage:not(.entered):not(.insys) #orbs .orb{pointer-events:auto}
+/* PROOF */
+body.deep .stage:not(.entered) #field[data-proof] .orb:not(.sysorb) :is(.name,.sig,.df-k){visibility:hidden}
+body.deep .stage:not(.entered) #field[data-proof] .orb:not(.sysorb) .fig{opacity:.28;transition:none}
+body.deep .stage:not(.entered) #field[data-proof] .orb .df-p{display:flex;flex-direction:column;align-items:center;gap:2px;position:absolute;
+  left:50%;top:calc(var(--bd,80px) + 7px);transform:translateX(-50%);width:max-content;text-align:center;pointer-events:none}
+body.deep .stage:not(.entered) #field[data-proof] .orb[data-i="5"] .df-p{top:calc(var(--bd,80px) + 11px)}
+body.deep .df-p .df-pl{display:block;font:800 12px/1.15 var(--mono);letter-spacing:.03em;color:#F4ECD8;white-space:nowrap;
+  text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 2px #000}
+body.deep .df-p .df-pl i{font-style:normal;font-weight:700;color:var(--mid)}
+body.deep .df-p .df-pl.df-unk,body.deep .df-p .df-pl.df-unk i{color:var(--unknown)}
+body.deep.w-wide .df-p .df-pl{font-size:13px}
+body.deep #field[data-proof] .df-m .df-ld{display:block}
+body.deep .df-m .df-ld :is(path,circle){fill:none;stroke:rgba(244,236,216,.78);stroke-width:.7;stroke-linecap:round}
+body.deep .stage:not(.entered) #field[data-proof] .core :is(.t,.s){display:none}
+body.deep .stage:not(.entered) #field[data-proof] .core .df-p{display:block;position:static;transform:none}
+body.deep .stage:not(.entered) #field[data-proof] .consider{display:none}
+body.deep .stage:not(.entered) #field[data-proof] #deepledger:not([hidden]){display:block;position:relative;z-index:2;
+  width:min(660px,calc(100% - 20px));margin:6px auto 0;padding:14px 15px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(13,16,24,.94),rgba(7,9,14,.96));border:1px solid rgba(244,236,216,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 60px -24px rgba(0,0,0,.9)}
+body.deep.w-phone .stage:not(.entered) #field[data-proof] #deepledger:not([hidden]){width:calc(100% - 14px);margin-top:2px;padding:12px}
+body.deep.w-wide .stage:not(.entered) #field[data-proof] #deepledger:not([hidden]){grid-area:plate;align-self:start;width:auto;margin:14px 0 0;padding:20px 24px 18px}
+body.deep #deepledger .df-lhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
+body.deep #deepledger .df-lhead b{font:800 13px/1.2 var(--mono);letter-spacing:.2em;color:#F4ECD8}
+body.deep #deepledger .df-lhead span{font:600 12px/1.3 var(--sans);color:var(--dim)}
+body.deep #deepledger .df-lhead.df-lw{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+body.deep #deepledger .df-lone{margin-top:10px;font:800 13px/1.3 var(--mono);letter-spacing:.04em;color:#F4ECD8}
+body.deep #deepledger .df-lrows{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 10px;margin-top:10px;align-items:baseline}
+body.deep #deepledger .df-ln{font:800 12px/1.2 var(--mono);letter-spacing:.05em;color:rgb(var(--h));white-space:nowrap}
+body.deep #deepledger .df-lt{font:800 13px/1.2 var(--mono);color:var(--ink);white-space:nowrap}
+body.deep #deepledger .df-lm{font:600 12px/1.25 var(--mono);color:var(--mid)}
+body.deep #deepledger .df-unk{color:var(--unknown)}
+body.deep #deepledger .df-lwatch{margin-top:8px}
+body.deep #deepledger .df-lsum{font:700 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mid);margin-bottom:6px}
+body.deep #deepledger .df-lsum b{font:800 15px/1 var(--mono);color:var(--ink)}
+body.deep #deepledger .df-lnote{font:600 12px/1.4 var(--sans);color:var(--hot);margin:6px 0}
+body.deep #deepledger .df-lc{font:650 12.5px/1.5 var(--sans);color:var(--ink)} body.deep #deepledger .df-lc i{font-style:normal;font-weight:500;color:var(--dim)}
+body.deep #deepledger .df-lscreen{margin-top:10px;font:600 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--dim);overflow-wrap:anywhere}
+body.deep #deepledger .df-lbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body.deep #deepledger > .df-lone:first-child{margin-top:0} body.deep #deepledger .df-lfold{margin-top:16px}
+body.deep #deepledger :is(.df-lx,.df-lopen,.df-lout){min-height:44px;margin:0;padding:0 14px;font:800 12px/1.2 var(--mono);letter-spacing:.08em}
+body.deep #deepledger .df-lfold[hidden]{display:none}
+:root.paper body.deep .stage:not(.entered) #field[data-proof] #deepledger:not([hidden]){background:linear-gradient(180deg,rgba(248,250,254,.96),rgba(240,244,250,.98));border-color:rgba(40,58,90,.35);box-shadow:0 26px 60px -24px rgba(30,52,96,.38)}
+:root.paper body.deep #deepledger :is(.df-lhead b,.df-lone){color:#121924} :root.paper body.deep #deepledger .df-ln{filter:brightness(.62) saturate(1.3)} :root.paper body.deep #deepledger .df-ln.df-sys{filter:none;color:#121924}
+:root.paper body.deep .df-p .df-pl{color:#121924;text-shadow:0 1px 5px rgba(240,245,252,.95)} :root.paper body.deep .df-m .df-ld :is(path,circle){stroke:rgba(18,25,36,.7)}
+/* (CUT1-FIX F4) RADIO's constellation open: RADIO holds the sun's seat, so the sun's words give way (its button already has);
+   the dimmed worlds keep their bodies and marks (dimmed, B9) and their words step back, so no door's word lies on one */
+body.deep .stage.insys .core :is(.t,.s){visibility:hidden}
+body.deep .stage.insys .orb:not(.sysorb):not(.active) :is(.fig,.name,.sig,.df-k){visibility:hidden}
 </style>
 </head>
 <body>
@@ -2924,9 +3323,12 @@ body.hot .act .h .n{color:var(--hot)}
 
   <div class="fieldwrap" id="fieldwrap">
   <div class="field" id="field">
+    <canvas id="deep" aria-hidden="true"></canvas>
     <div class="core"><div><div class="t">THE SPINE</div>
       <div class="s">one service &middot; one database<br>everything above is served</div></div></div>
+    <button id="deepsun" type="button" hidden aria-label="the spine: what every mark counts"></button>
     <div id="orbs"></div>
+    <div id="deepline"></div>
     <div class="consider" id="consider">
       <span class="lbl" id="clbl">THE SPINE PUT THIS IN FRONT OF YOU</span>
       <div class="q" id="cq">reading&#8230;</div>
@@ -3144,6 +3546,7 @@ setTheme(PAPER(), true);
 
 /* dust: stars over the night barn; foxing specks on the printed page */
 function dust(){
+  if(deepOn()) return;   /* (P2B-1) under DEEP FIELD the canvas is the sky: today's hidden dots wait (deepFrame redraws them) */
   const cv = $("stars"); cv.width = innerWidth; cv.height = innerHeight;
   const g = cv.getContext("2d"); g.clearRect(0,0,cv.width,cv.height); let s = 7;
   const rnd = () => { s = (s*1664525 + 1013904223) >>> 0; return s/4294967296; };
@@ -3209,8 +3612,8 @@ function bumpUse(id){
   localStorage.setItem("almanac.radio.use", JSON.stringify(u));
 }
 function spinGuard(){ return SPIN.moved && performance.now() - SPIN.movedT < 300; }
-function sysCenter(){ return { x: innerWidth/2, y: fieldH()*0.48 }; }
-function sysRadius(){ return Math.max(140, Math.min(250, Math.min(innerWidth, fieldH())*0.30)); }
+function sysCenter(){ return { x: deepOn() ? host.clientWidth/2 : innerWidth/2, y: fieldH()*0.48 }; }
+function sysRadius(){ const r = Math.max(140, Math.min(250, Math.min(innerWidth, fieldH())*0.30)); return deepOn() ? deepSysR(r) : r; }
 const field = $("field"), host = $("orbs");
 D.forEach((o,i) => {
   const el = document.createElement("div");
@@ -3240,6 +3643,7 @@ function fieldH(){
      is the header and the fieldwrap scrolls (card #171), so a screen under
      800px buys the room in height; THE DAY simply starts a little lower. */
   if(stage.classList.contains("entered")) return innerHeight <= 620 ? 56 : innerHeight <= 820 ? 64 : 72;
+  if(deepOn()) return parseFloat(stage.style.getPropertyValue("--sky-h")) || deepBox().h;   // the deep field: the sky's own height
   const base = Math.round(innerHeight*(innerWidth < 800 ? 0.84 : 0.72));
   /* THE CARD GREW, SO THE SKY GROWS (card #401). The canon card now carries
      the practices and the YOU RULED note; at 375x812 it stood ~445px tall and
@@ -3257,7 +3661,279 @@ function fieldH(){
    that spans the screen; a wide screen seats some of them beside it. */
 function orbRoom(){ return innerWidth < 520 ? ORB_ROOM.phone : innerWidth < 1100 ? ORB_ROOM.mid : ORB_ROOM.wide; }
 const ORB_ROOM = { phone: 480, mid: 260, wide: 200 };
+/* ═══ DEEP FIELD ═══ */
+/* DEEP FIELD (card #581, his word 12-05: "this is the one. Build it"): the frame of the new
+   field, behind ONE body class, "deep", that this page never sets. The sky's renderer sets it
+   through the door below (ALMANAC_DESK.frame(true)) once it has drawn a good frame, and takes it
+   away on any fault. Without the class nothing here changes the desk: layout() and separate()
+   take today's paths, the temperature line is not written, and an "almanac:*" event that no
+   one hears is a no-op. The page computes nothing new here: seats are a table, the counts the
+   sky draws are the served values (fieldServed), and the words stay today's. */
+function deepOn(){
+  return document.body.classList.contains("deep");
+}
+/* (CUT1-FIX F4) RADIO's constellation under DEEP FIELD. The deep sky is shorter than today's field, so today's radius set the
+   near door on RADIO's own caption on the Fold and the Mac. The ring's floor here: the near door's ball (its box centred on
+   its seat, at full size in front) stands 6 px below the foot of RADIO's caption (its box centred on the sun's seat), on
+   layoutSys()'s tilt (Ry = R x 0.46); never wider than the sky leaves for a door's caption. The phone keeps today's. */
+function deepSysR(r){
+  if(deepBox().c === "phone") return r;
+  const P = D[2].el, sg = P && P.querySelector(".sig");
+  if(!sg || !P.offsetHeight) return r;
+  const foot = sg.offsetTop + sg.offsetHeight - P.offsetHeight / 2;
+  const door = Math.max(0, ...RSYS.map(o => o.el ? o.el.offsetHeight / 2 : 0));
+  return Math.max(r, Math.min((foot + door + 6) / 0.46, host.clientWidth / 2 - 72));
+}
+/* THE PICKED SEATS (the mockup's tables), one per width class. at[i] = [x % of the sky's width,
+   y px of the BALL's centre from the sky's top], in D order (RADIO stays D[2]); rr = each world's
+   radius in px; spine = [x %, y px, radius]; h = the sky's height; cap = the widest a caption may
+   run before it wraps. Seats never move at rest; only live words that would touch push a world
+   DOWN, and then the sky grows (card #401's rule), in deepSettle. */
+const DEEP_SEATS = {
+  phone: { h: 362, cap: 150, spine: [50, 174, 40],
+    at: [[22,176],[77,176],[50,40],[80,308],[18,308],[50,310],[16,42],[83,40]], rr: [47,43,31,35,32,29,31,38] },
+  mid:   { h: 528, cap: 210, spine: [50, 250, 70],
+    at: [[20,252],[80,252],[50,60],[79,432],[21,432],[50,446],[18,70],[82,72]], rr: [64,58,44,48,44,40,42,54] },
+  wide:  { h: 740, cap: 230, spine: [50, 356, 90],
+    at: [[17,360],[83,360],[50,92],[77,606],[23,606],[50,630],[22,124],[78,124]], rr: [92,84,60,66,62,56,58,76] } };
+/* HIS FIRST SCREEN (his ruling 10-17, the brief's A16): masthead, storm, sky, the temperature, the
+   canon line, the daily minimum and Q4's first row (Q4, its road and the days left) whole: its bottom at most
+   6 px above the screen's foot (P2A R-a). Where the words below the sky do not leave that room (the Fold's inner
+   screen; a phone with a storm and a long canon line) the sky gives up the height they take: k scales the table's heights
+   and radii, only for this screen's size, never under .68 on the Fold and .86 on a phone (below that
+   the worlds would crowd; the words below then scroll). The wide class has the plate beside. */
+let DEEP_FIT = { key: "", k: 1 };
+/* the frame's numbers for this screen: the class, its table, how tight the width runs, the sky's
+   own width and height, each world's y and diameter, the sun's seat */
+function deepBox(){
+  const c = innerWidth < 520 ? "phone" : innerWidth < 1100 ? "mid" : "wide", T = DEEP_SEATS[c];
+  const tight = c === "mid" ? Math.min(1, innerWidth/750) : c === "phone" ? Math.min(1, innerWidth/360) : 1;
+  const k = DEEP_FIT.key === c + ":" + innerWidth + "x" + innerHeight ? DEEP_FIT.k : 1;
+  return { c, T, tight, k, w: host.clientWidth || innerWidth, h: Math.round(T.h*k), y: T.at.map(a => Math.round(a[1]*k)),
+           d: T.rr.map(r => 2*Math.round(r*Math.max(.9, tight)*k)), sy: Math.round(T.spine[1]*k), sr: Math.round(T.spine[2]*k) };
+}
+/* every layout() under the class, field or room (his Fold opens and closes while the page lives): the width
+   class on <body>, and where the version stands. On a phone it is at the plate's foot (today it sits off the
+   glass at 360 wide; in a room it goes with the plate, as today he cannot see it there); on the Fold and the
+   Mac it keeps today's masthead place, just before the READ stamp, in a cell of its own. */
+function deepClass(){
+  const B = deepBox(), bc = document.body.classList, sv = $("shellv"), rs = $("readstamp");
+  ["phone", "mid", "wide"].forEach(n => bc.toggle("w-" + n, n === B.c));
+  bc.toggle("w-tight", B.c === "mid" && B.tight < .86);
+  if(!sv || !rs) return;
+  if(B.c === "phone"){ if(sv.parentNode !== $("consider")) $("consider").append(sv); }
+  else if(sv.nextElementSibling !== rs) rs.before(sv);
+}
+/* layout() on the field under the class: the seats */
+function deepLayout(){
+  field.style.height = "";
+  deepSettle(); layoutSys();
+}
+/* the seats from the table, then the collision law (2026-07-28, "should be able to read all
+   orbs") on the REAL rects: the ball, the name and the caption of every world, the sun and its
+   words, part against part. A clash (more than 2 px each way: the picked seats sit 1-2 px apart)
+   pushes the lower world DOWN only, never sideways, and the sky grows to hold it (card #401).
+   With the picked seats and today's words nothing moves. Then his first screen is measured. */
+function deepSettle(fits){
+  const B = deepBox(), st = stage.style;
+  st.setProperty("--sky-h", B.h + "px");
+  st.setProperty("--sx", B.T.spine[0] + "%"); st.setProperty("--sy", B.sy + "px"); st.setProperty("--sr", B.sr + "px");
+  D.forEach((o, i) => { if(SYS && o.room === "radio") return;   // the constellation holds the sun's seat
+    const b = o.el.querySelector(".ball"), d = B.d[i], x = B.w*B.T.at[i][0]/100;
+    b.style.width = b.style.height = d + "px"; o.el.style.setProperty("--bd", d + "px");
+    const row = B.T.at.filter((a, j) => j !== i && Math.abs(a[1] - B.T.at[i][1]) < 40).map(a => Math.abs(a[0] - B.T.at[i][0])*B.w/100);
+    o.el.style.setProperty("--sig-w", Math.floor(Math.min(B.T.cap*B.tight, 2*Math.min(x, B.w - x) - 6, ...row.map(g => g - 6))) + "px");
+    o.el.style.left = x + "px";
+    o.el.style.top = B.y[i] + "px"; });
+  /* a seat is read where it rests: the radio's glide home from the constellation (.sysparent)
+     lands at once, or the ball is measured mid-flight and set off its seat (seen at 750x830) */
+  D.forEach(o => o.el.getAnimations && o.el.getAnimations().forEach(a => {
+    if(a.transitionProperty === "left" || a.transitionProperty === "top") a.finish(); }));
+  const hr = host.getBoundingClientRect();
+  D.forEach((o, i) => { if(SYS && o.room === "radio") return;   // the BALL's centre sits on the seat, measured
+    const r = o.el.querySelector(".ball").getBoundingClientRect();
+    o.el.style.top = (2*B.y[i] - (r.top + r.height/2 - hr.top)) + "px"; });
+  if(SYS) return;
+  const rect = el => { if(!el) return null; const r = el.getBoundingClientRect();
+    return r.width && r.height ? { l: r.left - hr.left, r: r.right - hr.left, t: r.top - hr.top, b: r.bottom - hr.top } : null; };
+  const parts = D.map(o => [".ball", ".name", ".sig"].map(s => rect(o.el.querySelector(s))).filter(Boolean));
+  if(parts.some(p => !p.length)) return;                          // not laid out yet; the next paint settles
+  parts.push([rect(document.querySelector(".core")), rect(document.querySelector(".core > div"))].filter(Boolean));
+  const SUN = D.length;                                           // the sun and its words move like a world: down only
+  let sy = B.sy;
+  const top = i => Math.min(...parts[i].map(p => p.t));
+  const clash = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 2;
+  const order = parts.map((_, i) => i).sort((a, b) => top(a) - top(b));
+  for(let pass = 0; pass < 8; pass++){
+    let moved = false;
+    for(const j of order){
+      const above = order.filter(i => i !== j && top(i) <= top(j)).flatMap(i => parts[i]);
+      let dy = 0;
+      for(const q of above) for(const p of parts[j]) if(q.t <= p.t && clash(q, p)) dy = Math.max(dy, q.b - p.t);
+      if(dy <= 0) continue;
+      parts[j].forEach(p => { p.t += dy; p.b += dy; }); moved = true;
+      if(j === SUN){ sy += dy; st.setProperty("--sy", sy + "px"); }
+      else D[j].el.style.top = (parseFloat(D[j].el.style.top) + dy) + "px";
+    }
+    if(!moved) break;
+  }
+  const sky = Math.ceil(Math.max(B.h, ...parts.flat().map(p => p.b + 6)));
+  if(sky !== B.h) st.setProperty("--sky-h", sky + "px");          // the words grew, so the sky grows (card #401)
+  const qb = $("qband");
+  if((fits || 0) >= 3 || B.c === "wide" || !qb || qb.hidden || !qb.offsetHeight) return;
+  const row = qb.firstElementChild || qb;                          // Q4's first row: Q4, the road, the days left
+  const over = row.getBoundingClientRect().bottom + $("fieldwrap").scrollTop - (innerHeight - 6);
+  if(over <= 0 && (over > -4 || B.k >= 1)) return;                // it fits, with no height owed back
+  const k = Math.max(B.c === "mid" ? .68 : .86, Math.min(1, B.k - (over > 0 ? over + 1 : over + 2)/B.T.h));
+  if(Math.abs(k - B.k) < .0005) return;
+  DEEP_FIT = { key: B.c + ":" + innerWidth + "x" + innerHeight, k };
+  deepSettle((fits || 0) + 1);
+}
+/* THE TEMPERATURE LINE: the pill's own words (deriveTemp is the one writer of both) and, while
+   HOT, the served facts that turned it, as the room's WHY bar prints them */
+function deepLine(){
+  const el = $("deepline"); if(!el || !deepOn()) return;
+  const f = HOT && !State.err ? tempFacts() : [];
+  el.innerHTML = `<span class="dl-p${State.err ? " err" : ""}">${esc($("pill").textContent)}</span>`
+    + (f.length ? `<span class="dl-f">${f.join(" · ")}</span>` : "");
+}
+/* ON: the renderer has a picture. OFF: today's field, exactly, by itself.
+   Today's seats are not a function of the screen alone. The boot's layout() casts each world at
+   fy x fieldH() while the card is still short (fieldH() is the screen's base then: 648 at 1440x900);
+   the card fills, and paintField's separate() grows the field (803) and only pushes the worlds from
+   where they stand: it never re-casts them. Any later layout() (a resize, HOME, a closed
+   constellation) re-casts them at fy x 803, 1.24 times lower. P1's frame(false) ran layout(), so it
+   gave back the page as a resize would leave it, not the page he had (the review's finding 2; v244
+   itself moves the same way on a resize). So the frame keeps what it found: the field's height and
+   every world's seat and ball. OFF puts exactly that back while nothing glides, gives the glides
+   back, and runs layout() only if today's page would have re-cast the worlds (layout() ran: a
+   resize, a room, the constellation) or he is in a room. A paint while the class stood is not
+   replayed: on a crowded phone separate() is a two-state cycle (360x780: 101 px balls and no clash,
+   118 px and one clash), and today's page rests on the clear one only because of how its paints
+   fall in time; one call here would land on the other. Today's next paint (the refresh) settles any
+   words that changed meanwhile, as it would have. With no snapshot (the class was set some other
+   way) layout() runs while the balls and names land at once, as P1 did. The doors and the version
+   go back to the very places they left, every number the frame wrote is taken off, and what the
+   class held still (the masthead's padding, the card's transform) lands at once. Returns whether
+   the class stands. */
+let DEEP_HOME = null, DEEP_RO = null;
+function deepFrame(on){
+  on = !!on;
+  if(on !== deepOn()){
+    const bc = document.body.classList, cue = document.querySelector(".cuerow"), sv = $("shellv");
+    const ball = o => o.el.querySelector(".ball");
+    const still = on ? [] : [field, ...D.flatMap(o => [o.el, ...o.el.querySelectorAll(".ball,.name")])];
+    still.forEach(e => { e.style.transition = "none"; });
+    let home = null;
+    if(on){
+      DEEP_HOME = { doors: [[cue, cue.parentNode, cue.nextSibling], [sv, sv.parentNode, sv.nextSibling]], laid: false,
+        field: field.style.height, seats: D.map(o => [o.el.style.left, o.el.style.top, ball(o).style.width, ball(o).style.height]) };
+      DEEP_HOME.paper = PAPER();   // (P2B-1) the lamp as the class found it (dust() waits under the class)
+      bc.add("deep"); $("consider").append(cue);
+    } else {
+      home = DEEP_HOME; DEEP_HOME = null;
+      deepWatch(false);
+      bc.remove("deep", "w-phone", "w-mid", "w-wide", "w-tight");
+      if(home && home.paper !== PAPER()) dust();   // (P2B-1) the lamp turned under the class: today's dots catch up
+      if(home) home.doors.forEach(([el, p, nx]) => p.insertBefore(el, nx && nx.parentNode === p ? nx : null));
+      ["--sky-h", "--sx", "--sy", "--sr"].forEach(p => stage.style.removeProperty(p));
+      D.forEach(o => { o.el.style.removeProperty("--sig-w"); o.el.style.removeProperty("--bd"); });
+      $("deepline").textContent = "";
+      if(stage.getAnimations) stage.getAnimations({ subtree: true }).forEach(a => { if(a.transitionProperty) a.finish(); });
+    }
+    deepLine();
+    if(home){ field.style.height = home.field;   // today's resting field, put back while nothing glides
+      D.forEach((o, i) => { if(SYS && o.room === "radio") return;   // the constellation holds the sun's seat
+        const [l, t, w, h] = home.seats[i], b = ball(o);
+        o.el.style.left = l; o.el.style.top = t; b.style.width = w; b.style.height = h; }); }
+    else if(!on) layout();
+    if(still.length){ void host.offsetWidth; still.forEach(e => e.style.removeProperty("transition")); }
+    if(on || (home && (home.laid || stage.classList.contains("entered")))) layout();
+    else if(home) layoutSys();
+    if(on){ DEEP_HOME.laid = false; deepWatch(true); }   // the frame's own layout() is not a re-cast
+    [stage, ...still].forEach(e => { if(e.getAttribute("style") === "") e.removeAttribute("style"); });
+  }
+  return deepOn();
+}
+/* HIS FIRST SCREEN RE-FITS WHEN ITS WORDS CHANGE: one observer, alive only while the class stands
+   (made by frame(true), gone with frame(false)), on the blocks above Q4: the storm line, the
+   temperature line, the canon's label, its line, its reason row and the daily minimum. When any of
+   their heights changes on the field (never in a room) it runs deepSettle() once. It keeps the last
+   heights and does nothing when they are the same, and deepSettle() moves only the sky, never these
+   blocks, so it cannot loop. No timer, no frame loop. */
+function deepWatch(on){
+  if(DEEP_RO){ DEEP_RO.disconnect(); DEEP_RO = null; }
+  if(!on || typeof ResizeObserver !== "function") return;
+  const els = ["skyAlarm", "deepline", "clbl", "cq", "crz", "cml"].map(id => $(id)).filter(Boolean);
+  const heights = () => els.map(e => e.offsetHeight).join(" ");
+  let last = heights();
+  DEEP_RO = new ResizeObserver(() => {
+    if(!deepOn() || stage.classList.contains("entered")) return;
+    const now = heights();
+    if(now === last) return;
+    last = now; deepSettle();
+  });
+  els.forEach(e => DEEP_RO.observe(e));
+}
+/* CH 21's unheard, in one place (the 08-11 audit: one sum, one home). null = the side channel
+   did not answer, never 0. */
+function sidechUnheard(sc){
+  return sc ? (sc.runs||[]).reduce((n,t)=>n+(t.unheard||0),0) : null;
+}
+/* EVERY COUNT THE SKY DRAWS, as served: one pure function of State. null when a producer did not
+   answer, never 0. Where no single integer is served, the served rows themselves (one mark per
+   row): the docket's items routed to their world by DOCK_ROOM, SOUL's rows, the shelf's ears,
+   the planner's items by slot. Belts are the served slots.drawn, in every state (a covered month
+   draws none because the spine serves 0, or nothing because it served nothing). printed: for each
+   thing drawn one mark per row, the served integer today's page PRINTS for it, read from the very
+   fields paintField and the docket's count line read (null when not served): the renderer's proof
+   puts its rows beside these, two served values, never a difference. The year arc is GLASS's own
+   --yr, not read here. Called only after boot (DOCK_ROOM is declared further down). */
+function fieldServed(){
+  const g = State.glass, hd = State.hand, r = State.radio, d = State.soul, pl = State.planner, W = State.watch;
+  const j = State.standing && State.standing.judgement, lt = j ? j.loads_to_go : null, sl = (lt && lt.slots) || {};
+  const sh = State.learn && State.learn.shelf;
+  const orbOf = it => D.findIndex(o => o.room === (DOCK_ROOM[it.room] || it.room));
+  const slot = s => pl.items.filter(x => x && x.slot === s);
+  const served = (o, k) => o && Number.isInteger(o[k]) ? o[k] : null;   // the integer as served, or null
+  return {
+    stars: g && g.score && g.score.total != null ? g.score.total : null,
+    hand: hd == null ? null : { unknown: (hd.unknowns || []).length > 0,
+      byOrb: D.map((o, i) => { const mine = (hd.items || []).filter(it => orbOf(it) === i);
+        return { front: mine.filter(it => it.tier === "front"), fold: mine.filter(it => it.tier === "fold") }; }) },
+    belts: lt == null ? null : { state: lt.state, drawn: sl.drawn ?? null, beyond: sl.beyond ?? null },
+    printed: { soul: { confirmed: served(d, "confirmed"), total: served(d, "total") },
+      learn: { going_in: served(sh && sh.counts, "ears"), listening: served(sh && sh.counts, "listening"),
+               reading: served(sh && sh.counts, "reading") },
+      docket: { front: served(hd, "count_front"), all: served(hd, "count_total") },
+      planner: { morning: served(pl && pl.today, "morning"), daily: served(pl && pl.today, "daily") } },
+    rings: { ch19: r && r.unread != null ? r.unread : null, ch21: sidechUnheard(State.sidech) },
+    crown: d && Array.isArray(d.rows) ? d.rows.map(x => !!x.confirmed) : null,
+    moons: sh && Array.isArray(sh.ears) ? sh.ears.map(b => b.format === "read" ? "read" : "listen") : null,
+    polar: pl && pl.today && Array.isArray(pl.items)
+      ? { morning: { of: slot("morning"), lit: pl.today.morning ?? null }, daily: { of: slot("daily"), lit: pl.today.daily ?? null } }
+      : null,
+    spots: W ? (W.down || []).filter(t => t !== "the watch itself") : null,
+    dark: W ? !!(W.checks || []).find(c => c && c.target === "the watch itself" && !c.ok) : null };
+}
+/* THE PAGE SPEAKS: a cancelable "almanac:<name>" event on window. True when a listener took it
+   (preventDefault); with no renderer it is false and the page does what it does today. A
+   listener that throws is the browser's to report, never this caller's. */
+function deepSay(name, detail){
+  try{ return !window.dispatchEvent(new CustomEvent("almanac:" + name, { detail: detail === undefined ? null : detail, cancelable: true })); }
+  catch(_){ return false; }
+}
+/* THE DOOR: the renderer's whole view of the page, frozen. Read-only by convention; v must match
+   the renderer's. Nothing else is put on window. */
+window.ALMANAC_DESK = Object.freeze({ v: 1,
+  state: () => State, active: () => ACTIVE, sys: () => SYS,
+  worlds: Object.freeze(D.map((o, i) => Object.freeze({ i, k: o.k, hue: o.hue, room: o.room, ring: !!o.ring, el: o.el }))),
+  enter: i => enter(i), home: () => goHome(), docketOpen: () => !$("dockWrap").hidden,
+  served: () => fieldServed(), frame: on => deepFrame(on), box: () => deepBox() });
+/* ═══ END DEEP FIELD ═══ */
 function layout(){
+  if(deepOn()){ if(DEEP_HOME) DEEP_HOME.laid = true; deepClass(); }   // today would re-cast the seats here
+  if(deepOn() && !stage.classList.contains("entered")) return deepLayout();
   const entered = stage.classList.contains("entered");
   const W = innerWidth, H = fieldH();
   field.style.height = H + "px";
@@ -3267,7 +3943,7 @@ function layout(){
     const b = o.el.querySelector(".ball");
     b.style.width = r + "px"; b.style.height = r + "px";
     if(entered){
-      const n = D.length, span = Math.min(W*0.62, 660), x0 = W/2 - span/2;
+      const n = D.length, span = Math.min(W*(deepOn() ? .96 : .62), 660), x0 = W/2 - span/2;
       o.el.style.left = (x0 + (i+0.5)*(span/n)) + "px";
       o.el.style.top  = Math.round(H/2) + "px";
     } else {
@@ -3298,6 +3974,7 @@ function layout(){
    smaller is not. */
 function separate(){
   if(SYS) return;   // the constellation owns the sky; the frozen field waits
+  if(deepOn()) return deepSettle();   // the deep field keeps its picked seats; only live words may push
   const W = innerWidth, H = fieldH(), GAP = 14, EDGE = 6;
   /* the card's height moves with what it carries — a practice row, a mirror
      note — and three paint paths call this without layout() (card #401): the
@@ -3496,10 +4173,12 @@ function daysLeftInMonth(){
 function deriveTemp(){
   HOT = tempFacts().length > 0;
   document.body.classList.toggle("hot", HOT);
+  deepSay("temp", { hot: HOT, err: !!State.err });
   const pill = $("pill");
-  if(State.err){ pill.textContent = "SPINE UNREACHABLE"; pill.classList.remove("on"); return; }
+  if(State.err){ pill.textContent = "SPINE UNREACHABLE"; pill.classList.remove("on"); deepLine(); return; }
   pill.textContent = HOT ? "HOT · THE NUMBERS TURNED IT" : "COLD · NOTHING IS ASKING";
   pill.classList.toggle("on", HOT);
+  deepLine();
 }
 function whyBar(){
   const f = tempFacts();
@@ -3595,7 +4274,7 @@ function paintField(){
   /* the RADIO orb is the parent star now — its signal is the ROLLUP of the
      whole system: the channel's unread + the side channel's unheard */
   (() => { const sc = State.sidech, r = State.radio;
-    const un = sc ? (sc.runs||[]).reduce((n,t)=>n+(t.unheard||0),0) : null;
+    const un = sidechUnheard(sc);
     /* EITHER producer missing means the rollup is unknowable, not smaller
        (audit 2026-08-11): with && , one dead fetch rendered r.unread + 0 as a
        confident whole and OVERWROTE the honest "— · spine unavailable" the
@@ -3653,6 +4332,7 @@ function paintField(){
   paintConsider();
   paintDay();
   if(!stage.classList.contains("entered")) separate();
+  deepSay("paint");
 }
 
 /* THE DAY (card #171, his ruling 2026-09-02): the field is the header; this
@@ -4819,6 +5499,7 @@ function enter(i, direct){
     SYS ? closeSys() : openSys(); return;
   }
   if(SYS) closeSys(true);
+  deepSay("enter-pre", { i, from: ACTIVE });   // before ACTIVE changes
   ACTIVE = i;
   if(D[i].room === "learn") LR.entryPending = true;   // the landing keys off ENTRY, never render
   if(D[i].room === "glass") CM.entryPending = true;   // so does the drive (card #360)
@@ -4834,6 +5515,7 @@ function goHome(){
   cmTeardown();   // the glass's animations, timers, listeners and fetches die with the room (#360)
   svcTeardown();  // and the service cluster's (#362)
   if(SYS) closeSys(true);
+  deepSay("home-pre", { from: ACTIVE });   // before the room closes
   stage.classList.remove("entered");
   $("home").hidden = true;
   D.forEach(x => x.el.classList.remove("active"));
@@ -5249,6 +5931,7 @@ function paintSky(){
       : t.aged ? `📡 SKY · AS OF ${t.asOf.toUpperCase()} · TAP TO READ`
       : "📡 SKY · NO MAJOR STORM · RADAR";
     el.hidden = false;
+    deepSay("storm", { major, lane, trust: t });   // after the line is written
     if(!$("skyWrap").hidden) renderSky();
     return;
   }
@@ -5265,6 +5948,7 @@ function paintSky(){
     : t.said || "TAP FOR THE RADAR AND EVERY STORM";
   el.innerHTML = `${esc(top)}<span class="sub">${esc(sub)}${more}</span>`;
   el.hidden = false;
+  deepSay("storm", { major, lane, trust: t });   // after the line is written
   if(!$("skyWrap").hidden) renderSky();
 }
 /* THE READ AGES WHILE THE DESK STANDS OPEN (review of #459). Nothing
@@ -14759,6 +15443,1616 @@ else {
   pullLoadLog().then(ok => { if(ok) load(true); });
   $("readstamp").addEventListener("click", refreshNow);
 }
+})();
+</script>
+<script>
+/* ══ DEEP FIELD · THE RENDERER (card #581, port step P2A; his word 12-05: "this is the one. Build it") ══
+   The sky's renderer, in a script of its own: a parse error or a throw here can never stop the desk.
+   It reads the page ONLY through window.ALMANAC_DESK and the DOM, and says what it did through
+   window.__deepfield (read only). His switch is the address: #deep=off, #deep=on or #deep=cuts,
+   remembered in almanac_deep. With no hash and nothing remembered it does NOTHING (DEEP_DEFAULT is
+   "off" until the ship): no context, no listener, no class. Otherwise, while the page is visible: a
+   WebGL context, the scene compiled, a timing probe unless he forced it, then the class
+   (ALMANAC_DESK.frame(true)) and the first frame in one task. Any fault takes the class off (today's
+   field comes back through frame(false)) and the version pill says " · CLASSIC" and why. It draws
+   only when the DOM it follows moves: no timer, no loop, nothing at rest.
+   (P2B-1) The scene is the real sky: the sun, eight lit worlds, one star for each point of the build,
+   hot and cold, daylight; a fade asks for the frames it needs (hot 1.6 s, the light 0.9 s) and then stops. */
+(() => { "use strict";
+/* ── THE PURE PARTS (the tests lift this block out and run it under node) ── */
+const DEEP_DEFAULT = "off";
+/* his switch in the address: deep=off|on|cuts between "#" or "&" separators; null when absent */
+function deepToken(hash){
+  const m = /(?:^#|&)deep=(off|on|cuts)(?=&|$)/.exec(hash || "");
+  return m ? m[1] : null;
+}
+/* the switch: the hash wins and is remembered; then what was remembered; then the default */
+function deepDecide(hashValue, storedValue, dflt){
+  const r = (run, cuts, store, fault) => ({ run, cuts, store, fault });
+  if(hashValue === "off") return r("no", false, "off", null);
+  if(hashValue === "on") return r("force", false, "on", null);
+  if(hashValue === "cuts") return r("force", true, "cuts", null);
+  if(storedValue === "off") return r("no", false, null, null);
+  if(storedValue === "on") return r("force", false, null, null);
+  if(storedValue === "cuts") return r("force", true, null, null);
+  if(typeof storedValue === "string" && storedValue.startsWith("fault:")) return r("no", false, null, storedValue.slice(6));
+  return r(dflt === "probe" ? "probe" : "no", false, null, null);
+}
+/* the probe's verdict: the first draw is the driver's warm-up and is dropped; a median over 40 ms is slow */
+function probeVerdict(samplesMs){
+  const s = samplesMs.slice(1).sort((a, b) => a - b), n = s.length;
+  const median = !n ? Infinity : n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  return { slow: !(median <= 40), median };
+}
+/* the pixel budget: dpr capped at 2; moving 0.5 / 1 / 2 MP by width class; a rest frame up to 3 MP */
+const MOVING_MP = { phone: .5e6, mid: 1e6, wide: 2e6 };
+function deepBudget(cssW, cssH, dpr, cls, moving){
+  const budget = moving ? MOVING_MP[cls] : 3e6, area = cssW * cssH;
+  const scale = Math.min(Math.min(dpr || 1, 2), area > 0 ? Math.sqrt(budget / area) : 1);
+  return { w: Math.max(1, Math.floor(cssW * scale)), h: Math.max(1, Math.floor(cssH * scale)), scale };
+}
+/* a seat from two rects: the centre and the radius of a ball (or the sun), in the canvas's own px */
+function seatOf(r, origin){
+  return { x: r.left - origin.left + r.width / 2, y: r.top - origin.top + r.height / 2, r: r.width / 2 };
+}
+/* (P2B-1) what was served, read as it is: a non-negative integer, else null (unknown is never 0) */
+const whole = v => (typeof v === "number" && Number.isInteger(v) && v >= 0) ? v : null;
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOut = t => 1 - (1 - t) * (1 - t);
+/* THE STARS: star k has ONE place for ever, a seeded hash of k alone. It never reads N: the build's next
+   point adds one star and moves none. Three depths, five tints, a steep brightness law (many faint, few bright). */
+const h32 = (k, salt) => { let x = (Math.imul(k | 0, 0x9E3779B1) ^ Math.imul(salt | 0, 0x85EBCA6B)) >>> 0;
+  x ^= x >>> 16; x = Math.imul(x, 0x7FEB352D); x ^= x >>> 15; x = Math.imul(x, 0x846CA68B); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
+const TINTS = [[0.62, 0.73, 1.0], [0.80, 0.87, 1.0], [1.0, 0.97, 0.93], [1.0, 0.87, 0.68], [1.0, 0.73, 0.54]];   // blue · blue-white · white · yellow · orange
+function starOf(k){                                // k = 1..N
+  const hd = h32(k, 11), depth = hd < 0.70 ? 0 : hd < 0.93 ? 1 : 2;
+  const m = Math.pow(h32(k, 23), 4.2);
+  const ht = h32(k, 37), tint = ht < 0.10 ? 0 : ht < 0.36 ? 1 : ht < 0.68 ? 2 : ht < 0.90 ? 3 : 4;
+  const bright = depth === 0 ? (0.15 + 0.70 * m) * 0.60 : depth === 1 ? (0.24 + 0.85 * m) * 0.95 : (0.42 + 1.0 * m) * 1.35;
+  const size = depth === 0 ? 0.40 + 0.18 * m : depth === 1 ? 0.52 + 0.32 * m : 0.72 + 0.55 * m;   // gaussian radius, css px
+  return { u: h32(k, 53), v: h32(k, 71), depth, size, bright, tint };
+}
+const STAR_E = [0.10, 0.24, 0.45], STAR_K = [0.10, 0.22, 0.40];   // per depth: how far a camera's zoom and a tilt move it
+/* star k's home at rest: its own box (the scroller's width by its visible height, from the canvas's top-left), never the
+   canvas's data-grown height, so a sky that grows with its words moves no star */
+function starHome(k, box){
+  const s = starOf(k);
+  return { x: s.u * box.w, y: s.v * box.h };
+}
+/* A STAR IS NEVER PUNCTUATION: a star within 4 px of a word's ink dims to a tenth, feathered to full at 9 px. It keeps its
+   place and is still handed to the frame. places[j] = {x, y}; boxes = [{x0, y0, x1, y1}]; one factor per place. */
+function starMask(places, boxes){
+  const out = places.map(() => 1);
+  if(!boxes.length) return out;
+  const X0 = Math.min(...boxes.map(b => b.x0)) - 10, X1 = Math.max(...boxes.map(b => b.x1)) + 10;
+  const Y0 = Math.min(...boxes.map(b => b.y0)) - 10, Y1 = Math.max(...boxes.map(b => b.y1)) + 10;
+  places.forEach((p, j) => {
+    if(p.x < X0 || p.x > X1 || p.y < Y0 || p.y > Y1) return;
+    let d = 1e9;
+    for(const b of boxes){ const qx = clamp(p.x, b.x0, b.x1), qy = clamp(p.y, b.y0, b.y1); d = Math.min(d, Math.hypot(p.x - qx, p.y - qy)); if(d <= 4) break; }
+    if(d < 9) out[j] = lerp(.1, 1, clamp((d - 4) / 5, 0, 1));
+  });
+  return out;
+}
+/* one fade's value at a moment: both ends exact; no length is the end at once */
+function fadeAt(from, to, t0, ms, now, ease){
+  if(!(ms > 0) || now >= t0 + ms) return to;
+  if(now <= t0) return from;
+  return from + (to - from) * ease((now - t0) / ms);
+}
+/* one fade's step: nothing known keeps what is drawn; the first known value is instant (no boot shows a change); a
+   new target starts from the value drawn now; without motion it lands at once. f = { from, to, t0, v, run } */
+function fadeTo(f, target, now, ms, ease, motion){
+  if(target === null || target === undefined) return f;
+  if(!f) return { from: target, to: target, t0: now, v: target, run: false };
+  if(target !== f.to) f = { from: f.v, to: target, t0: now, v: f.v, run: true };
+  if(!f.run) return f;
+  const v = motion ? fadeAt(f.from, f.to, f.t0, ms, now, ease) : f.to;
+  return { from: f.from, to: f.to, t0: f.t0, v, run: v !== f.to };
+}
+/* the in-move probe (BUILD-BRIEF A5b): a move's frame times. Slow after 10 frames when the mean gap of frames 1 to 9 is
+   over 55 ms; or a move that ended after 4 to 9 frames with EVERY gap after the first over 55 ms (one hitch is not slow) */
+function moveVerdict(times){
+  const n = times.length;
+  if(n >= 10) return { slow: (times[9] - times[1]) / 8 > 55, n };
+  if(n < 4) return { slow: false, n };
+  let least = Infinity;
+  for(let q = 2; q < n; q++) least = Math.min(least, times[q] - times[q - 1]);
+  return { slow: least > 55, n };
+}
+/* (P2B-2) THE TIER RULE: a row holds 14; past that, a second row. A tier's numeral is printed from 4 up (under 4 the
+   marks are the count: the eye counts three without help), and it is the number of marks DRAWN, nothing else. */
+const ROW = 14, PRINT_FROM = 4;
+function rowsOf(n){
+  if(!(n > 0)) return [];
+  const rows = Math.ceil(n / ROW), per = Math.ceil(n / rows), out = [];
+  for(let j = 0; j < rows; j++) out.push(Math.min(per, n - j * per));
+  return out;
+}
+function tierNumeral(n){ return whole(n) != null && n >= PRINT_FROM ? String(n) : ""; }
+/* R-c: a caption's clauses, split on " · " only outside every element (never inside a tag, never inside a <b>) */
+function splitClauses(html){
+  const out = []; let depth = 0, cur = "", i = 0;
+  html = String(html == null ? "" : html);
+  while(i < html.length){
+    if(html[i] === "<"){
+      const j = html.indexOf(">", i);
+      if(j < 0){ cur += html.slice(i); break; }
+      const tag = html.slice(i, j + 1);
+      if(tag.startsWith("</")) depth = Math.max(0, depth - 1);
+      else if(!tag.endsWith("/>") && !tag.startsWith("<!") && !/^<(br|wbr|img|hr|input)\b/i.test(tag)) depth++;
+      cur += tag; i = j + 1; continue;
+    }
+    if(depth === 0 && html.startsWith(" · ", i)){ out.push(cur); cur = ""; i += 3; continue; }
+    cur += html[i]; i++;
+  }
+  out.push(cur);
+  return out.length > 1 && out.every(p => p.trim()) ? out : [html];
+}
+/* WHAT WAS DRAWN, BESIDE WHAT WAS SERVED (D7): 27 keys, each { drawn, served, printed, marks, where }. marks = what is on the
+   glass (DOM nodes counted, or what the last frame handed the GPU); served = the served integer, or the number of served
+   rows for a thing drawn one node per row, null when not served; drawn = served == null ? null : marks (unknown is never
+   0); printed = the integer today's page prints for it, or null. handed = { stars, spots, belts, ch19, ch21 }. */
+const COUNT_WORLDS = ["hotshot", "work", "radio", "money", "learn", "soul"];
+function countsOf(handed, nodes, sv){
+  handed = handed || {}; nodes = nodes || {}; sv = sv || {};
+  const out = {}, n = v => whole(v) == null ? 0 : v, len = a => Array.isArray(a) ? a.length : null, pr = sv.printed || {};
+  const put = (key, marks, served, printed, where) => {
+    served = served == null ? null : served;
+    out[key] = { drawn: served == null ? null : marks, served, printed: printed == null ? null : whole(printed), marks, where };
+  };
+  put("stars", n(handed.stars), whole(sv.stars), null, "canvas");
+  put("sunspots", n(handed.spots), len(sv.spots), null, "canvas");
+  put("hotshot.belts", n(handed.belts), whole(sv.belts && sv.belts.drawn), null, "canvas");
+  put("radio.rings.ch19", n(handed.ch19), whole(sv.rings && sv.rings.ch19), null, "canvas");
+  put("radio.rings.ch21", n(handed.ch21), whole(sv.rings && sv.rings.ch21), null, "canvas");
+  const hand = sv.hand && Array.isArray(sv.hand.byOrb) ? sv.hand : null;
+  let mF = 0, mA = 0, sF = 0, sA = 0;
+  COUNT_WORLDS.forEach((k, i) => {
+    const b = hand ? hand.byOrb[i] || { front: [], fold: [] } : null;
+    const f = b ? len(b.front) || 0 : null, d = b ? len(b.fold) || 0 : null;
+    const nf = n(nodes[k + ".moonlets.front"]), nd = n(nodes[k + ".moonlets.fold"]);
+    put(k + ".moonlets.front", nf, f, null, "dom");
+    put(k + ".moonlets.fold", nd, d, null, "dom");
+    mF += nf; mA += nf + nd; if(b){ sF += f; sA += f + d; }
+  });
+  const crown = Array.isArray(sv.crown) ? sv.crown : null;
+  put("soul.crown.total", n(nodes["soul.crown.total"]), crown ? crown.length : null, pr.soul && pr.soul.total, "dom");
+  put("soul.crown.lit", n(nodes["soul.crown.lit"]), crown ? crown.filter(x => x === true).length : null, pr.soul && pr.soul.confirmed, "dom");
+  const moons = Array.isArray(sv.moons) ? sv.moons : null;
+  put("learn.moons.plain", n(nodes["learn.moons.plain"]), moons ? moons.filter(x => x !== "read").length : null, pr.learn && pr.learn.listening, "dom");
+  put("learn.moons.ringed", n(nodes["learn.moons.ringed"]), moons ? moons.filter(x => x === "read").length : null, pr.learn && pr.learn.reading, "dom");
+  [["morning", "morning", "morning"], ["day", "daily", "daily"]].forEach(([k, slot, p]) => {
+    const sl = sv.polar ? sv.polar[slot] : null, ok = !!sl && Array.isArray(sl.of) && whole(sl.lit) != null;
+    put("planning." + k + ".marks", n(nodes["planning." + k + ".marks"]), ok ? sl.of.length : null, null, "dom");
+    put("planning." + k + ".lit", n(nodes["planning." + k + ".lit"]), ok ? sl.lit : null, pr.planner && pr.planner[p], "dom");
+  });
+  put("docket.front", mF, hand ? sF : null, pr.docket && pr.docket.front, "dom");
+  put("docket.all", mA, hand ? sA : null, pr.docket && pr.docket.all, "dom");
+  return out;
+}
+/* PROOF's words (A12): one row per drawn tier, the first figure counted off the glass, the second served; never "≠", never
+   a word for a receipt. opt = { names: the eight worlds' names, day: GLASS's served day or null }. i: -2 the sky, -1 the
+   spine, -3 the docket's line (the ledger only), 0..7 the worlds. */
+function proofWords(c, sv, opt){
+  c = c || {}; sv = sv || {}; opt = opt || {};
+  const names = opt.names || [], R = [], fmt = v => Number(v).toLocaleString("en-US"), pl = (v, one, many) => v === 1 ? one : many;
+  const unk = (i, anchor, things) => R.push({ i, name: names[i] || "", anchor, thing: "— " + things, meaning: "NOT READ · NOT DRAWN", unk: true });
+  const pr = sv.printed || {};
+  const st = c.stars;
+  if(st) R.push(st.served == null ? { i: -2, name: "THE SKY", anchor: null, thing: "— STARS", meaning: "NOT READ · NOT DRAWN", unk: true }
+    : { i: -2, name: "THE SKY", anchor: null, thing: `${fmt(st.marks)} ${pl(st.marks, "STAR", "STARS")}`, meaning: `BUILD ${fmt(st.served)}` });
+  const sp = c.sunspots;
+  if(sp) R.push(sp.served == null ? { i: -1, name: "THE SPINE", anchor: null, thing: "— SPOTS", meaning: "NOT READ · NOT DRAWN", unk: true }
+    : sp.marks === 0 && sp.served === 0 ? { i: -1, name: "THE SPINE", anchor: null, thing: "NONE DOWN", meaning: "" }
+    : { i: -1, name: "THE SPINE", anchor: null, thing: `${fmt(sp.marks)} ${pl(sp.marks, "SPOT", "SPOTS")}`, meaning: (sv.spots || []).map(s => String(s).toUpperCase()).join(" · ") });
+  const be = c["hotshot.belts"];
+  if(be){ const b = sv.belts || {};
+    if(be.served == null) unk(0, "belts", "BELTS");
+    else R.push({ i: 0, name: names[0] || "", anchor: "belts", thing: `${fmt(be.marks)} ${pl(be.marks, "BELT", "BELTS")}`,
+      meaning: b.state === "covered" ? "COVERED" : `${fmt(be.served)} SLOTS DRAWN` + (whole(b.beyond) ? ` · +${fmt(b.beyond)} BEYOND` : "") }); }
+  const docketUnread = COUNT_WORLDS.every(k => c[k + ".moonlets.front"] && c[k + ".moonlets.front"].served == null);
+  COUNT_WORLDS.forEach((k, i) => {
+    const f = c[k + ".moonlets.front"], d = c[k + ".moonlets.fold"]; if(!f || !d) return;
+    if(f.served == null){ unk(i, "front", "MOONS"); return; }
+    if(f.marks > 0) R.push({ i, name: names[i] || "", anchor: "front", thing: `${fmt(f.marks)} ${pl(f.marks, "MOON", "MOONS")}`, meaning: "ON THE FRONT" });
+    if(d.marks > 0) R.push({ i, name: names[i] || "", anchor: "fold", thing: `${fmt(d.marks)} HOLLOW`, meaning: "ON THE FOLD" });
+  });
+  const df = c["docket.front"], da = c["docket.all"];
+  if(df && da) R.push(docketUnread ? { i: -3, name: "THE DOCKET", anchor: null, thing: "— ROWS", meaning: "NOT READ · NOT DRAWN", unk: true }
+    : { i: -3, name: "THE DOCKET", anchor: null, thing: `${df.printed == null ? "—" : fmt(df.printed)} ON THE FRONT`, meaning: `${da.printed == null ? "—" : fmt(da.printed)} IN ALL` });
+  const ring = (key, anchor, one, many, ch) => { const v = c[key]; if(!v) return;
+    if(v.served == null) unk(2, anchor, many);
+    else if(v.marks > 0 || v.served > 0) R.push({ i: 2, name: names[2] || "", anchor, thing: `${fmt(v.marks)} ${pl(v.marks, one, many)}`, meaning: `${fmt(v.served)} ON ${ch}` }); };
+  ring("radio.rings.ch19", "heavy", "BOLD RING", "BOLD RINGS", "CH 19");
+  ring("radio.rings.ch21", "fine", "FINE RING", "FINE RINGS", "CH 21");
+  const moon = (key, anchor, one, many, p, word) => { const v = c[key]; if(!v) return;
+    if(v.served == null) unk(4, anchor, many);
+    else if(v.marks > 0 || v.served > 0) R.push({ i: 4, name: names[4] || "", anchor, thing: `${fmt(v.marks)} ${pl(v.marks, one, many)}`, meaning: `${p == null ? "—" : fmt(p)} ${word}` }); };
+  moon("learn.moons.plain", "plain", "PLAIN MOON", "PLAIN MOONS", pr.learn && pr.learn.listening, "LISTENING");
+  moon("learn.moons.ringed", "ringed", "RINGED MOON", "RINGED MOONS", pr.learn && pr.learn.reading, "READING");
+  const cl = c["soul.crown.lit"], ct = c["soul.crown.total"];
+  if(cl && ct){
+    if(ct.served == null) unk(5, "crown", "CROWN");
+    else { R.push({ i: 5, name: names[5] || "", anchor: "crown", thing: `${fmt(cl.marks)} LIT`, meaning: `${cl.printed == null ? "—" : fmt(cl.printed)} CONFIRMED` });
+      R.push({ i: 5, name: names[5] || "", anchor: "total", thing: `${fmt(ct.marks)} IN ALL`, meaning: `${ct.printed == null ? "—" : fmt(ct.printed)}` }); }
+  }
+  [["morning", "south", "MORNING"], ["day", "north", "THE DAY"]].forEach(([k, anchor, word]) => {
+    const l = c["planning." + k + ".lit"], m = c["planning." + k + ".marks"]; if(!l || !m) return;
+    if(m.served == null) unk(6, anchor, "LIT");
+    else R.push({ i: 6, name: names[6] || "", anchor, thing: `${fmt(l.marks)} OF ${fmt(m.marks)} LIT`, meaning: `${word} ${l.printed == null ? "—" : fmt(l.printed)}` });
+  });
+  R.push({ i: 7, name: names[7] || "", anchor: "arc", thing: "THE LIT ARC", meaning: whole(opt.day) != null ? `DAY ${fmt(opt.day)}` : "NOT READ", unk: whole(opt.day) == null });
+  /* (P2B-2-FIX) the mock's order: the sky, the spine, then world by world, each world's own tiers before its docket rows
+     (SOUL's count of all last), then the docket's line. A world is named once in the ledger and its lines stand under it
+     as the mock's, so each hairline is as short as the mock's. Equal keys keep the order they were pushed in. */
+  const TIER = { front: 2, fold: 3, total: 4 }, grp = i => i === -2 ? 0 : i === -1 ? 1 : i >= 0 ? 2 : 3;
+  return R.map((r, n) => ({ r, n })).sort((a, b) => grp(a.r.i) - grp(b.r.i) || a.r.i - b.r.i
+    || (TIER[a.r.anchor] || 0) - (TIER[b.r.anchor] || 0) || a.n - b.n).map(x => x.r);
+}
+/* (CUT1-FIX F6) "EVERY MARK COUNTED" is true only when a read has landed and every key's marks are its served figure (a key
+   that was not served draws nothing). With nothing read nothing was counted; a mismatch prints both figures and no claim. */
+function claimHolds(c, landed){
+  if(!landed || !c || typeof c !== "object") return false;
+  const v = Object.values(c);
+  return v.length > 0 && v.every(x => !!x && (x.served == null ? x.marks === 0 && x.drawn == null : x.drawn === x.served));
+}
+/* ── END OF THE PURE PARTS ── */
+
+/* the module's state: what was decided, what is drawn, how the context fares */
+const KEY = "almanac_deep", LOSS_WINDOW_MS = 600000, LOST_MARK_MS = 5000;
+const GL_ATTRS = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false,
+  preserveDrawingBuffer: false, powerPreference: "low-power" };
+const S = { w: 0, h: 0, dpr: 1, cls: "phone", paper: false, hot: false, err: false, light: null, t: 0,
+  sun: { x: 0, y: 0, r: 0 }, worlds: [],
+  moving: false, motion: false, k: 1, dim: { worlds: [], sun: 1 }, glowY: 0, year: null, fresh: false,
+  stars: null, cnt: { belts: null, ch19: null, ch21: null, spots: null }, starBox: { w: 0, h: 0 }, ink: [], sky: { y0: 0, h: 1 },
+  front: -1, arrive: null };                       // (P2B-2) the arrival: the light's front from the sun, px (-1: none)
+let mode = "off", offWhy = null, decided = null, cuts = false, raf = 0, frames = 0, contexts = 0, probeRes = null,
+  seats = null, gl = null, loseExt = null, canvas = null, booted = false, waiting = false, final = false,
+  isLost = false, lostAt = -Infinity, lostT = 0, title0, mo = null, ro = null, sized = "", hues = [];
+const vars = {};
+const byId = id => document.getElementById(id);
+
+/* S2 THE SWITCH: read the hash once, remember what it says; true when the renderer should try */
+function decide(){
+  const hv = deepToken(location.hash);
+  let sv = null;
+  try{ sv = localStorage.getItem(KEY); }catch(_){}
+  decided = Object.freeze(deepDecide(hv, sv, DEEP_DEFAULT));
+  cuts = decided.cuts;
+  if(decided.store) save(decided.store);
+  if(decided.run !== "no") return true;
+  if(decided.fault !== null) deepOff(decided.fault, "fault");   // loud until he acts
+  else offWhy = hv === "off" || sv === "off" ? "switch off" : "default off";
+  return false;
+}
+function save(v){ try{ localStorage.setItem(KEY, v); }catch(_){} }
+
+/* S3 THE GATE: a context, the scene compiled, the probe unless forced, then the class and the first frame */
+function boot(){
+  booted = true;
+  const desk = window.ALMANAC_DESK;
+  if(!desk || desk.v !== 1) throw new Error("the page's door (ALMANAC_DESK v1) is missing");
+  canvas = byId("deep");
+  if(!canvas) throw new Error("the canvas #deep is missing");
+  contexts++;
+  try{ gl = canvas.getContext("webgl", GL_ATTRS); }catch(_){ return deepOff("context failed", "fault"); }
+  if(!gl) return deepOff("no webgl", "fault");
+  if(gl.isContextLost()) return deepOff("context failed", "fault");
+  loseExt = gl.getExtension("WEBGL_lose_context");
+  canvas.addEventListener("webglcontextlost", guard(e => { e.preventDefault(); lost(); }));
+  canvas.addEventListener("webglcontextrestored", guard(restored));
+  if(!scene.init(gl)) return deepOff("shader failed", "fault");
+  hues = window.ALMANAC_DESK.worlds.map(w => String(w.hue).split(",").map(v => +v / 255));
+  S.hot = document.body.classList.contains("hot");
+  S.err = !!(desk.state() || {}).err;
+  if(decided.run === "probe"){
+    probe();
+    if(probeRes.slow) return deepOff("slow", "fault");
+    save("on");
+  }
+  follow();
+  goOn();
+}
+/* four draws at the moving budget, each fenced by a 1-pixel read; the class is never added when slow */
+function probe(){
+  const px = new Uint8Array(4), samples = [];
+  for(let i = 0; i < 4; i++){
+    const t0 = performance.now();
+    paint(true, t0);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    samples.push(performance.now() - t0);
+  }
+  const v = probeVerdict(samples);
+  probeRes = Object.freeze({ slow: v.slow, median: v.median, samples: Object.freeze(samples) });
+}
+/* the class on, and the first frame drawn from the seats it gives, in the same task: no paint between */
+function goOn(){
+  mode = "gl"; offWhy = null;
+  if(!window.ALMANAC_DESK.frame(true)) throw new Error("the frame did not stand");
+  live();                                                         // (P2B-2) the sun live, quiet, the marks and captions
+  draw(false, performance.now());
+  writeCounts();
+  watch(true);
+}
+/* (P2B-2) while the class stands: #deepsun is a control, #orbs says quiet, every mark and caption is laid */
+function live(){
+  const sun = byId("deepsun");
+  if(sun){ sun.setAttribute("data-live", ""); sun.hidden = false; }
+  quiet(); seenStamp();
+  paintMarks();
+}
+function quiet(){
+  const ob = byId("orbs"); if(!ob) return;
+  if(S.err) ob.setAttribute("data-quiet", ""); else ob.removeAttribute("data-quiet");
+}
+
+/* S4 THE LADDER: every fault takes the class off, gives today's field back and says so on the pill */
+function guard(fn){
+  return function(...a){ try{ return fn.apply(this, a); }catch(e){ fail(e); } };
+}
+function fail(e){
+  try{ deepOff("error: " + String((e && e.message) || e).slice(0, 80), "fault"); }catch(_){ final = true; }
+}
+/* kind "fault": off for this page life, the mark shown; "lost": off until the context is restored */
+function deepOff(reason, kind){
+  if(raf) cancelAnimationFrame(raf);
+  raf = 0; mode = "off"; offWhy = reason;
+  watch(false);
+  if(kind === "fault"){
+    final = true; mark(reason);
+    if(gl && !gl.isContextLost()) scene.dispose();
+  }
+  try{ unmarkAll(); }catch(_){}                                   // (P2B-2) no trace: marks, PROOF, the ledger, the captions
+  if(document.body.classList.contains("deep") && window.ALMANAC_DESK) window.ALMANAC_DESK.frame(false);
+}
+function mark(reason){
+  const sv = byId("shellv");
+  if(!sv) return;
+  if(title0 === undefined) title0 = sv.getAttribute("title");
+  sv.setAttribute("data-deep-off", reason);
+  sv.setAttribute("title", (title0 ? title0 + "\n" : "") + "DEEP FIELD is off: " + reason
+    + ". Add #deep=on to the address to try again.");
+  console.warn("deep: off, " + reason);
+}
+function unmark(){
+  const sv = byId("shellv");
+  if(!sv || title0 === undefined) return;
+  sv.removeAttribute("data-deep-off");
+  if(title0 === null) sv.removeAttribute("title"); else sv.setAttribute("title", title0);
+}
+/* a lost context: the class off at once; marked if it is not back in 5 s; a second loss in 10 minutes is final */
+function lost(){
+  if(isLost || final) return;
+  isLost = true;
+  const now = performance.now(), twice = now - lostAt < LOSS_WINDOW_MS;
+  lostAt = now;
+  if(twice){
+    save("fault:context lost twice");
+    return deepOff("context lost twice", "fault");
+  }
+  deepOff("context lost", "lost");
+  lostT = setTimeout(guard(() => { if(isLost && !final) mark("context lost"); }), LOST_MARK_MS);
+}
+function restored(){
+  if(!isLost || final) return;
+  clearTimeout(lostT);
+  isLost = false; sized = "";
+  if(!scene.init(gl)) return deepOff("shader failed", "fault");
+  unmark();
+  goOn();
+}
+/* motion is allowed without reduced motion, without cuts and while visible, asked on every use */
+function motionOK(){
+  return !cuts && !document.hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* S5 THE CANVAS: as wide as the scroller, as tall as the field or the scroller, inside the pixel budget */
+function draw(moving, now){
+  if(getComputedStyle(canvas).display === "none") return false;   // a room: P3 gives the canvas the room
+  const more = paint(moving, now);
+  frames++;
+  seats = { sun: { ...S.sun }, worlds: S.worlds.map(w => ({ x: w.x, y: w.y, r: w.r })) };
+  return more;
+}
+function paint(moving, now){
+  const desk = window.ALMANAC_DESK, fw = byId("fieldwrap"), fe = byId("field");
+  const cssW = fw.clientWidth, cssH = Math.max(fe.offsetHeight, fw.clientHeight);
+  setVar("--deep-w", cssW); setVar("--deep-h", cssH);
+  const bx = desk.box(), cls = bx.c, b = deepBudget(cssW, cssH, window.devicePixelRatio, cls, moving);
+  if(canvas.width !== b.w || canvas.height !== b.h){ canvas.width = b.w; canvas.height = b.h; }
+  if(sized !== b.w + "x" + b.h){ sized = b.w + "x" + b.h; scene.size(b.w, b.h); }
+  const o = canvas.getBoundingClientRect(), core = fe.querySelector(".core"), st = desk.state() || {};
+  S.w = cssW; S.h = cssH; S.dpr = b.scale; S.cls = cls; S.t = now / 1000;
+  S.paper = document.documentElement.classList.contains("paper");
+  S.light = st.at ? (st.err ? 0 : 1) : (st.err ? 0 : null);   // null: no read yet (the first light is drawn lit)
+  S.sun = core ? seatOf(core.getBoundingClientRect(), o) : { x: 0, y: 0, r: 0 };
+  S.worlds = desk.worlds.map((w, i) => Object.assign(seatOf(w.el.querySelector(".ball").getBoundingClientRect(), o),
+    { hue: hues[i] }));
+  /* (P2B-1) the rest of the frame's state, read from the DOM; the served values and the words' ink only on a paint */
+  S.moving = !!moving; S.motion = motionOK(); S.k = +bx.k > 0 ? +bx.k : 1;
+  S.dim = { worlds: desk.worlds.map(w => opacityOf(w.el)), sun: core ? opacityOf(core) : 1 };
+  const orbs = byId("orbs"), ring = desk.worlds.find(w => w.ring), rb = ring && ring.el.querySelector(".ball");
+  S.glowY = orbs ? orbs.getBoundingClientRect().bottom - o.top : cssH;
+  const yr = rb ? parseFloat(rb.style.getPropertyValue("--yr")) : NaN;
+  S.year = yr >= 0 && yr <= 1 ? yr : null;
+  S.fresh = !!(ring && ring.el.classList && ring.el.classList.contains("fresh"));
+  S.starBox = { w: cssW, h: fw.clientHeight };
+  const fwTop = fw.getBoundingClientRect().top;                      // (B15) the sky's frame as the mock's: from the page top
+  S.sky = { y0: fwTop, h: fwTop + fw.clientHeight };
+  if(reread.served){ reread.served = false; readServed(desk); }
+  /* (P2B-2) THE ARRIVAL: once per page life, at the first frame on the field with a read landed and motion allowed, a ring
+     of light leaves the sun and each world is lit as it passes (900 ms, easeOut). No word, figure, mark or tap waits. */
+  if(!arrived && S.light === 1 && onField()){
+    arrived = true;
+    if(S.motion) S.arrive = { t0: now, max: Math.max(0, ...S.worlds.map(w => Math.hypot(w.x - S.sun.x, w.y - S.sun.y))) + 60 };
+  }
+  S.front = -1;
+  if(S.arrive){ const f = (now - S.arrive.t0) / 900; if(f < 1 && S.motion) S.front = easeOut(Math.max(0, f)) * S.arrive.max; else S.arrive = null; }
+  /* the ink is measured on a paint or a resize, and when a still frame finds the seats moved (deepSettle, a glide's end);
+     never before the class stands (the probe's frames see today's layout) and never per frame of a move */
+  const geo = S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1)).join(";") + "|" + S.sun.x.toFixed(1) + "," + S.sun.y.toFixed(1)
+    + "|" + S.glowY.toFixed(1) + "|" + cssW;
+  if(document.body.classList.contains("deep") && (reread.ink || (!moving && geo !== inkGeo))){
+    reread.ink = false; inkGeo = geo; S.ink = inkBoxes(desk, fe, o);
+  }
+  return scene.draw(S) === true || S.front >= 0;
+}
+function setVar(name, px){
+  if(vars[name] === px) return;
+  vars[name] = px; canvas.style.setProperty(name, px + "px");
+}
+/* (P2B-1) a node's own opacity (the page dims every world but RADIO, and the sun, while RADIO's constellation is open) */
+function opacityOf(el){
+  const v = parseFloat(getComputedStyle(el).opacity);
+  return v >= 0 && v <= 1 ? v : 1;
+}
+/* (P2B-1) the served counts the picture draws, straight from the page's one table (fieldServed): never worked out */
+function readServed(desk){
+  const sv = desk.served() || {};
+  S.stars = whole(sv.stars);
+  S.cnt = { belts: whole(sv.belts && sv.belts.drawn), ch19: whole(sv.rings && sv.rings.ch19), ch21: whole(sv.rings && sv.rings.ch21),
+    spots: Array.isArray(sv.spots) ? sv.spots.length : null };   // (P2B-2) one spot per served name
+}
+/* (P2B-1) THE INK of today's words on bare sky, line by line (the glyphs' own box, not the taller line box), in the
+   canvas's px: each world's name and caption, the spine's two lines, the temperature line. The measuring context is
+   never attached and never drawn on: the page still has one canvas of its own here. Not in a room. */
+let inkCtx = null, inkGeo = "";
+function inkBoxes(desk, fe, o){
+  const out = [], stg = byId("stage");
+  if(stg && stg.classList && stg.classList.contains("entered")) return out;
+  desk.worlds.forEach(w => { inkOf(w.el.querySelector(".name"), o, out); inkOf(w.el.querySelector(".sig"), o, out);
+    inkOf(w.el.querySelector(".df-k"), o, out); w.el.querySelectorAll(".df-p").forEach(p => inkOf(p, o, out)); });   // (P2B-2) its own words too
+  inkOf(fe.querySelector(".core .t"), o, out); inkOf(fe.querySelector(".core .s"), o, out); inkOf(byId("deepline"), o, out);
+  return out;
+}
+function inkOf(el, o, out){
+  if(!el) return out;
+  const cs = getComputedStyle(el);
+  if(cs.display === "none" || cs.visibility === "hidden" || !(el.offsetWidth >= 3 && el.offsetHeight >= 3)) return out;
+  if(!inkCtx) inkCtx = document.createElement("canvas").getContext("2d");
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let n;
+  while((n = walk.nextNode())){
+    const t = n.nodeValue; if(!t.trim()) continue;
+    const pc = getComputedStyle(n.parentElement); if(pc.display === "none" || pc.visibility === "hidden") continue;
+    inkCtx.font = `${pc.fontStyle} ${pc.fontWeight} ${pc.fontSize} ${pc.fontFamily}`;
+    const m = inkCtx.measureText(t.trim()), fa = m.fontBoundingBoxAscent, ls = parseFloat(pc.letterSpacing) || 0;
+    const rg = document.createRange(); rg.selectNodeContents(n);
+    for(const r of rg.getClientRects()){
+      if(r.width < 1) continue;
+      const fh = (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent) || r.height, top = r.top + (r.height - fh) / 2 + fa;   // this line's baseline
+      out.push({ x0: r.left - o.left, y0: top - m.actualBoundingBoxAscent - o.top, x1: r.right - ls - o.left, y1: top + m.actualBoundingBoxDescent - o.top });
+    }
+  }
+  return out;
+}
+
+/* S6 THE FOLLOWER: the DOM moves, one frame is drawn; while a glide runs each frame re-reads the seats */
+function need(){
+  if(!raf && mode === "gl" && !document.hidden) raf = requestAnimationFrame(tick);
+}
+/* (P2B-1) more: the scene asked for one more frame (a fade still runs). A move's frames (a glide or a fade) are drawn at
+   the moving budget and timed by the in-move probe; the frame after it ends is drawn once, sharp; then nothing. A slow
+   move turns on cuts for this page life (not stored): the look stays and every later fade lands at once. */
+let more = false, moveT = [];
+const reread = { served: true, ink: true };
+const tick = guard(now => {
+  raf = 0;
+  if(mode !== "gl") return;
+  const moving = motionOK() && (gliding() || more);
+  if(moving){ moveT.push(now); if(moveT.length === 10 && moveVerdict(moveT).slow) cuts = true; }
+  else if(moveT.length){ if(moveVerdict(moveT).slow) cuts = true; moveT = []; }
+  more = draw(moving, now) === true;
+  if(!moving && !more && onField() && marksGeo !== seatsKey()){   // (P2B-2) a glide's end: the marks laid where the worlds stand
+    paintMarks(); if(proofOn) paintProof(); reread.ink = true; more = true;
+  }
+  writeCounts(); seenStamp();
+  if(moving || more) need();
+});
+function seatsKey(){ return S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1) + "," + w.r.toFixed(1)).join(";") + "|" + S.cls; }
+function gliding(){
+  const o = byId("orbs");
+  return !!(o && o.getAnimations) && o.getAnimations({ subtree: true }).some(a => a.transitionProperty && a.playState === "running");
+}
+function watch(on){
+  if(mo){ mo.disconnect(); ro.disconnect(); }
+  if(!on) return;
+  if(!mo){
+    mo = new MutationObserver(guard(recs => {
+      if(!document.body.classList.contains("deep")){ unmarkAll(); return; }   // (P2B-2) an outside frame(false): no trace
+      home();                                                         // (CUT1-FIX F1) the field back from a room: laid from now
+      if(recs.some(r => !(r.target.closest && r.target.closest(".sysorb,.sysring,.df-m,.df-k,.df-p,.df-c,.df-s")))) need();
+    }));
+    ro = new ResizeObserver(guard(() => need()));
+  }
+  const at = (el, attrs, subtree) => el && mo.observe(el, { attributes: true, attributeFilter: attrs, subtree: !!subtree });
+  at(byId("orbs"), ["style", "class"], true);
+  at(byId("field"), ["style"]);
+  at(byId("stage"), ["class"]);
+  at(document.body, ["class"]);
+  at(document.documentElement, ["class"]);
+  [byId("field"), byId("fieldwrap")].forEach(el => el && ro.observe(el));
+}
+function follow(){
+  const on = (t, type, fn, cap) => t && t.addEventListener(type, guard(fn), !!cap);
+  const lay = () => { if(mode === "gl" && onField()){ paintMarks(); if(proofOn) paintProof(); } else if(mode === "gl") away = true; };   // (CUT1-FIX F1)
+  on(window, "resize", () => { reread.served = reread.ink = true; lay(); need(); });
+  on(window, "almanac:paint", () => { reread.served = reread.ink = true; lay(); need(); });
+  on(window, "almanac:temp", e => { const d = e.detail || {}; S.hot = !!d.hot; S.err = !!d.err; if(mode === "gl"){ quiet(); if(proofOn) paintProof(); } need(); });
+  on(window, "almanac:enter-pre", () => { proof(false); });
+  on(byId("deepsun"), "click", () => { if(mode === "gl") proof(); });
+  on(window, "keydown", e => { if(e.key === "Escape") escOver = !!window.ALMANAC_DESK.docketOpen(); }, true);
+  on(window, "keydown", e => { if(e.key === "Escape" && proofOn && !escOver) proof(false); });
+  on(byId("field"), "click", ledgerTap);
+  on(window, "pagehide", () => { if(raf) cancelAnimationFrame(raf); raf = 0; });
+  on(document, "visibilitychange", () => { if(document.hidden) moveT = []; });   // a move the page slept through is not a slow move
+  ["transitionrun", "transitionend", "transitioncancel"].forEach(t => on(byId("orbs"), t, need));
+}
+
+/* S10 THE MARKS AND THE PROOF (P2B-2: the mock's marks, extra-deep.js 874-1139 and 1168-1308, renamed df- and re-sourced
+   from served() only). One <svg class="df-m"> inside each world: it rides with its world, so the page's own dim (RADIO's
+   constellation) dims it with the world, and it takes no tap (pointer-events none). Every mark is one served row or one
+   unit of a served integer; a tier's numeral is the number of its marks just made, from 4 up. They are laid out by the
+   solver below so that no mark touches a word, and they are written only on a paint, a resize, the class coming on and a
+   still frame that finds the worlds moved: never from the scene, so no frame writes the DOM. All of it goes with the class. */
+const KEYS = ["hotshot", "work", "radio", "money", "learn", "soul", "planning", "glass"], DOCKET = 6;
+const MK = {                                       // d = a moonlet's width; pitch = centre to centre along a row (never under min)
+  phone: { d: 3.6, pitch: 6.3, min: 6.1, orbit: [5.8, 12.0, 19.4, 25.6], crown: 5.6, cd: 2.9, moon: 2.3, pm: [4.0, 3.0], gap: 3 },
+  mid:   { d: 3.8, pitch: 6.6, min: 6.3, orbit: [6.8, 13.4, 21.2, 27.8], crown: 6.6, cd: 3.3, moon: 2.8, pm: [4.4, 3.3], gap: 4 },
+  wide:  { d: 4.0, pitch: 7.0, min: 6.5, orbit: [8.2, 15.2, 23.4, 30.4], crown: 8.0, cd: 3.8, moon: 3.4, pm: [5.0, 3.8], gap: 5 } };
+const LIT = { f: ["#FFF3D2", "#FFC24E", "#B66A0C"], cr: ["#F4FFEA", "#A9E4A0", "#3F8A4C"], mn: ["#F6ECFF", "#C4A0F6", "#5E3AA6"], pm: ["#FFFFFF", "#CFE4FF", "#5C8FDC"] };
+const TAU = Math.PI * 2, DEG = Math.PI / 180;
+const fx = v => (Math.round(v * 100) / 100).toString();
+const pol = (R, a) => [R * Math.cos(a), R * Math.sin(a)];
+const hitRect = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+const hitCirc = (cx, cy, r, b) => { const x = clamp(cx, b.x0, b.x1), y = clamp(cy, b.y0, b.y1); return Math.hypot(cx - x, cy - y) < r; };
+const touches = (px, py, rad, o) => o.c ? Math.hypot(px - o.x, py - o.y) < o.r + rad : hitCirc(px, py, rad + o.clr, o);
+const escH = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+const int = n => Number(n).toLocaleString("en-US");
+let LAY = [], proofOn = false, escOver = false, arrived = false, marksGeo = "", countsWas = "", dropped = false, stampWas = "";
+const wrapped = new WeakMap();                     // a .sig -> { orig, text }: the string it had, and its words
+/* the caption still holds the module's own wrap (only .df-c and .df-s spans, the same words): the page has not rewritten it */
+const ours = (sg, was) => !!was && sg.childNodes.length > 0 && [...sg.childNodes].every(n => n.nodeType === 1 && (n.classList.contains("df-c") || n.classList.contains("df-s")))
+  && sg.textContent === was.text;
+
+/* the seats as the next frame draws them (the same seatOf the frame uses), read now: the marks are laid before the frame */
+function seatsNow(desk, o){
+  const core = byId("field").querySelector(".core");
+  return { sun: core ? seatOf(core.getBoundingClientRect(), o) : { x: 0, y: 0, r: 0 },
+    worlds: desk.worlds.map(w => seatOf(w.el.querySelector(".ball").getBoundingClientRect(), o)) };
+}
+function fit(){                                   // the size class and the fit, read now (the frame's own S may not have run yet)
+  const bx = window.ALMANAC_DESK.box() || {};
+  return { c: MK[bx.c] ? bx.c : "phone", k: +bx.k > 0 ? +bx.k : 1 };
+}
+function onField(){
+  const st = byId("stage");
+  return document.body.classList.contains("deep") && !(st && st.classList.contains("entered"));
+}
+
+/* R-c: a caption wraps BETWEEN its clauses and a separator never ends or starts a line. Each clause is its own span; where
+   two neighbours fall on different lines the separator between them becomes the line break itself (its text kept, unseen). */
+function captions(){
+  window.ALMANAC_DESK.worlds.forEach(w => {
+    const sg = w.el.querySelector(".sig"); if(!sg) return;
+    if(!ours(sg, wrapped.get(sg))){
+      const orig = sg.innerHTML, parts = splitClauses(orig);
+      if(parts.length < 2){ wrapped.delete(sg); return; }
+      sg.innerHTML = parts.map(p => `<span class="df-c">${p}</span>`).join(`<span class="df-s"> · </span>`);
+      wrapped.set(sg, { orig, text: sg.textContent });
+    }
+    const seps = sg.querySelectorAll(".df-s");
+    seps.forEach(x => x.classList.remove("df-brk"));
+    seps.forEach(x => {
+      const a = x.previousElementSibling, b = x.nextElementSibling; if(!a || !b) return;
+      const ra = a.getClientRects(), rb = b.getClientRects(); if(!ra.length || !rb.length) return;
+      if(Math.abs(ra[ra.length - 1].top - rb[0].top) > 2) x.classList.add("df-brk");
+    });
+  });
+}
+function unwrapCaptions(){
+  (window.ALMANAC_DESK ? window.ALMANAC_DESK.worlds : []).forEach(w => {
+    const sg = w.el.querySelector(".sig"), was = sg && wrapped.get(sg);
+    if(sg && ours(sg, was)) sg.innerHTML = was.orig;              // the page's own string back: no trace (whatever breaks were set)
+    if(sg) wrapped.delete(sg);
+  });
+}
+
+/* what a mark of world i may not touch, in the canvas's px: every word's ink (the spine's by 4 px, the rest, its own figure
+   too, by 3), the other worlds, the sun, the other worlds' numerals, the edges of #orbs */
+function inksFor(i, desk, o, sts, sk){
+  const out = [], add = (el, clr, own) => { const n0 = out.length; inkOf(el, o, out); for(let q = n0; q < out.length; q++){ out[q].clr = clr; if(own) out[q].own = 1; } };
+  desk.worlds.forEach((w, j) => {
+    add(w.el.querySelector(".name"), 3); add(w.el.querySelector(".sig"), 3);
+    if(j === i){ add(w.el.querySelector(".fig .u"), 3, true); add(w.el.querySelector(".fig .n"), 3, true); }
+    else { const q = sts.worlds[j]; out.push({ c: 1, w: 1, x: q.x, y: q.y, r: q.r + 3 }); if(LAY[j] && LAY[j].labelPage) out.push({ ...LAY[j].labelPage, clr: 1 }); }
+  });
+  const core = byId("field").querySelector(".core");
+  if(core){ add(core.querySelector(".t"), 4); add(core.querySelector(".s"), 4); }
+  add(byId("deepline"), 3);
+  out.push({ c: 1, x: sts.sun.x, y: sts.sun.y, r: sts.core * 1.75 });
+  out.push({ x0: -1e4, y0: -1e4, x1: sk.x0, y1: 1e4, clr: 3 }, { x0: sk.x1, y0: -1e4, x1: 1e4, y1: 1e4, clr: 3 },
+    { x0: -1e4, y0: -1e4, x1: 1e4, y1: sk.y0, clr: 3 });
+  return out;
+}
+
+/* (CUT1-FIX F5) how far an orbit's faint trail may run past its end mark (radius R about the world's centre s, from angle a0
+   in direction sg, at most ext radians): it stops before its stroke comes within 3 px of a word (the spine's 4), another world
+   or the sun, the same rule as a mark's. Walked in half-pixel steps; the stroke's half width is TRAIL_HW. */
+const TRAIL_HW = .5;
+function trailRun(s, R, a0, sg, ext, ink){
+  const st = .5 / R; let e = 0;
+  for(let t = st; t <= ext; t += st){ const p = pol(R, a0 + sg * t); if(ink.some(z => touches(s.x + p[0], s.y + p[1], TRAIL_HW, z))) break; e = t; }
+  return e;
+}
+/* a world's own numeral as ink (its glyphs, 3 px), once it stands where the solver put it */
+function ownInk(mk, o){
+  const out = []; if(!mk || mk.hidden || !mk.isConnected) return out;
+  inkOf(mk, o, out); out.forEach(z => { z.clr = 3; }); return out;
+}
+/* the longest run [t0, t1] of an arc (radius R about s, from a0 in direction sg, span radians) whose stroke (half width hw)
+   keeps clear of every word, walked in half-pixel steps */
+function clearArc(s, R, a0, sg, span, hw, ink){
+  const st = .5 / R; let b0 = 0, b1 = 0, r0 = null;
+  for(let t = 0; t <= span + st / 2; t += st){ const p = pol(R, a0 + sg * t), ok = !ink.some(z => touches(s.x + p[0], s.y + p[1], hw, z));
+    if(ok){ if(r0 === null) r0 = t; if(t - r0 > b1 - b0){ b0 = r0; b1 = t; } } else r0 = null; }
+  return [b0, b1];
+}
+/* THE MARKS: one svg per world, laid out against every word. Unknown is never zero: an unread hand draws no moonlet, a
+   dashed orbit and a dash; a hand with unknowns draws its served moonlets and the dashed orbit. */
+function paintMarks(){
+  if(!onField()){ away = true; return; }                          // (CUT1-FIX F1) not laid now: laid again on the way home
+  const desk = window.ALMANAC_DESK, sv = desk.served() || {}, F = fit(), K = MK[F.c];
+  const o = canvas.getBoundingClientRect(), ob = byId("orbs").getBoundingClientRect(), g = scene.geo();
+  const sts = seatsNow(desk, o);
+  sts.core = (g.CORE[F.c] || g.CORE.phone) * Math.sqrt(F.k);
+  const sk = { x0: ob.left - o.left, x1: ob.right - o.left, y0: ob.top - o.top };
+  captions();
+  const hand = sv.hand && Array.isArray(sv.hand.byOrb) ? sv.hand : null;
+  marksGeo = sts.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1) + "," + w.r.toFixed(1)).join(";") + "|" + F.c;
+  LAY = [];
+  desk.worlds.forEach((w, i) => {
+    const el = w.el, key = KEYS[i], s = sts.worlds[i], r = s.r;
+    const dx0 = sts.sun.x - s.x, dy0 = sts.sun.y - s.y, dl = Math.hypot(dx0, dy0) || 1, L = [dx0 / dl, dy0 / dl], th = Math.atan2(L[1], L[0]);
+    let svg = el.querySelector("svg.df-m"), mk = el.querySelector(".df-k");
+    if(!svg){ el.insertAdjacentHTML("beforeend", `<svg class="df-m" aria-hidden="true" focusable="false" viewBox="-1 -1 2 2" width="2" height="2"></svg>`); svg = el.querySelector("svg.df-m"); }
+    if(!svg) return;
+    const docket = i < DOCKET, b = docket && hand ? hand.byOrb[i] : null;
+    const room = b ? { front: Array.isArray(b.front) ? b.front.length : 0, fold: Array.isArray(b.fold) ? b.fold.length : 0 } : null;
+    const unread = docket && !hand, unknown = docket && !!hand && !!hand.unknown;
+    const lay = LAY[i] = { anchor: {}, r, labelPage: null };
+    let inkC = null; const inkNow = () => inkC || (inkC = inksFor(i, desk, o, sts, sk));
+    let inkTC = null; const inkT = () => inkTC || (inkTC = inkNow().concat(ownInk(mk, o)));   // (CUT1-FIX F5) a trail's: its numeral too
+    const clearOf = pts => !pts.some(([x, y, rad]) => inkNow().some(z => touches(s.x + x, s.y + y, rad, z)));   // centre-relative points
+    const hue = w.hue;
+    let h = `<defs>` + Object.keys(LIT).map(k => `<radialGradient id="df-lg-${k}-${key}" class="df-lg df-lg-${k}" cx=".5" cy=".5" r=".64" fx="${fx(.5 + .30 * L[0])}" fy="${fx(.5 + .30 * L[1])}">` +
+      `<stop offset="0" stop-color="${LIT[k][0]}"/><stop offset=".5" stop-color="${LIT[k][1]}"/><stop offset="1" stop-color="${LIT[k][2]}"/></radialGradient>`).join("");
+    /* the numeral stands at the sunward upper limb, nudged along the limb until it and its rows sit on nothing */
+    const vx = L[0], vy = L[1] - 1.1, a0 = Math.atan2(vy, vx);
+    let dir = Math.sin(th - a0) >= 0 ? 1 : -1;
+    if(Math.abs(Math.sin(th - a0)) < .02) dir = 1;
+    const crown = key === "soul" && Array.isArray(sv.crown) && sv.crown.length > 0;
+    const crownR = crown ? r + K.crown : 0, base0 = crown ? crownR + K.cd / 2 + 1.5 : r;   // SOUL: its docket rows ride outside its crown
+    const tierN = room ? [room.front, room.fold] : [0, 0];
+    const dR = K.orbit[1] - K.orbit[0], dT = K.orbit[2] - K.orbit[1];
+    const rowsFor = (xf, xd) => {
+      const out = []; let R = base0 + K.orbit[0], any = false;
+      [["f", tierN[0], xf], ["d", tierN[1], xd]].forEach(([t, n, x], ti) => {
+        if(ti === 1) R = any ? R - dR + dT : base0 + K.orbit[2];
+        if(!n) return;
+        const rows = Math.min(n, rowsOf(n).length + x), per = Math.ceil(n / rows), R0 = R;
+        for(let j = 0, left = n; j < rows; j++){ const cnt = Math.min(per, left); left -= cnt; out.push({ t, cnt, R, st: K.pitch / R0, first: j === 0 }); R += dR; }
+        any = true;
+      });
+      return out;
+    };
+    let rws = rowsFor(0, 0), pf = 1, starts = [];
+    const startsFor = (rows, lb, f) => { let g0 = lb.a; return rows.map(u => {
+      const da = dir * u.st * f, free = a => !lb.box || !hitCirc(u.R * Math.cos(a), u.R * Math.sin(a), K.d / 2 + (tierN[u.t === "f" ? 0 : 1] < PRINT_FROM ? 10 : 4.5), lb.box);
+      if(u.first){ g0 = lb.a; for(let k = 0; k < 240 && !free(g0); k++) g0 += dir * .5 * DEG; return g0; }
+      let m = 0; while(m < 40 && !free(g0 + da * m)) m++;
+      while(m > -8 && free(g0 + da * (m - 1)) && (g0 + da * (m - 1) - lb.a) * dir >= 0) m--;
+      return g0 + da * m; }); };
+    let best = null;
+    if(docket){
+      if(!mk){ mk = document.createElement("span"); mk.className = "df-k"; mk.setAttribute("aria-hidden", "true"); el.appendChild(mk); }
+      const one = (n, cl) => tierNumeral(n) ? `<span class="${cl}">${tierNumeral(n)}</span>` : "";
+      const left = Math.cos(a0) < -0.05;
+      mk.className = "df-k " + (left ? "df-l" : "df-r");
+      mk.innerHTML = unread ? `<span class="df-ku">—</span>` : one(tierN[0], "df-kf") + one(tierN[1], "df-kd");
+      mk.hidden = !mk.innerHTML;
+      const has = !!mk.innerHTML, wd = has ? mk.offsetWidth : 0, hh = has ? mk.offsetHeight : 0, base = (crownR ? crownR + 1.2 : r) + K.gap;
+      const ink = has || rws.length ? inksFor(i, desk, o, sts, sk) : [];
+      const at = (k, off) => {
+        const a = a0 + dir * k * 2 * DEG; if(!has) return { a, k, box: null, pg: null, clash: false };
+        const ca = Math.cos(a), sa = Math.sin(a), R = base + off + (wd / 2) * Math.abs(ca) + (hh / 2) * Math.abs(sa);
+        const cx = R * ca, cy = R * sa, bx = { x0: cx - wd / 2, y0: cy - hh / 2, x1: cx + wd / 2, y1: cy + hh / 2 };
+        const pg = { x0: s.x + bx.x0 - 2, y0: s.y + bx.y0 - 2, x1: s.x + bx.x1 + 2, y1: s.y + bx.y1 + 2 };
+        const clash = ink.some(q => q.c ? hitCirc(q.x, q.y, q.r + (q.w ? K.orbit[1] - 3 : 0), pg) : hitRect(pg, { x0: q.x0 - (q.own ? 1 : 16), y0: q.y0 - 1, x1: q.x1 + (q.own ? 1 : 16), y1: q.y1 + 1 }));
+        return { a, cx, cy, box: bx, pg, clash, k, off };
+      };
+      const touch = (rows, st, f) => rows.some((u, j) => { for(let q = 0; q < u.cnt; q++){ const a2 = st[j] + dir * u.st * f * q, px = s.x + u.R * Math.cos(a2), py = s.y + u.R * Math.sin(a2);
+        if(ink.some(z => touches(px, py, K.d / 2, z))) return true; } return false; });
+      const order = [0]; for(let k = 1; k <= 34; k++) order.push(-k, k);
+      const fs = rws.length ? [1, (1 + K.min / K.pitch) / 2, K.min / K.pitch] : [1], offs = has ? [0, 4, 8] : [0];
+      const combos = rws.length ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0, 0]];
+      search: for(const [xf, xd] of combos){ const rows = xf || xd ? rowsFor(xf, xd) : rws;
+        for(const f of fs) for(const off of offs) for(const k of order){ const lb = at(k, off); if(lb.clash) continue;
+          const st = startsFor(rows, lb, f);
+          if(!rows.length || !touch(rows, st, f)){ best = lb; rws = rows; starts = st; pf = f; break search; } } }
+      if(!best && rws.length){ close: for(const f of [.92, .86, .80, .74]) for(const [xf, xd] of combos){ const rows = xf || xd ? rowsFor(xf, xd) : rws;
+        for(const off of offs) for(const k of order){ const lb = at(k, off); if(lb.clash) continue;
+          const st = startsFor(rows, lb, f);
+          if(!touch(rows, st, f)){ best = lb; rws = rows; starts = st; pf = f; lay.close = f; break close; } } } }
+      if(!best){
+        for(const k of order){ const lb = at(k, 0); if(!lb.clash){ best = lb; break; } }
+        best = best || at(0, 0); pf = fs[fs.length - 1]; starts = startsFor(rws, best, pf); lay.tight = rws.length > 0;
+      }
+      lay.labelPage = has ? best.pg : null;
+      if(has){ mk.style.setProperty("--mx", `calc(50% + ${best.cx.toFixed(1)}px)`); mk.style.setProperty("--my", `${(r + best.cy).toFixed(1)}px`); }
+    } else if(mk) mk.remove();
+    const la = best ? best.a : a0, box = best ? best.box : null;
+    const clear = (R, a, rad) => !box || !hitCirc(R * Math.cos(a), R * Math.sin(a), rad + 2.4, box);
+    const startAt = (R, rad) => { let a = la; for(let k = 0; k < 240 && !clear(R, a, rad); k++) a += dir * .5 * DEG; return a; };
+    /* the moonlets: one per served docket row, each row a true arc about the world on its own fading orbit hairline */
+    let outer = base0 + K.orbit[0] - dR;
+    if(rws.length){
+      const kk = { f: 0, d: 0 };
+      rws.forEach((u, j) => {
+        const a1 = starts[j], da = dir * u.st * pf, aE = a1 + da * (u.cnt - 1), ext = 2.1 * K.pitch / u.R;
+        /* (CUT1-FIX F5) each end's faint trail runs on past its end mark only while its stroke keeps clear of every word */
+        const e1 = dir * trailRun(s, u.R, a1, -dir, ext, inkT()), e2 = dir * trailRun(s, u.R, aE, dir, ext, inkT());
+        const pa = pol(u.R, a1 - e1), pb = pol(u.R, aE + e2);
+        const span = Math.abs(aE - a1) + Math.abs(e1) + Math.abs(e2) || 1, f1 = Math.abs(e1) * .9 / span, f2 = Math.abs(e2) * .9 / span;
+        h += `<linearGradient id="df-og-${key}-${j}" class="df-g${u.t}" gradientUnits="userSpaceOnUse" x1="${fx(pa[0])}" y1="${fx(pa[1])}" x2="${fx(pb[0])}" y2="${fx(pb[1])}">` +
+          `<stop offset="0" stop-opacity="0"/><stop offset="${fx(f1)}" stop-opacity="1"/><stop offset="${fx(1 - f2)}" stop-opacity="1"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+        u.path = `<path class="df-o df-o${u.t}" stroke="url(#df-og-${key}-${j})" d="M${fx(pa[0])} ${fx(pa[1])}A${fx(u.R)} ${fx(u.R)} 0 0 ${dir > 0 ? 1 : 0} ${fx(pb[0])} ${fx(pb[1])}"/>`;
+        u.beads = "";
+        for(let q = 0; q < u.cnt; q++){
+          const p = pol(u.R, a1 + da * q), k = kk[u.t]++;
+          u.beads += u.t === "f" ? `<circle class="df-b df-f" data-k="${k}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(K.d / 2)}" fill="url(#df-lg-f-${key})"/>`
+            : `<circle class="df-b df-d" data-k="${k}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(K.d / 2 - .45)}"/>`;
+          lay.anchor[u.t === "f" ? "front" : "fold"] = p;
+        }
+        outer = Math.max(outer, u.R);
+      });
+    }
+    h += `</defs>` + rws.map(u => u.path).join("") + rws.map(u => u.beads).join("");
+    if(unread || unknown){                             // the hand could not be read, or holds rows it could not place: a dashed orbit
+      /* (CUT1-FIX F5) the longest part of its 95 degrees whose stroke keeps clear of every word */
+      const R = unread ? r + K.orbit[0] : outer + dR, a1u = startAt(R, 1), [t0, t1] = clearArc(s, R, a1u, dir, 95 * DEG, .6, inkT());
+      const pa = pol(R, a1u + dir * t0), pb = pol(R, a1u + dir * t1);
+      if(t1 > t0) h += `<path class="df-o df-ou" d="M${fx(pa[0])} ${fx(pa[1])}A${fx(R)} ${fx(R)} 0 0 ${dir > 0 ? 1 : 0} ${fx(pb[0])} ${fx(pb[1])}"/>`;
+    }
+    /* SOUL: a crown of one point per doctrine row on one fine orbit; the confirmed ones lit */
+    if(crown){
+      const n = sv.crown.length, lit = sv.crown.filter(x => x === true).length, R = crownR, hollow = n - lit;   // n - lit: nodes left unlit, drawing, not a figure
+      /* one point per doctrine row on one fine orbit. The whole ring first, turned (less than one step) until no point sits on a
+         word; where its own name stands too close under the world for any turn, the points stand on an arc of that orbit with
+         a gap where the name is (330 degrees, then 10 less a step, never under 180), so the crown never touches a word */
+      const nb = el.querySelector(".name"), nr = nb && nb.getClientRects().length ? nb.getBoundingClientRect() : null;
+      const gapAt = nr ? Math.atan2((nr.top + nr.bottom) / 2 - o.top - s.y, (nr.left + nr.right) / 2 - o.left - s.x) : Math.PI / 2;
+      const angles = (span, ph) => { if(span >= TAU){ const st = TAU / n, a1 = la - st * (hollow - 1) / 2 + ph; return Array.from({ length: n }, (_, q) => a1 + st * q); }
+        const st = n > 1 ? span / (n - 1) : 0, a1 = gapAt + (TAU - span) / 2 + ph; return Array.from({ length: n }, (_, q) => a1 + st * q); };
+      const pts = A => A.map(a => [...pol(R, a), K.cd / 2]);
+      let span = TAU, A = null;
+      for(let k = 0; k <= 24 && !A; k++){ const t = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * (TAU / n) / 24, B = angles(TAU, t); if(clearOf(pts(B))) A = B; }
+      for(let sp = 330; sp >= 180 && !A; sp -= 10) for(const ph of [0, 3, -3, 6, -6]){ const B = angles(sp * DEG, ph * DEG); if(clearOf(pts(B))){ A = B; span = sp * DEG; break; } }
+      if(!A){ A = angles(TAU, 0); lay.tight = true; }
+      /* the unlit ones together, centred where the arc comes nearest the numeral's angle (as the whole ring always was) */
+      const dA = a => Math.abs(Math.atan2(Math.sin(a - la), Math.cos(a - la)));
+      let j0 = 0; A.forEach((a, q) => { if(dA(a) < dA(A[j0])) j0 = q; });
+      const h0 = span >= TAU ? 0 : clamp(j0 - Math.floor((hollow - 1) / 2), 0, n - hollow);
+      if(span >= TAU) h += `<circle class="df-o df-oc" cx="0" cy="0" r="${fx(R)}" stroke="rgba(${hue},.20)"/>`;
+      else { const ext = (A[1] - A[0]) * .6, e1 = trailRun(s, R, A[0], -1, ext, inkT()), e2 = trailRun(s, R, A[n - 1], 1, ext, inkT());   // (CUT1-FIX F5)
+        const pa = pol(R, A[0] - e1), pb = pol(R, A[n - 1] + e2);
+        h += `<path class="df-o df-oc" d="M${fx(pa[0])} ${fx(pa[1])}A${fx(R)} ${fx(R)} 0 ${span + e1 + e2 > Math.PI ? 1 : 0} 1 ${fx(pb[0])} ${fx(pb[1])}" stroke="rgba(${hue},.20)"/>`; }
+      let near = { on: null, off: null };
+      A.forEach((a, q) => {
+        const p = pol(R, a), off = q >= h0 && q < h0 + hollow, g = Math.abs(Math.atan2(Math.sin(a - gapAt), Math.cos(a - gapAt)));
+        h += off ? `<circle class="df-cr df-off" data-k="${q}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(K.cd / 2 - .4)}"/>`
+          : `<circle class="df-cr df-on" data-k="${q}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(K.cd / 2)}" fill="url(#df-lg-cr-${key})"/>`;
+        const kk = off ? "off" : "on"; if(!near[kk] || g < near[kk].g) near[kk] = { g, p };
+      });
+      lay.anchor.crown = near.on ? near.on.p : pol(R, gapAt); lay.anchor.total = (near.off || near.on || { p: pol(R, gapAt) }).p;   // PROOF's hairlines: the points nearest its lines
+    }
+    /* LEARN: the ears going in along one spiral, the listening ones plain, the reading ones ringed */
+    if(key === "learn" && Array.isArray(sv.moons) && sv.moons.length){
+      const nr = sv.moons.filter(x => x === "read").length, np = sv.moons.length - nr, n = np + nr;
+      const aIn = a0 - dir * 38 * DEG, aOut = a0 - dir * 132 * DEG, Rin = r + K.orbit[0] * .62, Rout = r + K.orbit[2] * .82;
+      const at = t => pol(lerp(Rout, Rin, t), lerp(aOut, aIn, t));
+      /* (CUT1-FIX F5) drawn only where its stroke keeps clear of every word: a word on its way breaks it */
+      let path = "", run = []; const ink = inkT(), cut = () => { if(run.length > 1) path += run.map((p, q) => (q ? "L" : "M") + fx(p[0]) + " " + fx(p[1])).join(""); run = []; };
+      for(let q = 0; q <= 112; q++){ const p = at(q / 112 * 1.04 - .02); if(ink.some(z => touches(s.x + p[0], s.y + p[1], .6, z))) cut(); else run.push(p); }
+      cut();
+      h += `<path class="df-o df-os" d="${path}" stroke="rgba(${hue},.50)"/>`;
+      for(let q = 0; q < n; q++){
+        /* (CUT1-FIX F5) a moon that would touch a word slides along the spiral, inside its own share of it, to the nearest clear place */
+        const m = K.moon, ringed = q < nr, t0 = n === 1 ? .5 : .1 + .8 * q / (n - 1), sh = n === 1 ? .4 : .4 / (n - 1), rad = ringed ? m * 2.1 : m;
+        const clearAt = t => { const c = at(t); return !ink.some(z => touches(s.x + c[0], s.y + c[1], rad, z)); };
+        let tq = t0; for(let k = 0; k <= 40 && !clearAt(tq); k++) tq = t0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * sh / 20;
+        if(!clearAt(tq)) tq = t0;
+        const p = at(tq);
+        if(ringed) h += `<g class="df-mn df-ringed" data-k="${q}" transform="translate(${fx(p[0])} ${fx(p[1])}) rotate(-24)">` +
+          `<path class="df-rg" d="M${fx(-m * 2.1)} 0A${fx(m * 2.1)} ${fx(m * .72)} 0 0 1 ${fx(m * 2.1)} 0"/><circle class="df-lit" r="${fx(m)}" fill="url(#df-lg-mn-${key})"/>` +
+          `<path class="df-rg" d="M${fx(-m * 2.1)} 0A${fx(m * 2.1)} ${fx(m * .72)} 0 0 0 ${fx(m * 2.1)} 0"/></g>`;
+        else h += `<circle class="df-mn df-plain" data-k="${q}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(m)}" fill="url(#df-lg-mn-${key})"/>`;
+        if(ringed && !lay.anchor.ringed) lay.anchor.ringed = p; if(!ringed) lay.anchor.plain = p;
+      }
+    }
+    /* PLANNING: one mark per served item of the slot, lit for q < the served integer; the morning at its sunward pole */
+    if(key === "planning" && sv.polar){
+      [["df-am", sv.polar.morning, g.PLAN_AX, K.pm[0], "south"], ["df-day", sv.polar.daily, g.PLAN_AX + Math.PI, K.pm[1], "north"]].forEach(([t, sl, ax, dd, nm]) => {
+        const of = sl && Array.isArray(sl.of) ? sl.of.length : null, lit = sl ? whole(sl.lit) : null;
+        if(of == null || lit == null) return;
+        /* centred on the pole; where a word reaches past the limb there, the row slides along the limb (2 degrees a step, at
+           most 90), and if no place on the limb is clear, stands a little further out (1.5 px a step, at most 6) */
+        const R0 = r + dd / 2 + .9, row = (R, off) => Array.from({ length: of }, (_, q) => [...pol(R, ax + off + (dd + 2.6) / R * (q - (of - 1) / 2)), dd / 2]);
+        let R = R0, off = 0;
+        if(of && !clearOf(row(R0, 0))) find: for(let ex = 0; ex <= 6; ex += 1.5) for(let k = 0; k <= 90; k++){
+          const t = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 2 * DEG; if(clearOf(row(R0 + ex, t))){ R = R0 + ex; off = t; break find; } }
+        const da = (dd + 2.6) / R;
+        for(let q = 0; q < of; q++){
+          const p = pol(R, ax + off + da * (q - (of - 1) / 2)), on = q < lit;
+          h += on ? `<circle class="df-pm ${t} df-on" data-k="${q}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(dd / 2)}" fill="url(#df-lg-pm-${key})"/>`
+            : `<circle class="df-pm ${t}" data-k="${q}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${fx(dd / 2 - .45)}"/>`;
+        }
+        lay.anchor[nm] = pol(R, ax + off);
+      });
+    }
+    h += `<g class="df-ld"></g>`;                     // PROOF's hairlines are drawn here
+    svg.innerHTML = h;
+    /* Q15's guard: the numeral is the count of the nodes just made, never the served figure set beside it */
+    if(docket && !unread && mk){
+      const nf = svg.querySelectorAll(".df-b.df-f").length, nd = svg.querySelectorAll(".df-b.df-d").length;
+      const want = (tierNumeral(nf) ? `<span class="df-kf">${tierNumeral(nf)}</span>` : "") + (tierNumeral(nd) ? `<span class="df-kd">${tierNumeral(nd)}</span>` : "");
+      if(mk.innerHTML !== want){ mk.innerHTML = want; mk.hidden = !want; }
+    }
+  });
+  writeCounts();
+}
+/* (CUT1-FIX F1) COMING HOME. A read that lands while a room stands is not laid (the marks are not on the glass then), and the
+   frame's own test (the seats against marksGeo) sees the same seats on the way back, so the marks kept the room's figures. The
+   observer sees #stage leave "entered" in the task that did it, before any frame: the marks, their numerals, the captions
+   and PROOF are re-read from what is served now, and the first frame at home draws the stars and writes the counts from
+   it (a draw here, in the observer's task, stalled a later frame in software WebGL). */
+let away = false;
+function home(){
+  if(!away || mode !== "gl" || !onField()) return;   // away: a paint or a resize that was not laid while a room stood
+  away = false;
+  reread.served = reread.ink = true;
+  paintMarks(); if(proofOn) paintProof();
+  need();
+}
+function unmarkAll(){
+  document.querySelectorAll("#orbs svg.df-m, #orbs .df-k, #field .df-p").forEach(n => n.remove());
+  unwrapCaptions();
+  undrop();
+  const lg = byId("deepledger"); if(lg) lg.remove();
+  const sun = byId("deepsun"); if(sun){ sun.removeAttribute("data-live"); sun.removeAttribute("aria-pressed"); sun.hidden = true; }
+  const fe = byId("field"), ob = byId("orbs");
+  if(fe) fe.removeAttribute("data-proof");
+  if(ob) ob.removeAttribute("data-quiet");
+  if(canvas) canvas.removeAttribute("data-counts");
+  LAY = []; proofOn = false; marksGeo = ""; countsWas = "";
+}
+
+/* what was drawn beside what was served: the DOM marks counted off #orbs node by node, the canvas's what the last frame handed */
+function nodesNow(){
+  const out = {}, q = (i, sel) => { const w = window.ALMANAC_DESK.worlds[i]; return w ? w.el.querySelectorAll("svg.df-m " + sel).length : 0; };
+  KEYS.slice(0, DOCKET).forEach((k, i) => { out[k + ".moonlets.front"] = q(i, ".df-b.df-f"); out[k + ".moonlets.fold"] = q(i, ".df-b.df-d"); });
+  out["soul.crown.total"] = q(5, ".df-cr"); out["soul.crown.lit"] = q(5, ".df-cr.df-on");
+  out["learn.moons.plain"] = q(4, ".df-mn.df-plain"); out["learn.moons.ringed"] = q(4, ".df-mn.df-ringed");
+  out["planning.morning.marks"] = q(6, ".df-pm.df-am"); out["planning.morning.lit"] = q(6, ".df-pm.df-am.df-on");
+  out["planning.day.marks"] = q(6, ".df-pm.df-day"); out["planning.day.lit"] = q(6, ".df-pm.df-day.df-on");
+  return out;
+}
+function countsNow(){
+  return countsOf(scene.handed(), nodesNow(), window.ALMANAC_DESK.served() || {});
+}
+function writeCounts(){
+  if(!canvas || !onField()) return;
+  const s = JSON.stringify(countsNow());
+  if(s !== countsWas){ countsWas = s; canvas.setAttribute("data-counts", s); }
+}
+
+/* PROOF: a tap on the sun. Each world's lines stand where its name stood, a hairline from each counted thing to its line,
+   and the ledger stands in the plate's place. Both numbers are printed and never compared. It ticks nothing. */
+function proof(on){
+  on = on === undefined ? !proofOn : !!on;
+  if(on && !onField()) on = false;
+  if(on === proofOn) return proofOn;
+  proofOn = on;
+  if(on){ paintMarks(); draw(false, performance.now()); }   // the ledger is counted off the glass: the glass first, up to this read
+  paintProof();
+  reread.ink = true; need();
+  return proofOn;
+}
+function undrop(){                                 // the stepped-down node's own margin back (and no style attribute left behind)
+  const dl = dropped && dropped.style ? dropped : null; if(!dl) return;   // (CUT1-FIX F3) #deepline, or on a phone PROOF's card
+  dl.style.removeProperty("margin-top"); if(dl.getAttribute("style") === "") dl.removeAttribute("style");
+  dropped = false;
+}
+function ringPoint(g, r, rho, psi){
+  const x = rho * r * Math.cos(psi), y = rho * r * g.RING_B * Math.sin(psi), c = Math.cos(g.RING_PA), s = Math.sin(g.RING_PA);
+  return [x * c - y * s, x * s + y * c];
+}
+/* (P2B-2-FIX) the page's last GOOD read stamp ("READ 5:24 PM", its first clause), kept while the spine answers. Under quiet
+   the page's own stamp says SPINE UNREACHABLE, so the ledger names the last read that landed, or no time at all. */
+function seenStamp(){
+  const t = ((byId("readstamp") || {}).textContent || "").trim();
+  if(!S.err && /^READ \S/.test(t)) stampWas = t.split(" · ")[0];
+  return stampWas;
+}
+function paintProof(){
+  const fe = byId("field"), sun = byId("deepsun"), desk = window.ALMANAC_DESK;
+  const on = proofOn && onField();
+  if(on) fe.setAttribute("data-proof", ""); else fe.removeAttribute("data-proof");
+  if(sun) sun.setAttribute("aria-pressed", String(on));
+  document.querySelectorAll("#field .df-p").forEach(n => n.remove());
+  document.querySelectorAll("#orbs svg.df-m .df-ld").forEach(n => { n.innerHTML = ""; });
+  undrop();
+  let lg = byId("deepledger");
+  if(!on){ if(lg) lg.hidden = true; return; }
+  const c = countsNow(), sv = desk.served() || {}, st = desk.state() || {}, F = fit(), phone = F.c === "phone", g = scene.geo(), K = MK[F.c];
+  const gl = st.glass || null, rows = proofWords(c, sv, { day: gl ? whole(gl.day) : null, names: desk.worlds.map((w, i) => String(w.k || KEYS[i]).toUpperCase()) });
+  const line = (r, full) => '<span class="df-pl' + (r.unk ? " df-unk" : "") + '" data-a="' + (r.anchor || "") + '"><b>' + escH(r.thing) + "</b>"
+    + (full && !r.solo && r.meaning ? " <i>· " + escH(r.meaning) + "</i>" : "") + "</span>";
+  desk.worlds.forEach((w, i) => {
+    const mine = rows.filter(r => r.i === i); if(!mine.length) return;
+    const pf = document.createElement("span"); pf.className = "df-p"; pf.setAttribute("aria-hidden", "true");
+    pf.innerHTML = mine.map(r => line(r, !phone)).join(""); w.el.appendChild(pf);
+    const lay = LAY[i] || {}, r = lay.r || w.el.querySelector(".ball").offsetWidth / 2, A = { ...(lay.anchor || {}) };
+    if(i === 0) A.belts = [0, r - 1.5];
+    if(i === 2){ A.heavy = ringPoint(g, r, g.RGH, Math.PI * .56); A.fine = ringPoint(g, r, (g.RG0 + g.RG1) / 2, Math.PI * .86); }
+    if(i === 7 && S.year > 0){ const th = Math.min(S.year, 0.5) * 2 * Math.PI;   // (P2B-2-FIX) the lit arc's point nearest the words:
+      A.arc = [(r - 1.5) * Math.sin(th), -(r - 1.5) * Math.cos(th)]; }           // its foot (the mock's) once half lit, else its end
+    const ball = w.el.querySelector(".ball").getBoundingClientRect(), ox = ball.left + ball.width / 2, oy = ball.top + ball.height / 2;
+    let ld = "";
+    pf.querySelectorAll(".df-pl").forEach(sp => {
+      const a = A[sp.dataset.a]; if(!a) return;
+      const bb = sp.getBoundingClientRect(), bx0 = bb.left - ox, bx1 = bb.right - ox, by0 = bb.top - oy, by1 = bb.bottom - oy, my = (by0 + by1) / 2;
+      const side = a[0] < bx0 - 2 ? [bx0 - 3, my] : a[0] > bx1 + 2 ? [bx1 + 3, my] : [clamp(a[0], bx0 + 3, bx1 - 3), a[1] < by0 ? by0 - 1 : by1 + 1];
+      const dx = a[0] - side[0], dy = a[1] - side[1], len = Math.hypot(dx, dy) || 1;
+      const t = clamp(-(side[0] * dx + side[1] * dy) / (len * len), 0, 1), near = Math.hypot(side[0] + dx * t, side[1] + dy * t);
+      const onDisc = Math.hypot(a[0], a[1]) <= r + 1;
+      if((near < r - 2 && !(onDisc && len < 16)) || len > r * 1.15 + 14) return;   // never through the body, never a long wire
+      const rr = onDisc ? 1.4 : K.d / 2 + 1.6, e = [a[0] - dx / len * rr, a[1] - dy / len * rr];
+      ld += `<path d="M${fx(side[0])} ${fx(side[1])}L${fx(e[0])} ${fx(e[1])}"/><circle cx="${fx(a[0])}" cy="${fx(a[1])}" r="${fx(rr)}"/>`;
+    });
+    const ldg = w.el.querySelector("svg.df-m .df-ld"); if(ldg) ldg.innerHTML = ld;
+  });
+  /* the lines hang under their worlds; where the lowest runs past the sky's foot, the first thing under the sky steps down
+     to clear it, so no word lies on another. (CUT1-FIX F3) The ledger stands after the line under the sky; on a phone it
+     stands first, before that line, so its one line, THIS SCREEN and its three controls are on the first screen. */
+  const dl = byId("deepline");
+  if(!lg){ lg = document.createElement("div"); lg.id = "deepledger"; }
+  if(dl && (phone ? lg.nextSibling !== dl : dl.nextSibling !== lg)) dl.parentNode.insertBefore(lg, phone ? dl : dl.nextSibling);
+  lg.hidden = false;
+  const first = phone ? lg : dl;
+  if(first){
+    let low = -Infinity; byId("orbs").querySelectorAll(".df-p").forEach(p => { low = Math.max(low, p.getBoundingClientRect().bottom); });
+    const top = first.getBoundingClientRect().top, need = low + 8 - top;
+    if(need > 0 && first.getClientRects().length){ const m0 = parseFloat(getComputedStyle(first).marginTop) || 0; first.style.setProperty("margin-top", `${Math.ceil(m0 + need)}px`); dropped = first; }
+  }
+  const sr = rows.find(r => r.i === -1), coreIn = fe.querySelector(".core > div");
+  if(sr && coreIn){ const pf = document.createElement("span"); pf.className = "df-p"; pf.innerHTML = line(sr, !phone); coreIn.appendChild(pf); }
+  /* the ledger (made and placed above, with the drop): the plate gives way to it while PROOF stands */
+  const W = st.watch || {}, sky = rows.find(r => r.i === -2), dk = rows.find(r => r.i === -3);
+  const listed = phone ? rows : rows.filter(r => r.i === -2 || r.i === -3);
+  const quiet = !!S.err, was = seenStamp(), stamp = quiet ? (was ? "LAST " + was : "") : ((byId("readstamp") || {}).textContent || "");
+  const head = `<div class="df-lhead"><b>WHAT EVERY MARK COUNTS</b><span>${phone ? "counted off the glass · beside what was served" : "each line stands by the thing it counts · counted off the glass, beside what was served"}</span></div>`,
+    note = quiet ? `<div class="df-lnote">${stamp ? escH(stamp) + " · " : ""}THE SPINE CANNOT BE REACHED</div>` : "";
+  /* (CUT1-FIX) on a phone the first screen holds the one line, (F6) its claim only when it is true, (F3) THIS SCREEN under
+     it and (F2) the three controls; the head stands over the rows it names, inside the fold */
+  const claim = claimHolds(c, !!st.at) ? " · EVERY MARK COUNTED" : "";
+  let h = phone ? note + `<div class="df-lone">${escH(sky ? sky.thing + (sky.meaning ? " · " + sky.meaning : "") : "")}${claim}</div>` +
+    `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(true) + `<div class="df-lfold" hidden>` + head : head + note;
+  h += `<div class="df-lrows">`;
+  let last = null;
+  listed.forEach(r => {
+    const hu = r.i >= 0 ? desk.worlds[r.i].hue : "238,242,246";
+    h += `<span class="df-ln${r.i < 0 ? " df-sys" : ""}" style="--h:${hu}">${r.name !== last ? escH(r.name) : ""}</span><b class="df-lt${r.unk ? " df-unk" : ""}">${escH(r.thing)}</b>` +
+      `<span class="df-lm${r.unk ? " df-unk" : ""}">${escH(r.meaning || "")}</span>`; last = r.name;
+  });
+  const down = Array.isArray(W.down) ? W.down.filter(t => t !== "the watch itself") : null;
+  const dark = (W.checks || []).find(x => x && x.target === "the watch itself" && !x.ok);
+  h += `</div><div class="df-lhead df-lw"><b>THE WATCH</b><span>what the spine last saw of itself</span></div><div class="df-lwatch">` +
+    `<div class="df-lsum"><b>${down == null ? "— DOWN" : down.length ? escH(down.join(" · ")) + " DOWN" : "NONE DOWN"}</b>` +
+    (whole(W.recorded_age_min) != null ? ` · RECORDED ${int(W.recorded_age_min)} MIN AGO` : "") + (stamp ? ` · ${escH(stamp)}` : "") + `</div>` +
+    (Array.isArray(W.checks) ? W.checks.filter(x => x && x.target).map(x => `<div class="df-lc">${escH(String(x.target).toUpperCase())} <i>· ${x.ok ? "OK" : "DOWN"}${x.detail ? " · " + escH(x.detail) : ""}</i></div>`).join("") : "") +
+    (dark ? `<div class="df-lnote">THE WATCH ITSELF IS DARK${dark.detail ? " · " + escH(dark.detail) : ""}</div>` : "") +
+    `</div>` + (phone ? `</div>` : `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(false));
+  lg.innerHTML = h; lg.hidden = false;
+  lg.classList.toggle("df-brief", !phone);
+}
+/* B11 THIS SCREEN: what this glass is, measured, never invented; written when PROOF opens and sent nowhere */
+function screenLine(){
+  const gp = scene.gpu() || {}, pr = probeRes && probeRes.median != null ? Math.round(probeRes.median) : null;
+  return "THIS SCREEN · " + (gp.renderer ? String(gp.renderer).toUpperCase().slice(0, 60) : "NOT READ") +
+    " · HIGHP " + (gp.highp == null ? "NOT READ" : gp.highp ? "YES" : "NO") +
+    " · " + (whole(gp.fragUniforms) != null ? int(gp.fragUniforms) : "NOT READ") + " UNIFORM VECTORS" +
+    " · PROBE " + (pr == null ? "NOT READ" : int(pr) + " MS") + " · CUTS " + (cuts ? "ON" : "OFF") + " · " + int(frames) + " FRAMES THIS VISIT";
+}
+/* (CUT1-FIX F2) PROOF's controls in one row, 8 px apart, wrapping on a phone: BACK TO THE FIELD, THE LEDGER (a phone: so the
+   three take two rows at 340 and 360 wide) and CLASSIC DESK, the way back to today's desk on the glass */
+function bar(phone){
+  return `<div class="df-lbar"><button type="button" class="btn df-lx">◂ BACK TO THE FIELD</button>` +
+    (phone ? `<button type="button" class="btn df-lopen" aria-expanded="false">THE LEDGER</button>` : "") +
+    `<button type="button" class="btn df-lout" title="Today's desk. Open desk.html#deep=on to come back.">CLASSIC DESK</button></div>`;
+}
+/* one tap does what a load with #deep=off does: "off" is stored, the class goes with every trace and today's desk stands; no
+   mark on the pill (it is his switch, not a fault), and nothing turns it back on in this page life */
+function classic(){
+  save("off");
+  final = true;
+  deepOff("switch off");
+  if(gl && !gl.isContextLost()) scene.dispose();
+  /* the address forgets its #deep=on (a reload would turn it on again); the rest of the hash stays as it was */
+  const h0 = location.hash, h1 = h0.replace(/(^#|&)deep=(?:off|on|cuts)(?=&|$)/, "$1").replace(/&&/, "&").replace(/^#&/, "#").replace(/&$/, "");
+  if(h1 !== h0) history.replaceState(history.state, "", location.pathname + location.search + (h1 === "#" ? "" : h1));
+}
+function ledgerTap(e){
+  const t = e.target && e.target.closest && e.target.closest("#deepledger button"); if(!t) return;
+  if(t.classList.contains("df-lout")){ classic(); return; }
+  if(t.classList.contains("df-lx")){ proof(false); const s = byId("deepsun"); if(s) s.focus({ preventScroll: true }); return; }
+  if(t.classList.contains("df-lopen")){ const f = byId("deepledger").querySelector(".df-lfold"), open = f.hidden;
+    f.hidden = !open; t.setAttribute("aria-expanded", String(open)); }
+}
+
+/* S7 THE SCENE (P2B-1: the mock's renderer, extra-deep.js, moved by function and re-sourced from S only).
+   init(gl): compile and link both programs, the buffers and the star buffer's framebuffer; true when it can draw, safe to
+   call again after a restore. size(w, h): the star texture at the drawing buffer's size, checked. draw(S): one frame from S,
+   true while a fade still runs. dispose(): let go of everything it made. Two passes, as the mock: (A) exactly S.stars point
+   sprites into an off-screen texture; (B) one full-screen triangle: the sky's ground, the haze by temperature, the stars,
+   the sun, the eight worlds each with its own look, RADIO's ring plane, GLASS's hollow ring lit as far round the year as
+   --yr, HOTSHOT's served belts. Nothing in it moves at rest and it reads no clock: its fades are timed by S.t. */
+const scene = (() => {
+  const SUN_Z = { phone: 70, mid: 110, wide: 150 }, CORE = { phone: 9, mid: 13, wide: 16 };   // the sun's height over the glass; the drawn core, px
+  const RAD = Math.PI / 180;
+  /* RADIO's ring plane: tipped 65 degrees from face-on, its long axis 10 degrees off level (view space: x right, y down,
+     z toward the eye). The shader lights it, shadows it and hides its far half from this normal. */
+  const RING_B = 0.42, RING_PA = -10 * RAD, RING_S = Math.sqrt(1 - RING_B * RING_B);
+  const RING_N = [RING_S * Math.sin(RING_PA), -RING_S * Math.cos(RING_PA), RING_B];
+  const RG0 = 1.36, RG1 = 1.98, RGH = 2.13, RGHP = 0.075;   // fine ringlets RG0..RG1 (world radii); the heavier ones from RGH
+  const PLAN_AX = 45 * RAD;                                  // PLANNING's axis: its south pole faces down-right, toward the sun
+  const STAR_SCALE = { phone: [1, 1], mid: [1.12, 1.06], wide: [1.3, 1.15] };   // a bigger sky holds the same stars a little larger
+  const DAY_BG = [228, 234, 243], NIGHT_BG = [4, 6, 11];     // the ground the canvas's edges fade to
+  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+  const SVS = `
+attribute vec4 a; attribute vec4 b;
+uniform vec2 uRes; uniform vec2 uBox; uniform float uS; uniform vec4 uCam; uniform vec4 uT;
+varying vec3 vC; varying vec2 vR;
+void main(){
+  float e = a.z < 0.5 ? ${STAR_E[0].toFixed(2)} : (a.z < 1.5 ? ${STAR_E[1].toFixed(2)} : ${STAR_E[2].toFixed(2)});
+  float k = a.z < 0.5 ? ${STAR_K[0].toFixed(2)} : (a.z < 1.5 ? ${STAR_K[1].toFixed(2)} : ${STAR_K[2].toFixed(2)});
+  vec2 p = uCam.xy + (a.xy*uBox - uCam.xy - uT.xy*k)*pow(max(uCam.z, 1.0), e);   /* (P2B-1) the home is the star's own box */
+  vec2 dp = p*uS;
+  if (uCam.w > 0.5) dp = floor(dp) + 0.5;            /* at rest every star sits on a device pixel */
+  float rad = max(a.w*uT.z*uS, 0.45);
+  float ps = floor(rad*2.6)*2.0 + 3.0;
+  gl_PointSize = ps;
+  gl_Position = vec4(dp.x/(uRes.x*uS)*2.0 - 1.0, 1.0 - dp.y/(uRes.y*uS)*2.0, 0.0, 1.0);
+  vC = b.rgb*uT.w; vR = vec2(rad, ps);
+}`;
+  const SFS = `
+precision mediump float;
+varying vec3 vC; varying vec2 vR;
+void main(){ vec2 d = (gl_PointCoord - 0.5)*vR.y; gl_FragColor = vec4(vC*exp(-dot(d, d)/(vR.x*vR.x)), 1.0); }`;
+  const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes; uniform float uS;
+uniform vec4 uP[8]; uniform vec3 uH[8];
+uniform vec4 uSun; uniform vec4 uLd; uniform vec4 uEnv; uniform vec4 uCam; uniform vec4 uTl; uniform vec3 uBg; uniform vec2 uFr;
+uniform sampler2D uStars; uniform vec4 uCnt; uniform vec3 uRn; uniform vec4 uLens; uniform vec4 uFx;   /* uFx: x how far GLASS's lit arc is turned, y how near a camera stands to GLASS, z the sun's reach (all 0 on the field), w GLASS is fresh (P2B-1) */
+const float RG0 = ${RG0.toFixed(3)}; const float RG1 = ${RG1.toFixed(3)}; const float RGH = ${RGH.toFixed(3)}; const float RGHP = ${RGHP.toFixed(3)};
+float gSpec;
+float h21(vec2 p){ p = fract(p*vec2(233.34,851.73)); p += dot(p, p + 23.45); return fract(p.x*p.y); }
+float h31(vec3 p){ p = fract(p*0.3183099 + vec3(.71,.113,.419)); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+  return mix(mix(mix(h31(i),h31(i+vec3(1.,0.,0.)),f.x), mix(h31(i+vec3(0.,1.,0.)),h31(i+vec3(1.,1.,0.)),f.x), f.y),
+             mix(mix(h31(i+vec3(0.,0.,1.)),h31(i+vec3(1.,0.,1.)),f.x), mix(h31(i+vec3(0.,1.,1.)),h31(i+vec3(1.,1.,1.)),f.x), f.y), f.z); }
+float fbm(vec3 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a*vn3(p); p = p*2.02 + vec3(3.1,1.7,5.3); a *= 0.5; } return s/0.9375; }
+float vn2(vec2 x){ vec2 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
+  return mix(mix(h21(i), h21(i+vec2(1.,0.)), f.x), mix(h21(i+vec2(0.,1.)), h21(i+vec2(1.,1.)), f.x), f.y); }
+float fbm2(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++){ s += a*vn2(p); p = p*2.03 + vec2(7.3,1.9); a *= 0.5; } return s/0.9375; }
+
+/* LENSING (a later move): every star lookup goes through bend(); zero strength (the field at rest) is the identity */
+vec2 bend(vec2 p){
+  if (uLens.w <= 0.0) return p;
+  vec2 d = p - uLens.xy; float d2 = max(dot(d, d), 1.0);
+  return p - d*(uLens.z/d2);
+}
+vec3 texAt(vec2 p){ return texture2D(uStars, vec2(p.x/uRes.x, 1.0 - p.y/uRes.y)).rgb; }
+vec3 starsAt(vec2 p){
+  vec3 st = texAt(bend(p));
+  if (uLens.w > 0.0){
+    vec2 d = p - uLens.xy; float dl = max(length(d), 1.0), re = sqrt(uLens.z);
+    float band = exp(-pow((dl - re)/max(re*0.032, 0.95), 2.0));
+    if (band > 0.004){
+      vec2 u = d/dl, t = vec2(-u.y, u.x); vec3 g = vec3(0.0);
+      for (int k = 1; k <= 4; k++){ float fk = float(k)*re*0.085; g += texAt(uLens.xy + u*fk) + texAt(uLens.xy + u*fk*0.5 + t*fk*0.35) + texAt(uLens.xy + u*fk*0.5 - t*fk*0.35); }
+      st += (g*0.95 + vec3(0.042,0.049,0.064))*band*uLens.w;
+    }
+  }
+  return st;
+}
+/* (P2B-1-FIX, B15) the haze and the dust are the mock's, in the mock's frame: the page's own px (P = p + uFr.y, the canvas's
+   offset in the page) over the page's height (uCam.w, the sky's box from the page top), as the mock's viewport-tall canvas was */
+vec3 nightAt(vec2 p){
+  vec2 P = p + vec2(0.0, uFr.y); float Hs = max(uCam.w, 1.0);
+  float vy = clamp(P.y/Hs, 0.0, 1.0);
+  vec3 c = mix(vec3(0.006,0.009,0.021), vec3(0.013,0.016,0.031), vy);
+  vec2 c0 = uCam.xy + vec2(0.0, uFr.y); float Z = max(uCam.z, 1.0);
+  vec2 dq = (P - c0)/pow(Z, 0.12) + c0 + uTl.xy*0.6;
+  float n1 = fbm2(dq*0.0030 + vec2(3.7,1.1)), n2 = fbm2(dq*0.010 + vec2(9.2,4.4));
+  float dust = smoothstep(0.40, 0.95, n1)*0.85 + smoothstep(0.52, 0.92, n2)*0.28;
+  vec3 tint = vec3(0.26,0.32,0.50); float ws = 1.0;
+  for (int i = 0; i < 8; i++){ float dd = length(p - uP[i].xy); float w = uP[i].w*2.6*exp(-dd/(min(uP[i].z, 400.0)*2.4 + 50.0)); tint += uH[i]*w; ws += w; }
+  tint /= ws;
+  float hot = uEnv.x, band = exp(-abs(p.y - uTl.z)/(Hs*0.26));
+  vec3 du = tint*dust*0.10 + vec3(0.80,0.20,0.05)*hot*band*(0.14 + 0.55*dust);
+  du *= min(1.0, 0.20/max(dot(du, vec3(0.30,0.60,0.10)), 0.0001));     /* dust is never brighter than a lit limb */
+  c += du + starsAt(p);
+  c += vec3(0.015,0.03,0.065)*(1.0 - hot)*(1.0 - vy);
+  return c;
+}
+/* DAYLIGHT (the lamp): only the sky changes. A cool sky, blue at the top and blue-white low down, never warm: HOT is a
+   harder blue and a slate haze low in the field. The same N stars, as cool ink specks. */
+vec3 skyAt(vec2 p){
+  if (uEnv.y < 0.5) return nightAt(p);
+  float Hs = max(uCam.w, 1.0), vy = clamp((p.y + uFr.y)/Hs, 0.0, 1.0), hot = uEnv.x, band = exp(-abs(p.y - uTl.z)/(Hs*0.22));
+  vec3 dc = mix(mix(vec3(0.640,0.760,0.915), vec3(0.560,0.680,0.870), hot), vec3(0.925,0.945,0.975), smoothstep(0.0, 0.85, vy));
+  dc = mix(dc, vec3(0.700,0.745,0.835), hot*band*0.42);
+  return mix(dc, vec3(0.15,0.24,0.42), clamp(dot(starsAt(p), vec3(0.42)), 0.0, 0.72));
+}
+/* how deep each world's air is, and how soft its terminator: x = rim depth, y = softness */
+vec2 atm(int i){
+  if (i == 0) return vec2(1.30, 0.20);
+  if (i == 1) return vec2(1.10, 0.17);
+  if (i == 2) return vec2(0.95, 0.14);
+  if (i == 3) return vec2(0.50, 0.05);
+  if (i == 4) return vec2(1.65, 0.26);
+  if (i == 5) return vec2(1.15, 0.18);
+  return vec2(0.62, 0.07);
+}
+vec3 surf(int i, vec3 n, vec3 hue){
+  gSpec = 0.0;
+  float a = float(i)*0.48 + 0.14; if (i == 6) a = ${PLAN_AX.toFixed(4)};
+  float ca = cos(a), sa = sin(a);
+  vec3 q = vec3(ca*n.x - sa*n.y, sa*n.x + ca*n.y, n.z);
+  vec3 sd = vec3(float(i)*3.1, float(i)*1.7, float(i)*2.3);
+  if (i == 0){                                   // HOTSHOT: a warm giant. uCnt.x dark belts, exactly. None served = a calm giant.
+    float w = fbm(q*vec3(2.0,5.0,2.0) + sd), m = fbm(q*4.2 + sd*1.7), w2 = fbm(q*vec3(5.0,11.0,5.0) + sd*2.3);
+    vec3 zone = mix(hue, vec3(1.0,0.87,0.70), 0.34 + 0.16*sin(q.y*5.0 + 1.0));
+    vec3 al = zone*(0.84 + 0.26*m);
+    al = mix(al, hue*0.62, smoothstep(0.80, 1.0, abs(q.y))*0.55);       // the polar hoods
+    float nb = uCnt.x;
+    if (nb > 0.5){
+      float pitch = 1.70/nb;
+      float x = (q.y + 0.85)/pitch + (w - 0.5)*0.34 + (w2 - 0.5)*0.12;
+      float kb = floor(x), f = abs(fract(x) - 0.5);
+      float wid = 0.21 + 0.06*fract(sin(kb*12.9898 + 4.1)*43758.5453);    // no two belts quite the same width
+      float belt = (1.0 - smoothstep(wid - 0.055, wid + 0.055, f))*step(0.0, x)*step(x, nb);
+      vec3 bc = mix(hue*0.50, vec3(0.42,0.17,0.09), 0.45 + 0.3*fract(sin(kb*78.233 + 1.3)*43758.5453))*(0.80 + 0.40*m);
+      al = mix(al, bc, belt*0.86);
+      float zy = -0.85 + pitch*floor(nb*0.62 + 0.5);                   // the storm rides in a pale zone, between two belts
+      vec2 so = (q.xy - vec2(0.30, zy))/vec2(pitch*0.62, pitch*0.27);
+      al = mix(al, vec3(0.74,0.22,0.09), (1.0 - smoothstep(0.55, 1.0, length(so)))*0.85);
+    }
+    return al;
+  }
+  if (i == 1){                                   // THE WORK: a teal ocean world
+    float f = fbm(q*3.0 + sd);
+    float land = smoothstep(0.48,0.78,f);
+    vec3 al = mix(hue*0.26 + vec3(0.0,0.02,0.05), hue*0.95 + vec3(0.05), land);
+    float cl = smoothstep(0.56, 0.82, fbm(q*vec3(3.0,6.5,3.0) + sd*2.0));
+    gSpec = (1.0 - cl)*(1.0 - land*0.85);         // only open water throws the sun back
+    return mix(al, vec3(0.92,0.97,1.0), cl*0.6);
+  }
+  if (i == 2){                                   // RADIO: a smooth amber body. Its fine lines are the shadows of its own rings.
+    float f = fbm(q*vec3(2.4,5.2,2.4) + sd), g = fbm(q*7.0 + sd*1.9);
+    return hue*(0.74 + 0.20*f + 0.10*g) + vec3(0.08,0.04,0.0)*f;
+  }
+  if (i == 3){                                   // MONEY: dusty gold
+    float f = fbm(q*3.8 + sd), c2 = fbm(q*12.0 + sd);
+    vec3 base = mix(hue, vec3(dot(hue, vec3(0.333))), 0.22);
+    vec3 al = base*(0.52 + 0.55*f)*(0.82 + 0.3*c2);
+    return al*(1.0 - smoothstep(0.62,0.72,vn3(q*8.0 + sd))*0.3);
+  }
+  if (i == 4){                                   // LEARN: violet, slow swirls
+    vec3 w = q*2.4 + sd; float f1 = fbm(w); float f2 = fbm(w + f1*2.4 + vec3(1.3,0.2,4.1));
+    vec3 al = mix(hue*0.34, hue*1.05 + vec3(0.12,0.08,0.18), f2);
+    return mix(al, vec3(0.95,0.88,1.0), smoothstep(0.66,0.86,f2)*0.4);
+  }
+  if (i == 5){                                   // SOUL: green and living
+    float f = fbm(q*2.3 + sd); float land = smoothstep(0.47, 0.53, f);
+    vec3 al = mix(vec3(0.03,0.11,0.13) + hue*0.20, mix(hue*0.72, hue*1.08 + vec3(0.08,0.07,0.0), fbm(q*8.0 + sd)), land);
+    float cl = smoothstep(0.56, 0.80, fbm(q*vec3(3.4,7.0,3.4) + sd*1.7));
+    return mix(al, vec3(0.95), cl*0.5);            /* no glint here: the sun's glint is THE WORK's ocean only */
+  }
+  float f = fbm(q*3.0 + sd);                     // PLANNING: blue ice, its caps at the two poles
+  float rid = 1.0 - abs(fbm(q*5.0 + sd*1.3)*2.0 - 1.0);
+  vec3 al = mix(hue*0.72 + vec3(0.10,0.14,0.20), vec3(0.86,0.93,1.0), 0.28 + 0.38*f);
+  al *= 1.0 - smoothstep(0.86, 0.97, rid)*0.45;
+  return mix(al, vec3(0.97,0.99,1.0), smoothstep(0.72, 0.86, abs(q.y)));
+}
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y*uS - gl_FragCoord.y)/uS;
+  float aa = 1.0/uS, day = uEnv.y, Ls = uSun.w, front = uFr.x, vis = uEnv.z;
+  /* (P2B-1, R-h) the canvas's own edges: soft things fade over 24 px to the ground at its top and its foot; every body is drawn whole */
+  float ef = smoothstep(0.0, 24.0, p.y)*smoothstep(0.0, 24.0, uRes.y - p.y);
+  vec3 col = mix(uBg, skyAt(p), ef);
+  vec3 sunC = vec3(1.0,0.94,0.84);
+  /* THE SUN (the only light): a hot white middle, darkening to pale gold at its limb; a corona that falls off cleanly; four
+     fine still streamers of unequal length; a thin cross. Nothing here moves at rest and nothing blooms over a world. */
+  vec2 sv = p - uSun.xy; float ds = length(sv), core = uEnv.w;
+  float cd = clamp(ds/core, 0.0, 1.0);
+  /* THE SUN TELLS THE WATCH: one dark spot per check that is down (uCnt.w, at most 32). A clean disc = nothing is down. */
+  float umb = 0.0, pen = 0.0;
+  for (int k = 0; k < 32; k++){
+    if (float(k) >= uCnt.w) break;
+    float fk = float(k);
+    float ang = 2.2 + fk*2.39996, rad = 0.36 + 0.26*fract(fk*0.618 + 0.11);   /* a golden-angle scatter: spot k keeps its place */
+    float sd = length(p - (uSun.xy + vec2(cos(ang), sin(ang))*rad*core))/core;
+    umb = max(umb, 1.0 - smoothstep(0.125, 0.125 + 1.2*aa/core, sd));
+    pen = max(pen, 1.0 - smoothstep(0.235, 0.235 + 1.6*aa/core, sd));
+  }
+  float disc = smoothstep(core + 0.75*aa, core - 0.75*aa, ds);
+  float ld = pow(1.0 - sqrt(max(1.0 - cd*cd, 0.0)), 0.72);                      /* 0 at the middle of the disc, 1 at its limb */
+  vec3 face = (vec3(1.0) - ld*vec3(0.02,0.215,0.555))*mix(1.10, 1.0, ld);       /* white, then pale gold */
+  face = mix(face, vec3(0.80,0.44,0.15), pen*0.80); face = mix(face, vec3(0.17,0.07,0.03), umb);
+  float o1 = max(ds - core, 0.0)/core;                                          /* how far outside the limb, in sun radii */
+  float reach = 1.0 + 0.30*uFx.z;
+  float cor = exp(-o1/(0.42*reach))*0.46 + exp(-o1/(1.9*reach))*0.17 + exp(-o1/(7.5*reach))*0.065;
+  float stre = 0.0;
+  for (int k = 0; k < 4; k++){
+    float a = k == 0 ? -0.66 : (k == 1 ? 2.74 : (k == 2 ? -2.06 : 1.06));
+    float len = k == 0 ? 3.9 : (k == 1 ? 5.4 : (k == 2 ? 2.7 : 3.3));
+    vec2 u = vec2(cos(a), sin(a));
+    float t = dot(sv, u)/core, sdist = abs(sv.x*u.y - sv.y*u.x)/core;
+    float tt = clamp((t - 0.85)/(len*reach), 0.0, 1.0), wd = mix(0.30, 0.035, sqrt(tt)) + 0.5*aa/core;
+    stre += step(0.85, t)*(1.0 - tt)*(1.0 - tt)*exp(-sdist*sdist/(wd*wd))*(k == 1 ? 0.24 : 0.30);
+  }
+  vec2 dv = abs(sv);
+  float cross = (exp(-dv.y/0.6)*exp(-dv.x/(core*3.0*reach)) + exp(-dv.x/0.6)*exp(-dv.y/(core*3.0*reach)))*0.30;
+  col += face*disc*Ls*vis*(1.0 - day);
+  col += sunC*(cor + stre + cross)*(1.0 - disc)*Ls*vis*(1.0 - day)*ef;
+  col += vec3(0.42,0.46,0.55)*(exp(-pow((ds - core)/1.3, 2.0)) + (pen - umb)*0.8)*(1.0 - Ls)*0.7*vis*(1.0 - day);   /* the sun out: its rim holds, and so does a spot */
+  /* DAYLIGHT: a warm gold disc, deeper toward its edge, inside a fine darker rim. No glow: the day sky stays cool. */
+  float rimP = exp(-pow((ds - core + 0.4)/0.75, 2.0));
+  vec3 dface = mix(vec3(1.0,0.86,0.44), vec3(0.93,0.68,0.20), ld);
+  dface = mix(dface, vec3(0.62,0.33,0.08), pen*0.80); dface = mix(dface, vec3(0.20,0.08,0.02), umb);
+  col = mix(col, dface, disc*day*Ls*vis);
+  col = mix(col, vec3(0.60,0.39,0.07), rimP*0.85*day*Ls*vis);
+  col = mix(col, vec3(0.45,0.50,0.58), clamp(rimP + (pen - umb)*0.8*disc, 0.0, 1.0)*0.75*day*(1.0 - Ls)*vis);
+  if (front >= 0.0) col += sunC*exp(-pow((ds - front)/6.0, 2.0))*0.10*(1.0 - day)*ef;   /* (P2B-2) the arrival's ring, inside the edges */
+  for (int i = 0; i < 8; i++){
+    vec4 P = uP[i];
+    if (P.w < 0.002) continue;
+    vec2 c = P.xy + uTl.xy*(min(P.z, 120.0)/60.0)*0.12;
+    float r = P.z; vec2 d = p - c; float dist = length(d);
+    vec2 A = atm(i);
+    float hw = clamp(r*0.14, 3.0, 30.0)*A.x;
+    if (dist > r*2.3 + hw*8.0) continue;
+    vec3 Lv = normalize(mix(normalize(vec3(uSun.xy + uTl.xy*1.5 - c, uSun.z)), uLd.xyz, uLd.w));
+    float dS = length(c - uSun.xy);
+    float lit = Ls*(front < 0.0 ? 1.0 : smoothstep(dS - 18.0, dS + 26.0, front));
+    vec3 hue = uH[i];
+    if (i == 7){                                 // GLASS: a torus of glass, lit as far round the year as its --yr
+      float R0 = r*0.85, w = r*0.15;
+      float tt = (dist - R0)/w;
+      /* (P2B-1-FIX) the glow is hidden by the tube's shape (cov0), never by its opacity: a dimmed world dims as one piece */
+      float cov0 = 1.0 - smoothstep(1.0 - aa/w, 1.0 + aa/w, abs(tt)), cov = cov0*P.w;
+      col = mix(col, nightAt(p), (1.0 - smoothstep(R0 - aa, R0 + aa, dist))*P.w*day);   /* daylight: through the ring, the night and its stars */
+      col += hue*exp(-max(abs(dist - R0) - w, 0.0)/hw)*(0.06 + 0.22*lit)*P.w*(1.0 - cov0)*(1.0 - day)*ef;
+      col = mix(col, hue*0.50, exp(-max(dist - R0 - w, 0.0)/1.1)*0.55*P.w*(1.0 - cov0)*day);
+      if (cov > 0.0){
+        vec2 dir = d/max(dist, 0.001);
+        float tz = clamp(tt, -1.0, 1.0);
+        vec3 n = normalize(vec3(dir*tz, sqrt(max(1.0 - tz*tz, 0.0))));
+        /* the lit arc is the year (uTl.w of a turn), from twelve o'clock; turned by uFx.x and feathered by uFx.y under a camera (0 here) */
+        float ang = fract(atan(dir.x, -dir.y)/6.2831853 + uFx.x);
+        float fe = mix(0.003, clamp(40.0/(6.2831853*max(r, 1.0)), 0.0005, 0.05), uFx.y);
+        float past = ang <= 0.5 + 0.5*uTl.w ? max(ang - uTl.w, 0.0) : 1.0 - ang;      /* how far outside the lit arc, either way round */
+        float arc = (1.0 - smoothstep(0.0, 2.0*fe, past))*step(0.0005, uTl.w);
+        vec3 refr = nightAt(p - dir*tz*min(w*1.2, 22.0));      /* the sky seen through the glass, bent a little */
+        float fres = pow(1.0 - n.z, 1.6), ndl = dot(n, Lv);
+        vec3 tint = hue*(0.14 + 0.86*arc);
+        /* the tube shades itself: the wall that faces the sun is lit, the wall that faces away falls dark */
+        vec3 cc = refr*(0.6 - 0.3*arc) + tint*(0.25 + 0.75*fres)*(0.25 + 0.75*lit)*mix(1.0, 0.30 + 0.70*smoothstep(-0.45, 0.6, ndl), lit);
+        float wk = fract(ang*52.143);
+        cc *= 1.0 - (1.0 - smoothstep(0.0, 0.10, wk))*0.45*arc*(1.0 - uFx.y);     /* the weeks are ticks on the small ring */
+        vec3 hv = normalize(Lv + vec3(0.0,0.0,1.0));
+        cc += vec3(1.0)*pow(max(dot(n, hv), 0.0), 36.0)*0.9*lit;
+        cc += hue*smoothstep(0.72, 1.0, abs(tz))*(0.35 + 0.45*uFx.w)*lit;          /* (P2B-1) fresh: a brighter rim, still */
+        col = mix(col, cc, cov);
+      }
+      /* (P2B-1) fresh: ONE still pearl on the tube's middle, at the lit arc's leading end; it reads no time.
+         (P2B-1-FIX, B16) a small lit sphere, not a disc: 0.8 of the tube's width across, lit on the sun's side with a
+         highlight there, falling softly to its edge */
+      if (uFx.w > 0.5 && uTl.w > 0.0005){
+        float pa = (uTl.w - uFx.x)*6.2831853;
+        vec2 pq = p - (c + vec2(sin(pa), -cos(pa))*R0); float pr = w*0.80, pd = length(pq);
+        float pearl = (1.0 - smoothstep(pr - aa, pr + aa, pd))*P.w;
+        if (pearl > 0.0){
+          vec2 pu = pq/pr; vec3 pn = vec3(pu, sqrt(max(1.0 - dot(pu, pu), 0.0)));
+          float pdl = max(dot(pn, Lv), 0.0), psp = pow(max(dot(pn, normalize(Lv + vec3(0.0,0.0,1.0))), 0.0), 28.0);
+          vec3 pb = mix(mix(hue, vec3(1.0), 0.55), hue*0.55, day);
+          vec3 pc = pb*(0.32 + 0.68*pdl)*mix(0.55, 1.0, pow(pn.z, 0.6)) + vec3(1.0)*psp*0.85*(1.0 - day);
+          col = mix(col, pc, pearl);
+        }
+      }
+      continue;
+    }
+    /* (P2B-1-FIX) the halo is hidden by the body's shape (disc0), never by its opacity: under RADIO's dim the world's own
+       glow no longer shows through its body, and the world dims as one piece, as the page's opacity does */
+    float disc0 = 1.0 - smoothstep(r - aa, r + aa, dist), cover = disc0*P.w;
+    float out0 = max(dist - r, 0.0);
+    vec2 lxy = Lv.xy + vec2(0.0001);
+    float facing = clamp(dot(d/max(dist, 0.001), normalize(lxy))*0.5 + 0.5, 0.0, 1.0);
+    facing = mix(facing, 1.0, clamp(Lv.z, 0.0, 1.0)*0.55);
+    float halo = (exp(-out0/hw)*0.42 + exp(-out0/(hw*4.5))*0.10)*(0.15 + 0.85*facing)*lit + exp(-out0/hw)*0.05;
+    vec3 add = hue*halo*(1.0 - disc0)*P.w*(1.0 - day)*ef;
+    /* RADIO'S RINGS: uCnt.z hair-fine ringlets and uCnt.y heavier ones, in one tipped plane. Each is a line of
+       constant width on the glass, so every one can be counted at the ansae. */
+    float ringA = 0.0; vec3 ringC = vec3(0.0); float shade = 0.0;
+    if (i == 2 && (uCnt.y + uCnt.z) > 0.5){
+      vec2 u = d/r;
+      float zr = -(uRn.x*u.x + uRn.y*u.y)/uRn.z;
+      vec3 H = vec3(u, zr); float rho = length(H);
+      float gw = max(length(u - zr*uRn.xy/uRn.z)/max(rho, 0.001), 0.05)/r;
+      float nf = uCnt.z, nh = uCnt.y;
+      float pitch = (RG1 - RG0)/max(max(nf, 15.0) - 1.0, 1.0);
+      float kf = clamp(floor((rho - RG0)/pitch + 0.5), 0.0, max(nf - 1.0, 0.0));
+      float wF = max(0.30, 0.55*aa);
+      float cF = nf > 0.5 ? 1.0 - smoothstep(wF - 0.5*aa, wF + 0.5*aa, abs(rho - (RG0 + kf*pitch))/gw) : 0.0;
+      float kh = clamp(floor((rho - RGH)/RGHP + 0.5), 0.0, max(nh - 1.0, 0.0));
+      float wH = max(0.80, 1.0*aa);
+      float cH = nh > 0.5 ? 1.0 - smoothstep(wH - 0.5*aa, wH + 0.5*aa, abs(rho - (RGH + kh*RGHP))/gw) : 0.0;
+      float tL = dot(H, Lv); float pd = sqrt(max(dot(H, H) - tL*tL, 0.0));
+      float sh = tL < 0.0 ? 1.0 - smoothstep(0.93, 1.05, pd) : 0.0;      /* inside the body's shadow */
+      float lift = mix(0.58, 1.0, smoothstep(-0.2, 0.5, dot(uRn, Lv)));
+      float behind = (dist < r && zr < 0.0) ? 1.0 : 0.0;
+      ringA = max(cF*0.72, cH*0.96)*P.w*(1.0 - behind);
+      ringC = mix(hue*1.08, vec3(1.0,0.90,0.70), cH*0.35)*(0.06 + 0.94*lit*(1.0 - 0.95*sh))*lift;
+    }
+    if (cover > 0.0){
+      vec2 u = d/r; vec3 n = vec3(u, sqrt(max(1.0 - dot(u, u), 0.0)));
+      float ndl = dot(n, Lv);
+      vec3 al = surf(i, n, hue);
+      if (i == 2 && (uCnt.y + uCnt.z) > 0.5){     /* the rings' shadow on the body: follow the sunbeam back to the ring plane */
+        float nl = dot(uRn, Lv), nn = dot(uRn, n);
+        if (abs(nl) > 0.03 && -nn/nl > 0.0){
+          float rs = length(n + (-nn/nl)*Lv);
+          float nf = uCnt.z, nh = uCnt.y;
+          float pitch = (RG1 - RG0)/max(max(nf, 15.0) - 1.0, 1.0);
+          float x = (rs - RG0)/pitch;
+          float inF = nf > 0.5 ? step(-0.5, x)*step(x, nf - 0.5) : 0.0;
+          float stripe = 1.0 - smoothstep(0.14, 0.42, abs(fract(x + 0.5) - 0.5));
+          float sharp = clamp((pitch*r*uS - 1.1)/1.9, 0.0, 1.0);
+          shade = inF*mix(0.45, stripe, sharp)*0.52;
+          float xh = (rs - RGH)/RGHP;
+          float inH = nh > 0.5 ? step(-0.5, xh)*step(xh, nh - 0.5) : 0.0;
+          shade = max(shade, inH*(1.0 - smoothstep(0.14, 0.34, abs(fract(xh + 0.5) - 0.5)))*0.72);
+        }
+      }
+      float diff = smoothstep(-A.y, 0.40 + A.y*1.4, ndl);
+      float limb = mix(0.48, 1.0, pow(n.z, 0.5));
+      vec3 cc = al*diff*limb*lit*1.05*(1.0 - shade) + al*0.022;
+      float fres = pow(1.0 - n.z, 2.4);
+      cc += hue*fres*(0.06 + 0.95*smoothstep(-0.25, 0.65, ndl))*0.85*lit + hue*fres*0.07;
+      vec3 hv = normalize(Lv + vec3(0.0,0.0,1.0));     /* the sun's glint sits where the half-vector meets the sea */
+      float sp = max(dot(n, hv), 0.0);
+      cc += vec3(1.0,0.97,0.90)*(pow(sp, 240.0)*1.25 + pow(sp, 34.0)*0.26)*lit*gSpec;
+      col = mix(col, cc, cover);
+    }
+    col += add;
+    col = mix(col, hue*0.42, exp(-out0/1.2)*0.50*(1.0 - disc0)*P.w*day);   /* daylight: no glow on a pale sky, a thin rim of the world's own hue */
+    if (ringA > 0.0) col = mix(col, mix(ringC, hue*0.42, day*0.8), ringA);
+  }
+  gl_FragColor = vec4(col + (h21(gl_FragCoord.xy) - 0.5)/255.0, 1.0);
+}`;
+  let g = null, prog = null, sprog = null, quadBuf = null, starBuf = null, fbo = null, fboTex = null, fboW = 0, fboH = 0,
+    aQuad = 0, aStarA = 0, aStarB = 1, made = [], hueKey = "", gpuRec = null, inkWas = null, boxWas = "", handedRec = null;
+  let hot = null, light = null;                             // the two fades (fadeTo), null until a value is known
+  const U = {}, SU = {};
+  /* the sky's N stars: 8 floats a star (u, v, depth, size; r, g, b of its light x its word mask; 0) */
+  const STAR = { n: 0, data: new Float32Array(0), list: [], dirty: true, mask: [], patch: new Set() };
+  function starWrite(k){
+    const s = STAR.list[k - 1]; if(!s) return;
+    const t = TINTS[s.tint], o = (k - 1) * 8 + 4, f = STAR.mask[k - 1] == null ? 1 : STAR.mask[k - 1];
+    STAR.data[o] = t[0] * s.bright * f; STAR.data[o + 1] = t[1] * s.bright * f; STAR.data[o + 2] = t[2] * s.bright * f; STAR.patch.add(k);
+  }
+  function setStars(n){                                     // grow (or shrink) the sky to n stars, from the end
+    n = n == null ? 0 : n;
+    if(n === STAR.n) return false;
+    if(n < STAR.n){ STAR.list.length = n; STAR.mask.length = Math.min(STAR.mask.length, n); }
+    else for(let k = STAR.n + 1; k <= n; k++) STAR.list.push(starOf(k));
+    STAR.n = n;
+    const a = new Float32Array(n * 8);
+    STAR.list.forEach((s, j) => { const t = TINTS[s.tint], f = STAR.mask[j] == null ? 1 : STAR.mask[j];
+      a.set([s.u, s.v, s.depth, s.size, t[0] * s.bright * f, t[1] * s.bright * f, t[2] * s.bright * f, 0], j * 8); });
+    STAR.data = a; STAR.dirty = true; STAR.patch.clear();
+    return true;
+  }
+  function maskTo(ink, box){                                // only the stars whose mask changed are patched
+    const next = starMask(STAR.list.map((_, j) => starHome(j + 1, box)), ink || []);
+    next.forEach((f, j) => { const was = STAR.mask[j] == null ? 1 : STAR.mask[j]; if(f !== was){ STAR.mask[j] = f; starWrite(j + 1); } });
+  }
+  const sh = (type, src) => {
+    const s = g.createShader(type); made.push(s);
+    g.shaderSource(s, src); g.compileShader(s);
+    return g.getShaderParameter(s, g.COMPILE_STATUS) ? s : null;
+  };
+  const link = (vs, fs) => {
+    const v = sh(g.VERTEX_SHADER, vs), f = sh(g.FRAGMENT_SHADER, fs);
+    if(!v || !f) return null;
+    const p = g.createProgram(); g.attachShader(p, v); g.attachShader(p, f); g.linkProgram(p);
+    return g.getProgramParameter(p, g.LINK_STATUS) ? p : null;
+  };
+  const end = f => f && { from: f.to, to: f.to, t0: f.t0, v: f.to, run: false };
+  return {
+    init(gl0){
+      g = gl0; made = [];
+      prog = link(VS, FS); sprog = link(SVS, SFS);
+      if(!prog || !sprog) return false;
+      quadBuf = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, quadBuf);
+      g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+      starBuf = g.createBuffer(); STAR.dirty = true; STAR.patch.clear();
+      aQuad = g.getAttribLocation(prog, "a"); aStarA = g.getAttribLocation(sprog, "a"); aStarB = g.getAttribLocation(sprog, "b");
+      ["uRes", "uS", "uP", "uH", "uSun", "uLd", "uEnv", "uCam", "uTl", "uBg", "uFr", "uStars", "uCnt", "uRn", "uLens", "uFx"].forEach(n => { U[n] = g.getUniformLocation(prog, n); });
+      ["uRes", "uBox", "uS", "uCam", "uT"].forEach(n => { SU[n] = g.getUniformLocation(sprog, n); });
+      g.useProgram(prog); g.uniform1i(U.uStars, 0); g.uniform3f(U.uRn, RING_N[0], RING_N[1], RING_N[2]);
+      hueKey = "";                                          // the hues go up with the first frame (the module reads them after init)
+      fbo = g.createFramebuffer(); fboTex = g.createTexture(); fboW = fboH = 0;
+      g.bindTexture(g.TEXTURE_2D, fboTex);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      hot = end(hot); light = end(light);                   // a restore finishes every fade at its end
+      if(!gpuRec){
+        const hp = g.getShaderPrecisionFormat(g.FRAGMENT_SHADER, g.HIGH_FLOAT), ps = g.getParameter(g.ALIASED_POINT_SIZE_RANGE);
+        gpuRec = Object.freeze({ fragUniforms: g.getParameter(g.MAX_FRAGMENT_UNIFORM_VECTORS), vertUniforms: g.getParameter(g.MAX_VERTEX_UNIFORM_VECTORS),
+          highp: !!(hp && hp.precision > 0), pointSize: Object.freeze(Array.from(ps || []).slice(0, 2)),
+          renderer: (() => { const v = g.getParameter(g.RENDERER); return typeof v === "string" && v ? v : null; })() });   // (P2B-2, B11) as given, no prompt
+      }
+      return true;
+    },
+    size(w, h){
+      g.bindTexture(g.TEXTURE_2D, fboTex);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+      g.bindFramebuffer(g.FRAMEBUFFER, fbo); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, fboTex, 0);
+      const ok = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE;
+      g.bindFramebuffer(g.FRAMEBUFFER, null);
+      if(!ok) throw new Error("the star buffer was refused");   // a starless sky that still says N stars is never drawn
+      fboW = w; fboH = h;
+    },
+    draw(S){
+      /* the served sky: N stars, then the word mask when the words, the box or the stars changed (never per frame) */
+      const grew = setStars(S.stars), bk = S.starBox.w + "x" + S.starBox.h;
+      if(grew || S.ink !== inkWas || bk !== boxWas){ inkWas = S.ink; boxWas = bk; maskTo(S.ink, S.starBox); }
+      /* the two fades, timed by the frame's own time: hot (known once the light is) and the light */
+      const now = S.t * 1000;
+      hot = fadeTo(hot, S.light === null ? null : (S.hot ? 1 : 0), now, 1600, easeIO, S.motion);
+      light = fadeTo(light, S.light, now, 900, easeOut, S.motion);
+      const H = hot ? hot.v : 0, L = light ? light.v : 1;
+      /* (B15 b) the sun is the mock's size at fit 1 and follows the fit more gently than the worlds' table (by its root): at the
+         phone's floor fit .86 it stands at .93 of the mock's, never under .9 */
+      const k = Math.sqrt(S.k), cw = fboW, ch = fboH, s = cw / Math.max(1, S.w);
+      const P = new Float32Array(32);
+      for(let i = 0; i < 8; i++){ const w = S.worlds[i]; if(w) P.set([w.x, w.y, w.r, S.dim.worlds[i] == null ? 1 : S.dim.worlds[i]], i * 4); }
+      const hk = S.worlds.map(w => w.hue ? w.hue.join(",") : "").join(";");
+      /* pass A: the stars, exactly S.stars point sprites, into their own texture */
+      g.bindFramebuffer(g.FRAMEBUFFER, fbo); g.viewport(0, 0, cw, ch); g.clearColor(0, 0, 0, 1); g.clear(g.COLOR_BUFFER_BIT);
+      if(STAR.n > 0){
+        g.useProgram(sprog); g.bindBuffer(g.ARRAY_BUFFER, starBuf);
+        if(STAR.dirty){ g.bufferData(g.ARRAY_BUFFER, STAR.data, g.DYNAMIC_DRAW); STAR.dirty = false; STAR.patch.clear(); }
+        else if(STAR.patch.size){ STAR.patch.forEach(j => { if(j <= STAR.n) g.bufferSubData(g.ARRAY_BUFFER, (j - 1) * 32, STAR.data.subarray((j - 1) * 8, j * 8)); }); STAR.patch.clear(); }
+        g.enableVertexAttribArray(aStarA); g.vertexAttribPointer(aStarA, 4, g.FLOAT, false, 32, 0);
+        g.enableVertexAttribArray(aStarB); g.vertexAttribPointer(aStarB, 4, g.FLOAT, false, 32, 16);
+        const ss = STAR_SCALE[S.cls] || STAR_SCALE.phone;
+        g.uniform2f(SU.uRes, S.w, S.h); g.uniform2f(SU.uBox, S.starBox.w, S.starBox.h); g.uniform1f(SU.uS, s);
+        g.uniform4f(SU.uCam, S.sun.x, S.sun.y, 1, S.moving ? 0 : 1);
+        g.uniform4f(SU.uT, 0, 0, ss[0], ss[1]);
+        g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE);
+        g.drawArrays(g.POINTS, 0, STAR.n);
+        g.disable(g.BLEND); g.disableVertexAttribArray(aStarB);
+      }
+      /* pass B: the sky, the sun and the worlds, over the stars */
+      g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, cw, ch);
+      g.useProgram(prog); g.bindBuffer(g.ARRAY_BUFFER, quadBuf);
+      g.enableVertexAttribArray(aQuad); g.vertexAttribPointer(aQuad, 2, g.FLOAT, false, 0, 0);
+      g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, fboTex);
+      if(hk !== hueKey){ hueKey = hk; const hv = new Float32Array(24); S.worlds.slice(0, 8).forEach((w, i) => { if(w.hue) hv.set(w.hue, i * 3); }); g.uniform3fv(U.uH, hv); }
+      g.uniform2f(U.uRes, S.w, S.h); g.uniform1f(U.uS, s);
+      g.uniform4fv(U.uP, P);
+      g.uniform4f(U.uSun, S.sun.x, S.sun.y, (SUN_Z[S.cls] || SUN_Z.phone) * k, L);
+      g.uniform4f(U.uLd, 0, 0, 1, 0);
+      g.uniform4f(U.uEnv, H, S.paper ? 1 : 0, S.dim.sun == null ? 1 : S.dim.sun, (CORE[S.cls] || CORE.phone) * k);
+      g.uniform4f(U.uCam, S.sun.x, S.sun.y, 1, S.sky.h);           // (B15) .w: the sky's height from the page top (unread by the sky program before)
+      g.uniform4f(U.uTl, 0, 0, S.glowY, S.year == null ? 0 : S.year);
+      const bg = S.paper ? DAY_BG : NIGHT_BG;
+      g.uniform3f(U.uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
+      g.uniform2f(U.uFr, S.front >= 0 ? S.front : -1, S.sky.y0);      // .x the arrival's front (P2B-2); .y the canvas's offset (B15)
+      g.uniform4f(U.uLens, 0, 0, 0, 0);
+      g.uniform4f(U.uFx, 0, 0, 0, S.fresh ? 1 : 0);
+      const c = S.cnt;
+      const spots = c.spots == null ? 0 : Math.min(c.spots, 32);
+      g.uniform4f(U.uCnt, c.belts == null ? -1 : c.belts, c.ch19 == null ? 0 : c.ch19, c.ch21 == null ? 0 : c.ch21, spots);
+      g.drawArrays(g.TRIANGLES, 0, 3);
+      /* (P2B-2) what this frame handed the GPU, as the counts hook reports it: the canvas's marks */
+      handedRec = Object.freeze({ stars: STAR.n > 0 ? STAR.n : 0, spots, belts: c.belts == null ? 0 : c.belts, ch19: c.ch19 == null ? 0 : c.ch19, ch21: c.ch21 == null ? 0 : c.ch21 });
+      return !!((hot && hot.run) || (light && light.run));
+    },
+    dispose(){
+      [prog, sprog].forEach(p => { if(p) g.deleteProgram(p); });
+      made.forEach(s => { if(s) g.deleteShader(s); });
+      [quadBuf, starBuf].forEach(b => { if(b) g.deleteBuffer(b); });
+      if(fbo) g.deleteFramebuffer(fbo);
+      if(fboTex) g.deleteTexture(fboTex);
+      prog = sprog = quadBuf = starBuf = fbo = fboTex = null; made = []; fboW = fboH = 0;
+    },
+    gpu: () => gpuRec, handed: () => handedRec,
+    geo: () => ({ CORE, RING_B, RING_PA, RG0, RG1, RGH, PLAN_AX }) };
+})();
+
+/* S8 THE DIAGNOSTICS: read only, every member a function; two test actions through WEBGL_lose_context */
+function publish(){
+  const classUp = () => document.body.classList.contains("deep");   // (P2A-FIX) "gl" only while the class stands
+  window.__deepfield = Object.freeze({ v: 1,
+    mode: () => mode === "gl" && classUp() ? "gl" : "off", off: () => mode === "gl" && !classUp() ? "class removed" : offWhy,
+    decided: () => decided, loop: () => !!raf, frames: () => frames,
+    contexts: () => contexts, probe: () => probeRes, cuts: () => cuts,
+    seats: () => seats && JSON.parse(JSON.stringify(seats)), counts: () => mode === "gl" && classUp() ? countsNow() : null, gpu: () => scene.gpu(),
+    loseContext: guard(() => { if(loseExt && !isLost && !final){ loseExt.loseContext(); lost(); } }),
+    restoreContext: guard(() => { if(loseExt && isLost && !final) loseExt.restoreContext(); }) });
+}
+
+/* S9 THE PAGE'S LIFE: GL work waits for a visible page and an idle moment; hidden or gone, the frame is cancelled */
+function start(){
+  document.addEventListener("visibilitychange", guard(() => {
+    if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf = 0; return; }
+    if(!booted) idle(); else need();
+  }));
+  if(!document.hidden) idle();
+}
+function idle(){
+  if(waiting) return;
+  waiting = true;
+  const go = guard(() => { waiting = false; if(!booted && !document.hidden) boot(); });
+  if(window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 0);
+}
+try{
+  publish();
+  if(decide()) start();
+}catch(e){ fail(e); }
 })();
 </script>
 </body>
