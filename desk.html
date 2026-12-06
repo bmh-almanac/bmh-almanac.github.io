@@ -2919,7 +2919,7 @@ body.deep .bar #shellv{grid-area:ver;min-height:44px;min-width:44px;display:inli
   body.deep .bar .wm{align-self:end;font-size:15px;letter-spacing:.36em}
   body.deep .bar .d{align-self:start;font-family:var(--sans);letter-spacing:0}
   body.deep .bar .hand{gap:7px;padding:0 11px 0 10px;font-size:12.5px;letter-spacing:.04em}
-  body.deep .bar #readstamp{max-width:62px;white-space:normal;text-align:right;letter-spacing:0}
+  body.deep .bar #readstamp{max-width:62px;min-width:min-content;white-space:normal;text-align:right;letter-spacing:0}   /* (P3-FIRST 6) */
   body.deep .bar :is(#lamp,#skyBtn){padding:0 9px;letter-spacing:.04em}
   /* in a room THE FIELD takes the wordmark's place; the rest is the field's masthead (P1-FIX F4) */
   body.deep .stage.entered .bar{grid-template-areas:"home home sky" "d d sky" "hand stamp lamp"}
@@ -3212,7 +3212,11 @@ body.deep #orbs[data-quiet] .df-m :is(.df-mn.df-plain,.df-mn .df-lit){fill:#B49A
 /* R-c: where two clauses fall on two lines, the separator between them is the line break itself */
 body.deep .stage:not(.entered) .orb .sig .df-s.df-brk{display:block;height:0;overflow:hidden;visibility:hidden}
 /* the sun is a control under the worlds: a world on top wins its tap; the sky between them is the sun's */
-body.deep #deepsun:focus-visible{outline:2px solid rgba(255,240,214,.85);outline-offset:-8px}
+body.deep #deepsun:focus-visible{outline:none}
+/* (P3-FIRST 7a) the focus ring rides the sun's own drawn disc plus 6 px (--df-ring, the renderer's core radius + 6), 2 px wide */
+body.deep #deepsun:focus-visible::after{content:"";position:absolute;left:50%;top:50%;width:calc(2*var(--df-ring,15px));height:calc(2*var(--df-ring,15px));
+  margin:calc(-1*var(--df-ring,15px)) 0 0 calc(-1*var(--df-ring,15px));box-sizing:border-box;border:2px solid rgba(255,240,214,.9);border-radius:50%;pointer-events:none}
+:root.paper body.deep #deepsun:focus-visible::after{border-color:rgba(18,25,36,.85)}
 body.deep .stage.insys #deepsun[data-live]{display:none}   /* RADIO's constellation open: the sun's button is not there (P1's live rule outweighed its insys rule) */
 body.deep .stage:not(.entered):not(.insys) #orbs{pointer-events:none}
 body.deep .stage:not(.entered):not(.insys) #orbs .orb{pointer-events:auto}
@@ -3257,6 +3261,11 @@ body.deep #deepledger .df-lscreen{margin-top:10px;font:600 12px/1.4 var(--mono);
 body.deep #deepledger .df-lbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 body.deep #deepledger > .df-lone:first-child{margin-top:0} body.deep #deepledger .df-lfold{margin-top:16px}
 body.deep #deepledger :is(.df-lx,.df-lopen,.df-lout){min-height:44px;margin:0;padding:0 14px;font:800 12px/1.2 var(--mono);letter-spacing:.08em}
+/* (P3-FIRST 4) CLASSIC DESK, the way out, is quieter than the ways on: no fill, its outline at about 45% of theirs, its ink at
+   about 70% of theirs (76% on paper: 4.5:1 on the card); hover and keyboard focus bring it up to their look and their ring */
+body.deep #deepledger .df-lout:not(:hover):not(:focus-visible){background:none;backdrop-filter:none;border-color:rgba(160,180,210,.077);color:rgba(185,195,205,.7)}
+:root.paper body.deep #deepledger .df-lout:not(:hover):not(:focus-visible){border-color:rgba(40,58,90,.1);color:rgba(50,62,80,.76)}
+body.deep #deepledger .df-lbar + .df-lhead{margin-top:16px}   /* (P3-FIRST 3) the Fold: the rows' head under the controls */
 body.deep #deepledger .df-lfold[hidden]{display:none}
 :root.paper body.deep .stage:not(.entered) #field[data-proof] #deepledger:not([hidden]){background:linear-gradient(180deg,rgba(248,250,254,.96),rgba(240,244,250,.98));border-color:rgba(40,58,90,.35);box-shadow:0 26px 60px -24px rgba(30,52,96,.38)}
 :root.paper body.deep #deepledger :is(.df-lhead b,.df-lone){color:#121924} :root.paper body.deep #deepledger .df-ln{filter:brightness(.62) saturate(1.3)} :root.paper body.deep #deepledger .df-ln.df-sys{filter:none;color:#121924}
@@ -15676,7 +15685,8 @@ function proofWords(c, sv, opt){
   if(cl && ct){
     if(ct.served == null) unk(5, "crown", "CROWN");
     else { R.push({ i: 5, name: names[5] || "", anchor: "crown", thing: `${fmt(cl.marks)} LIT`, meaning: `${cl.printed == null ? "—" : fmt(cl.printed)} CONFIRMED` });
-      R.push({ i: 5, name: names[5] || "", anchor: "total", thing: `${fmt(ct.marks)} IN ALL`, meaning: `${ct.printed == null ? "—" : fmt(ct.printed)}` }); }
+      R.push({ i: 5, name: names[5] || "", anchor: "total", thing: `${fmt(ct.marks)} IN ALL`,
+        meaning: ct.printed == null ? "—" : ct.printed === ct.marks ? "" : fmt(ct.printed) }); }   // (P3-FIRST 7b) the number once
   }
   [["morning", "south", "MORNING"], ["day", "north", "THE DAY"]].forEach(([k, anchor, word]) => {
     const l = c["planning." + k + ".lit"], m = c["planning." + k + ".marks"]; if(!l || !m) return;
@@ -16129,6 +16139,7 @@ function paintMarks(){
   const o = canvas.getBoundingClientRect(), ob = byId("orbs").getBoundingClientRect(), g = scene.geo();
   const sts = seatsNow(desk, o);
   sts.core = (g.CORE[F.c] || g.CORE.phone) * Math.sqrt(F.k);
+  const sb = byId("deepsun"); if(sb) sb.style.setProperty("--df-ring", `${(sts.core + 6).toFixed(1)}px`);   // (P3-FIRST 7a) its focus ring
   const sk = { x0: ob.left - o.left, x1: ob.right - o.left, y0: ob.top - o.top };
   captions();
   const hand = sv.hand && Array.isArray(sv.hand.byOrb) ? sv.hand : null;
@@ -16352,7 +16363,8 @@ function unmarkAll(){
   unwrapCaptions();
   undrop();
   const lg = byId("deepledger"); if(lg) lg.remove();
-  const sun = byId("deepsun"); if(sun){ sun.removeAttribute("data-live"); sun.removeAttribute("aria-pressed"); sun.hidden = true; }
+  const sun = byId("deepsun"); if(sun){ sun.removeAttribute("data-live"); sun.removeAttribute("aria-pressed"); sun.hidden = true;
+    sun.style.removeProperty("--df-ring"); if(!sun.getAttribute("style")) sun.removeAttribute("style"); }
   const fe = byId("field"), ob = byId("orbs");
   if(fe) fe.removeAttribute("data-proof");
   if(ob) ob.removeAttribute("data-quiet");
@@ -16418,6 +16430,7 @@ function paintProof(){
   let lg = byId("deepledger");
   if(!on){ if(lg) lg.hidden = true; return; }
   const c = countsNow(), sv = desk.served() || {}, st = desk.state() || {}, F = fit(), phone = F.c === "phone", g = scene.geo(), K = MK[F.c];
+  const card = phone || (F.c === "mid" && innerWidth < 1024);   // (P3-FIRST 3) the Fold's box class takes the phone's card-first order
   const gl = st.glass || null, rows = proofWords(c, sv, { day: gl ? whole(gl.day) : null, names: desk.worlds.map((w, i) => String(w.k || KEYS[i]).toUpperCase()) });
   const line = (r, full) => '<span class="df-pl' + (r.unk ? " df-unk" : "") + '" data-a="' + (r.anchor || "") + '"><b>' + escH(r.thing) + "</b>"
     + (full && !r.solo && r.meaning ? " <i>· " + escH(r.meaning) + "</i>" : "") + "</span>";
@@ -16433,7 +16446,7 @@ function paintProof(){
     const ball = w.el.querySelector(".ball").getBoundingClientRect(), ox = ball.left + ball.width / 2, oy = ball.top + ball.height / 2;
     let ld = "";
     pf.querySelectorAll(".df-pl").forEach(sp => {
-      const a = A[sp.dataset.a]; if(!a) return;
+      const a = A[sp.dataset.a]; if(!a || sp.classList.contains("df-unk")) return;   // (P3-FIRST 5) a row of dashes: no hairline, no circle
       const bb = sp.getBoundingClientRect(), bx0 = bb.left - ox, bx1 = bb.right - ox, by0 = bb.top - oy, by1 = bb.bottom - oy, my = (by0 + by1) / 2;
       const side = a[0] < bx0 - 2 ? [bx0 - 3, my] : a[0] > bx1 + 2 ? [bx1 + 3, my] : [clamp(a[0], bx0 + 3, bx1 - 3), a[1] < by0 ? by0 - 1 : by1 + 1];
       const dx = a[0] - side[0], dy = a[1] - side[1], len = Math.hypot(dx, dy) || 1;
@@ -16450,9 +16463,9 @@ function paintProof(){
      stands first, before that line, so its one line, THIS SCREEN and its three controls are on the first screen. */
   const dl = byId("deepline");
   if(!lg){ lg = document.createElement("div"); lg.id = "deepledger"; }
-  if(dl && (phone ? lg.nextSibling !== dl : dl.nextSibling !== lg)) dl.parentNode.insertBefore(lg, phone ? dl : dl.nextSibling);
+  if(dl && (card ? lg.nextSibling !== dl : dl.nextSibling !== lg)) dl.parentNode.insertBefore(lg, card ? dl : dl.nextSibling);
   lg.hidden = false;
-  const first = phone ? lg : dl;
+  const first = card ? lg : dl;
   if(first){
     let low = -Infinity; byId("orbs").querySelectorAll(".df-p").forEach(p => { low = Math.max(low, p.getBoundingClientRect().bottom); });
     const top = first.getBoundingClientRect().top, need = low + 8 - top;
@@ -16470,7 +16483,9 @@ function paintProof(){
      it and (F2) the three controls; the head stands over the rows it names, inside the fold */
   const claim = claimHolds(c, !!st.at) ? " · EVERY MARK COUNTED" : "";
   let h = phone ? note + `<div class="df-lone">${escH(sky ? sky.thing + (sky.meaning ? " · " + sky.meaning : "") : "")}${claim}</div>` +
-    `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(true) + `<div class="df-lfold" hidden>` + head : head + note;
+    `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(true) + `<div class="df-lfold" hidden>` + head
+    : card ? note + `<div class="df-lone">${escH(sky ? sky.thing + (sky.meaning ? " · " + sky.meaning : "") : "")}${claim}</div>` +
+      `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(false) + head : head + note;
   h += `<div class="df-lrows">`;
   let last = null;
   listed.forEach(r => {
@@ -16485,7 +16500,7 @@ function paintProof(){
     (whole(W.recorded_age_min) != null ? ` · RECORDED ${int(W.recorded_age_min)} MIN AGO` : "") + (stamp ? ` · ${escH(stamp)}` : "") + `</div>` +
     (Array.isArray(W.checks) ? W.checks.filter(x => x && x.target).map(x => `<div class="df-lc">${escH(String(x.target).toUpperCase())} <i>· ${x.ok ? "OK" : "DOWN"}${x.detail ? " · " + escH(x.detail) : ""}</i></div>`).join("") : "") +
     (dark ? `<div class="df-lnote">THE WATCH ITSELF IS DARK${dark.detail ? " · " + escH(dark.detail) : ""}</div>` : "") +
-    `</div>` + (phone ? `</div>` : `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(false));
+    `</div>` + (phone ? `</div>` : card ? "" : `<div class="df-lscreen">${escH(screenLine())}</div>` + bar(false));
   lg.innerHTML = h; lg.hidden = false;
   lg.classList.toggle("df-brief", !phone);
 }
