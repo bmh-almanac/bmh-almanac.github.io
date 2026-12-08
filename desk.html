@@ -3201,6 +3201,27 @@ body.deep #horizon.df-folded :is(.df-hz-name,.df-hz-n,.df-hz-u){margin:0;font-si
 body.deep #horizon.df-folded .df-hz-n{font:300 24px/1 var(--sans);letter-spacing:-.02em}
 body.deep #horizon.df-folded .df-hz-u::before,body.deep #horizon.df-folded .df-hz-u::after{display:none}
 :root.paper body.deep #horizon .df-hz-n{color:#121924;text-shadow:none}
+/* (P3B-1, card #582; A14, Q2, Q14) THE RAIL'S CRESCENTS. In a room today's eight .orb nodes are drawn as crescents lit from
+   the room's sun: --ax, --ay (the unit vector from each ball to the sun) and --h (its world's hue) are the renderer's, written
+   only when they change. The world he stands in is a hollow ring in its hue; GLASS keeps its ring, lit on the sun's side.
+   Each slot is a 44 px target, 44 tall at every size; at 360 the span is 352 (4 px gutters), each slot 44 wide; under 367
+   the eight slots share the glass less 8 px (41.5 at 340), side by side. The names from 600 px up, at the 12 px floor. The
+   paint is the mock's (style.css 297-313, z-fix F3 and F9); !important only where the page paints or seats the ball inline */
+body.deep .stage.entered .orb{min-width:44px;min-height:44px;justify-content:center;gap:4px}
+body.deep .stage.entered .orb .ball{width:24px !important;height:24px !important;transition:none}   /* the light moves with the sun, at once */
+body.deep .stage.entered .orb .ball::after{display:none}
+body.deep .stage.entered .orb:not(.ringorb):not(.active) .ball{background:radial-gradient(circle at calc(50% - var(--ax,.7)*34%) calc(50% - var(--ay,.6)*34%),rgba(5,7,12,.63) 0 50%,rgba(5,7,12,.36) 63%,rgba(5,7,12,0) 80%),
+  radial-gradient(circle at calc(50% + var(--ax,.7)*30%) calc(50% + var(--ay,.6)*30%),rgba(var(--h,151,163,175),1) 0,rgba(var(--h,151,163,175),.94) 42%,rgba(var(--h,151,163,175),.62) 100%) !important;
+  box-shadow:0 0 0 1px rgba(var(--h,151,163,175),.38),calc(var(--ax,.7)*3px) calc(var(--ay,.6)*3px) 9px -2px rgba(var(--h,151,163,175),.8) !important}
+body.deep .stage.entered .orb.ringorb:not(.active) .ball{box-shadow:calc(var(--ax,.7)*3px) calc(var(--ay,.6)*3px) 9px -2px rgba(var(--h,151,163,175),.8)}
+body.deep .stage.entered .orb.ringorb.fresh:not(.active) .ball{box-shadow:calc(var(--ax,.7)*3px) calc(var(--ay,.6)*3px) 9px -2px rgba(var(--h,151,163,175),.8),0 0 44px -4px rgba(var(--h,151,163,175),.9)}
+body.deep .stage.entered .orb.active .ball{background:none !important;box-shadow:inset 0 0 0 2px rgba(var(--h,151,163,175),.95),0 0 0 4px rgba(var(--h,151,163,175),.16) !important}
+:root.paper body.deep .stage.entered .orb:not(.ringorb):not(.active) .ball{box-shadow:0 0 0 1px rgba(var(--h,75,88,107),.5) !important}
+body.deep .stage.entered .orb .name{font:800 12px/1 var(--mono);letter-spacing:.04em;white-space:nowrap;color:var(--dim)}
+body.deep .stage.entered .orb.active .name{color:var(--ink)}
+@media (max-width:599px){ body.deep .stage.entered .orb .ball{width:28px !important;height:28px !important} body.deep .stage.entered .orb .name{display:none} }
+@media (max-width:366px){ body.deep .stage.entered .orb{min-width:0;width:calc((100vw - 8px)/8);left:calc(4px + (var(--df-i) + .5)*(100vw - 8px)/8) !important} }
+body.deep .stage.entered .orb[data-i="0"]{--df-i:0} body.deep .stage.entered .orb[data-i="1"]{--df-i:1} body.deep .stage.entered .orb[data-i="2"]{--df-i:2} body.deep .stage.entered .orb[data-i="3"]{--df-i:3} body.deep .stage.entered .orb[data-i="4"]{--df-i:4} body.deep .stage.entered .orb[data-i="5"]{--df-i:5} body.deep .stage.entered .orb[data-i="6"]{--df-i:6} body.deep .stage.entered .orb[data-i="7"]{--df-i:7}
 /* ══ DEEP FIELD · THE MARKS AND THE PROOF (card #581, port step P2B-2). Every rule under body.deep; every new class df-.
    The marks: one svg per world at its ball's centre, drawn past its edges, taking no tap (the mock's .orb/.mk, renamed).
    A front moonlet is solid amber lit on its sunward side; a fold moonlet a dim hollow ring one orbit further out; the
@@ -3308,6 +3329,21 @@ body.deep #deepledger .df-lfold[hidden]{display:none}
    the dimmed worlds keep their bodies and marks (dimmed, B9) and their words step back, so no door's word lies on one */
 body.deep .stage.insys .core :is(.t,.s){visibility:hidden}
 body.deep .stage.insys .orb:not(.sysorb):not(.active) :is(.fig,.name,.sig,.df-k){visibility:hidden}
+/* (P3B1-L, L29) on a phone RADIO's caption yields to its doors (they carry the same two counts) while the constellation stands */
+body.deep.w-phone .stage.insys .orb.sysparent .sig{visibility:hidden}
+/* (P3B1L-FIX, L49; L51; L52) on a phone only the door IN FRONT speaks its caption line. The far door's lay across RADIO's
+   upper limb, in the ring of light (L49); a side door's ran off the glass, its seat being 40 px from the edge (L52). The
+   front seat is read by layoutSys's own inline opacity: 1 there, 0.55 on the far seat, about .775 on a side seat. Its
+   z-index will not do: sin() of a side seat is rounding noise (L51). While the ring turns no door reads 1, so every line
+   fades, and the line of the door that lands in front comes back (the .sig's own opacity transition) */
+body.deep.w-phone .stage.insys .orb.sysorb:not([style*="opacity: 1;"]) .sig{opacity:0}
+/* (P3B1-L, L34) the words that stand over the eclipse's corona keep a dark halo, night only */
+:root:not(.paper) body.deep .stage.insys .orb.sysorb :is(.name,.sig),
+:root:not(.paper) body.deep .stage.insys .orb.sysparent :is(.name,.sig){text-shadow:0 0 1px #02050a,0 0 2px #02050a,0 0 3px #02050a,0 0 5px #02050a,0 0 8px #02050a}
+/* (P3B1L-FIX, L47) at wide, while the constellation stands, RADIO's name and caption stand max(0, .1 d - 5) px lower (d: the
+   ball's --bd), clear of the ring of light; no transition: deepSysR() reads the caption's foot inside openSys() */
+body.deep.w-wide .stage.insys .orb.sysparent .name{position:relative;top:max(0px,calc(var(--bd,60px)*.1 - 5px))}
+body.deep.w-wide .stage.insys .orb.sysparent .sig{top:calc(100% + 5px + max(0px,calc(var(--bd,60px)*.1 - 5px)))}
 /* ══ DEEP FIELD · THE OVAL (card #581, port step OVAL; his word 12-06 on the oval at his Fold's size: "there we go...love it").
    One hairline through the eight seats, svg#df-orbit, the first child of #orbs (the renderer lays it at the end of
    paintMarks): over the canvas, under every world's words. Hidden by CSS only: a room, the constellation, PROOF, a dive. */
@@ -15548,7 +15584,9 @@ else {
    (P2B-1) The scene is the real sky: the sun, eight lit worlds, one star for each point of the build,
    hot and cold, daylight; a fade asks for the frames it needs (hot 1.6 s, the light 0.9 s) and then stops.
    (P3A) In a room the canvas is the camera: tapping a world dives into it and it becomes the room's horizon; HOME is the
-   same move backwards; the page only says when (almanac:enter, almanac:home) and never waits for it. */
+   same move backwards; the page only says when (almanac:enter, almanac:home) and never waits for it.
+   (P3B-1) In a room the rail's eight worlds are crescents lit from the room's sun; while RADIO's constellation stands the sun
+   passes behind RADIO as the page glides it onto the sun's seat (the eclipse follows the DOM's own glide). */
 (() => { "use strict";
 /* ── THE PURE PARTS (the tests lift this block out and run it under node) ── */
 const DEEP_DEFAULT = "off";
@@ -15816,11 +15854,12 @@ function hzPadOf(G, wordsFoot){
 function diveFrame(i, F, G, d, o){
   const s0 = F.worlds[i], sp = F.sun, W = o.W, H = o.H;
   if(!(d > 0)) return { P: F.worlds.map((s, j) => [s.x, s.y, s.r, F.dim[j]]), sun: [sp.x, sp.y, F.sz], vis: F.vis, ld: [0, 0, 1, 0],
-    cam: [sp.x, sp.y, 1], lens: [0, 0, 0, 0], glowY: F.glowY, core: F.core, frY: F.frY, skyH: F.skyH, near: 0, e: 0 };
+    cam: [sp.x, sp.y, 1], lens: [0, 0, 0, 0], glowY: F.glowY, core: F.core, frY: F.frY, skyH: F.skyH, near: 0, e: 0, ecl: F.ecl || 0 };
   const dd = Math.min(d, 1), e = dd >= 1 ? 1 : easeIO(dd);
   const r = dd >= 1 ? G.r : s0.r * Math.pow(G.r / s0.r, Math.pow(e, 1.5)), top = mixTo(s0.y - s0.r, G.hy, e);
   const cx = mixTo(s0.x, G.cx, e), cy = dd >= 1 ? G.cy : top + r, z = r / s0.r, fade = 1 - sstep(.3, .78, dd);
-  const P = F.worlds.map((s, j) => j === i ? [cx, cy, r, 1] : [cx + (s.x - s0.x) * z, cy + (s.y - s0.y) * z, s.r * z, fade * F.dim[j]]);
+  const P = F.worlds.map((s, j) => j === i ? [cx, cy, r, lerp(1, F.dim[i] == null ? 1 : F.dim[i], fade)]   // (P3B1-L, L35) from the field's own alpha
+    : [cx + (s.x - s0.x) * z, cy + (s.y - s0.y) * z, s.r * z, fade * F.dim[j]]);
   const k = sstep(.4, 1, dd), mx = cx + (sp.x - s0.x) * z, my = cy + (sp.y - s0.y) * z, core0 = F.core;
   const off = Math.max(-mx, mx - W, -my, my - H, 0), visSys = (1 - sstep(core0 * 2, core0 * 9, off)) * (1 - sstep(.5, .62, dd));
   let sun, vis;
@@ -15835,7 +15874,8 @@ function diveFrame(i, F, G, d, o){
   const lk = sstep(0, .22, dd) * (1 - sstep(.5, .86, dd)), le = r * lerp(1.3, 1.08, sstep(.1, .8, dd));
   return { P, sun, vis, ld: [...nrm(a0.map((v, j) => lerp(v, a1[j], k))), 1], cam: [mixTo(s0.x, G.cx, e), mixTo(s0.y, G.hy, e), z],
     lens: lk > 0 && o.motion ? [cx, cy, le * le * lk, lk] : [0, 0, 0, 0], glowY: mixTo(F.glowY, H * 1.02, e),
-    core: mixTo(core0, core0 * 1.8, e), frY: mixTo(F.frY, 0, e), skyH: mixTo(F.skyH, H, e), near: sstep(1.6, 9, z), e };
+    core: mixTo(core0, core0 * 1.8, e), frY: mixTo(F.frY, 0, e), skyH: mixTo(F.skyH, H, e), near: sstep(1.6, 9, z), e,
+    ecl: visSys > .004 ? (F.ecl || 0) : 0 };                       // (P3B1-L, L33) the system's sun carries its eclipse; a room's never
 }
 /* the canvas's box on the glass at e: from the field's box B (the canvas where the scroller showed it; clip = the part of
    it above the scroller, hidden) to the viewport V */
@@ -15844,6 +15884,15 @@ function camBox(B, V, e){
 }
 /* the horizon folds at the first scroll past 8 px of a visit, and stays folded until the room is left */
 function foldNeeded(top, was){ return !!was || top > 8; }
+/* (P3B-1, A14) a rail world's light: the unit vector from its ball's centre c ([x, y], the viewport's px) to the room's sun */
+function railLight(G, c){
+  const dx = G.sun[0] - c[0], dy = G.sun[1] - c[1], l = Math.hypot(dx, dy) || 1;
+  return [dx / l, dy / l];
+}
+/* (P3B-1, A15) RADIO's eclipse: 1 while RADIO's centre a stands within half its radius r of the sun's centre b, 0 from 1.5 r out */
+function eclipseOf(a, b, r){
+  return r > 0 ? 1 - sstep(.5 * r, 1.5 * r, Math.hypot(a.x - b.x, a.y - b.y)) : 0;
+}
 /* (P3A-FIX, L14 a) THIS SCREEN's GPU: the unmasked name where the browser gives one, else the masked; ANGLE's form
    "ANGLE (vendor, name, api)" gives its name only (and Apple's "ANGLE Metal Renderer: " before it goes, as do (TM) and (R));
    upper case, cut at a word to GPU_CHARS: at 340 wide a 16-character name keeps THIS SCREEN to the lines today's
@@ -15893,7 +15942,8 @@ const S = { w: 0, h: 0, dpr: 1, cls: "phone", paper: false, hot: false, err: fal
   moving: false, motion: false, k: 1, dim: { worlds: [], sun: 1 }, glowY: 0, year: null, fresh: false,
   stars: null, cnt: { belts: null, ch19: null, ch21: null, spots: null }, starBox: { w: 0, h: 0 }, ink: [], sky: { y0: 0, h: 1 },
   front: -1, arrive: null,                         // (P2B-2) the arrival: the light's front from the sun, px (-1: none)
-  view: null, room: null };                        // (P3A) the camera's frame (null: the field) and the room's geometry
+  view: null, room: null,                          // (P3A) the camera's frame (null: the field) and the room's geometry
+  ecl: 0 };                                        // (P3B-1) RADIO's eclipse on the field, 0 to 1 (0: today's sun)
 let mode = "off", offWhy = null, decided = null, cuts = false, raf = 0, frames = 0, contexts = 0, probeRes = null,
   seats = null, gl = null, loseExt = null, canvas = null, booted = false, waiting = false, final = false,
   isLost = false, lostAt = -Infinity, lostT = 0, title0, mo = null, ro = null, sized = "", hues = [];
@@ -16067,6 +16117,9 @@ function paint(moving, now){
   /* (P2B-1) the rest of the frame's state, read from the DOM; the served values and the words' ink only on a paint */
   S.moving = !!moving; S.motion = motionOK(); S.k = +bx.k > 0 ? +bx.k : 1;
   S.dim = { worlds: desk.worlds.map(w => opacityOf(w.el)), sun: core ? opacityOf(core) : 1 };
+  /* (P3B-1, A15) RADIO's eclipse: while a world is the constellation's parent (the page's own class, from the open until its
+     glide home is over) E follows the DOM's glide, its seat against the sun's as this frame reads them; else 0 (today's sun) */
+  S.ecl = fieldEcl(desk, S.worlds, S.sun);
   const orbs = byId("orbs"), ring = desk.worlds.find(w => w.ring), rb = ring && ring.el.querySelector(".ball");
   S.glowY = orbs ? orbs.getBoundingClientRect().bottom - o.top : cssH;
   const yr = rb ? parseFloat(rb.style.getPropertyValue("--yr")) : NaN;
@@ -16092,7 +16145,7 @@ function paint(moving, now){
     reread.ink = false; inkGeo = geo; S.ink = inkBoxes(desk, fe, o);
   }
   fieldWas = { w: cssW, h: cssH, cls, k: S.k, sun: { ...S.sun }, worlds: S.worlds.map(w => ({ x: w.x, y: w.y, r: w.r })),   // (P3A) the dive starts here
-    dim: S.dim.worlds.slice(), vis: S.dim.sun == null ? 1 : S.dim.sun, glowY: S.glowY, sky: { ...S.sky } };
+    dim: S.dim.worlds.slice(), vis: S.dim.sun == null ? 1 : S.dim.sun, glowY: S.glowY, sky: { ...S.sky }, ecl: S.ecl };
   return scene.draw(S) === true || S.front >= 0;
 }
 function setVar(name, px){
@@ -16171,11 +16224,18 @@ function sunAt(cls, k){
   const g = scene.geo(), q = Math.sqrt(k);
   return { sz: (g.SUN_Z[cls] || g.SUN_Z.phone) * q, core: (g.CORE[cls] || g.CORE.phone) * q };
 }
+/* (P3B1-L, L32) a field's E, the ONE place it is worked out (paint() and fieldNow() both read it here): while a world is the
+   constellation's parent (the page's own class, from the open until its glide home is over) its seat against the sun's, as
+   the caller's seats stand (any one origin); else 0 */
+function fieldEcl(desk, worlds, sun){
+  const par = desk.worlds.findIndex(w => !!(w.el.classList && w.el.classList.contains("sysparent")));
+  return par >= 0 && worlds[par] ? eclipseOf(worlds[par], sun, worlds[par].r) : 0;
+}
 /* the field as its last frame drew it, moved into the viewport's px by the canvas's box */
 function fieldOf(w, B){
-  const sa = sunAt(w.cls, w.k);
+  const sa = sunAt(w.cls, w.k), e = w.ecl > 0 ? Math.min(w.ecl, 1) : 0;   // (P3B-1) RADIO's eclipse as that frame drew it
   return { worlds: w.worlds.map(s => ({ x: s.x + B.l, y: s.y + B.t, r: s.r })), dim: w.dim, sun: { x: w.sun.x + B.l, y: w.sun.y + B.t },
-    sz: sa.sz, core: sa.core, vis: w.vis, glowY: w.glowY + B.t, frY: w.sky.y0, skyH: w.sky.h };
+    sz: e > 0 ? lerp(sa.sz, -sa.sz, e) : sa.sz, core: sa.core, vis: e > 0 ? lerp(w.vis, 1, e) : w.vis, glowY: w.glowY + B.t, frY: w.sky.y0, skyH: w.sky.h, ecl: e };
 }
 /* the field as its next still frame will draw it, read now (the home dive's target, every frame: goHome has laid it) */
 function fieldNow(desk){
@@ -16183,10 +16243,12 @@ function fieldNow(desk){
   const fr = fe.getBoundingClientRect(), wr = fw.getBoundingClientRect(), bx = desk.box(), k = +bx.k > 0 ? +bx.k : 1;
   const B = { l: fr.left + fr.width / 2 - cssW / 2, t: fr.top, w: cssW, h: cssH, clip: Math.max(0, wr.top - fr.top) };
   const core = fe.querySelector(".core"), orbs = byId("orbs"), z = { left: 0, top: 0 }, sa = sunAt(bx.c, k);
-  return { B, worlds: desk.worlds.map(w => seatOf(w.el.querySelector(".ball").getBoundingClientRect(), z)),
-    dim: desk.worlds.map(w => opacityOf(w.el)), sun: core ? seatOf(core.getBoundingClientRect(), z) : { x: 0, y: 0, r: 0 },
-    sz: sa.sz, core: sa.core, vis: core ? opacityOf(core) : 1, glowY: orbs ? orbs.getBoundingClientRect().bottom : wr.top + cssH,
-    frY: wr.top, skyH: wr.top + fw.clientHeight };
+  const worlds = desk.worlds.map(w => seatOf(w.el.querySelector(".ball").getBoundingClientRect(), z)),
+    sun = core ? seatOf(core.getBoundingClientRect(), z) : { x: 0, y: 0, r: 0 }, v = core ? opacityOf(core) : 1;
+  const e = Math.min(fieldEcl(desk, worlds, sun), 1);              // (P3B1-L, L32) the eclipse as the next still frame draws it
+  return { B, worlds, dim: desk.worlds.map(w => opacityOf(w.el)), sun,
+    sz: e > 0 ? lerp(sa.sz, -sa.sz, e) : sa.sz, core: sa.core, vis: e > 0 ? lerp(v, 1, e) : v, ecl: e,
+    glowY: orbs ? orbs.getBoundingClientRect().bottom : wr.top + cssH, frY: wr.top, skyH: wr.top + fw.clientHeight };
 }
 /* a room the field never led to (the class came on inside it, or no field frame was ever drawn): only the world's size on
    the field is unknown, so the stars zoom as if from a middle-sized world */
@@ -16209,7 +16271,7 @@ function horizonEl(){
 }
 function horizonText(hz, i){
   const w = window.ALMANAC_DESK.worlds[i], q = sel => { const n = w && w.el.querySelector(sel); return n ? n.textContent : ""; };
-  const t = [q(".name"), q(".fig .n"), q(".fig .u")];
+  const t = w && w.room === "radio" ? radioHead() : [q(".name"), q(".fig .n"), q(".fig .u")];   // (P3B1-L, L28) RADIO's room: CH 19's figure
   [...hz.children].forEach((sp, j) => { if(sp.textContent !== t[j]) sp.textContent = t[j]; });
 }
 /* (HZL H-2) unfolded, the foot of the header's WORDS + 2 (the old pad): the bottom of its last child with height, read off its
@@ -16229,11 +16291,60 @@ function hzPad(G){
   const v = hzPadOf(G, hzFoot() - 2) + "px";
   if(was !== v) hz.style.setProperty("--df-hz-pad", v);
 }
+/* (P3B-1, A14) THE RAIL'S CRESCENTS: today's eight .orb nodes in a room, each lit from the room's sun (--ax, --ay: railLight from
+   its ball's centre on the glass) in its world's hue (--h: the door's own hue, the scene's), each written only when it changes
+   and the observer's records taken at once (its own writes never wake it). Called where a room's G is taken at rest (roomIn,
+   the rest frame); P3B-2's flight calls it each frame with the G it flies through */
+function lightRail(G){
+  const desk = window.ALMANAC_DESK;
+  if(!G || !desk || !inRoom()) return;
+  desk.worlds.forEach(w => { const b = w.el.querySelector(".ball"), r = b && b.getBoundingClientRect(); if(!(r && r.width > 0)) return;
+    const a = railLight(G, [r.left + r.width / 2, r.top + r.height / 2]);
+    railVar(w.el, "--ax", a[0].toFixed(3)); railVar(w.el, "--ay", a[1].toFixed(3)); railVar(w.el, "--h", String(w.hue)); });
+  if(mo) mo.takeRecords();
+}
+function railVar(el, n, v){ if(el.style.getPropertyValue(n) !== v) el.style.setProperty(n, v); }
+/* the field again, or no trace: the rail's three values go */
+function railOff(){
+  (window.ALMANAC_DESK ? window.ALMANAC_DESK.worlds : []).forEach(w => unstyle(w.el, ["--ax", "--ay", "--h"]));
+  if(mo) mo.takeRecords();
+}
+/* (P3B1-L, L28; Q12 as L36 rules it) RADIO's room header is CH 19's figure by every route (the door, the rail, a push, a
+   reload in the room): its NAME and UNIT are the CH 19 door's own words once the module has seen a door in this page's life
+   (the constellation's first door, read by a capture-phase click on any door, before the door's own handler and closeSys
+   remove the doors), else the page's own words for that door (RSYS[0].k and the unit paintSys prints on it; a test pins
+   both to the page's source); its NUMERAL is never stored: the served unread, read each time the header is written (roomIn
+   and every almanac:paint), "—" when there is none */
+let chWords = null, doorAt = null;
+/* (P3B1L-FIX, L46) through the CH 19 door the FLIP's near end is that door's own three words where they stand on the glass:
+   read here as rects, good for the ONE dive the same click starts (camIn takes them; a refused tap leaves nothing: the
+   timer clears them) */
+function doorTap(e){
+  const t = e.target, d = t && t.closest && t.closest(".sysorb") ? document.querySelector("#orbs .sysorb") : null;
+  if(d) chWords = [".name", ".fig .u"].map(s => { const n = d.querySelector(s); return n ? n.textContent : ""; });
+  if(d && t.closest(".sysorb") === d){ doorAt = FLIP_SRC.map(s => { const n = d.querySelector(s); return n ? n.getBoundingClientRect() : null; }); setTimeout(guard(() => { doorAt = null; }), 0); }
+}
+function radioHead(){
+  const sv = window.ALMANAC_DESK.served() || {}, n = whole(sv.rings && sv.rings.ch19), w = chWords || ["CH 19", "UNREAD"];
+  return [w[0], n == null ? "—" : String(n), w[1]];
+}
 /* the FLIP's ends: the orb's own words on the field (at enter-pre) and the header's (at enter, untransformed) */
 const FLIP_SRC = [".name", ".fig .n", ".fig .u"];
 function flipSrc(i){
   const w = window.ALMANAC_DESK.worlds[i];
   return FLIP_SRC.map(sel => { const n = w && w.el.querySelector(sel); return n ? n.getBoundingClientRect() : null; });
+}
+/* (P3B1L-FIX, L46) the FLIP's near end is where the camera's FIRST frame draws the world. F.worlds is in viewport px (fieldOf
+   moves the frame's canvas-local seats by the canvas's box), as getBoundingClientRect is. When the world's ball stands over
+   1 px from there (RADIO's glide home finished by closeSys's layout while the frame drew it at the sun) its words are moved
+   by that vector; else they are flipSrc's own, untouched. The CH 19 door's words (door) win where they have a box */
+function flipAt(i, F, door){
+  const src = flipSrc(i), w = window.ALMANAC_DESK.worlds[i], b = w && w.el.querySelector(".ball"), s = F && F.worlds[i];
+  let dx = 0, dy = 0;
+  if(b && s){ const r = b.getBoundingClientRect(); dx = s.x - (r.left + r.width / 2); dy = s.y - (r.top + r.height / 2); }
+  const far = Math.hypot(dx, dy) > 1;
+  return src.map((a, j) => { const q = door && door[j]; if(q && q.height > 0) return q;
+    return a && far ? { left: a.left + dx, top: a.top + dy, width: a.width, height: a.height } : a; });
 }
 function flipOf(hz, src){
   return [...hz.children].map((sp, j) => {
@@ -16301,7 +16412,7 @@ function land(moving, now){
   return paint(moving, now);
 }
 function camOff(){
-  cam = null; S.view = null; S.room = null; wordsOff();
+  cam = null; S.view = null; S.room = null; wordsOff(); railOff();
   const hz = byId("horizon"); if(hz) hz.hidden = true;
   canvas.removeAttribute("data-cam"); CAM_VARS.forEach(n => { canvas.style.removeProperty(n); delete camVars[n]; });
   if(!dip) document.body.classList.remove("diving");
@@ -16323,7 +16434,7 @@ function paintCam(moving, now){
   c.d = d;
   if(c.move === "home" && d <= 0) return land(moving, now);
   const F = c.move === "home" ? fieldNow(desk) : c.F, B = c.move === "home" ? F.B : c.B;
-  if(c.move !== "dive" && c.move !== "home"){ c.G = roomGeo(W, H, hzFoot()); hzPad(c.G); }   // at rest the limb follows the header (its fold, a resize)
+  if(c.move !== "dive" && c.move !== "home"){ c.G = roomGeo(W, H, hzFoot()); hzPad(c.G); lightRail(c.G); }   // at rest the limb and the rail's light follow the header (its fold, a resize)
   const V = diveFrame(c.i, F, c.G, d, { W, H, motion: motionOK() }), bv = camBox(B, { w: W, h: H }, V.e);
   camBoxOn(bv);
   const b = deepBudget(bv.w, bv.h, window.devicePixelRatio, cls, moving);
@@ -16343,7 +16454,7 @@ function paintCam(moving, now){
   const ox = bv.l, oy = bv.t;
   S.view = { P: V.P.map(p => [p[0] - ox, p[1] - oy, p[2], p[3]]), sun: [V.sun[0] - ox, V.sun[1] - oy, V.sun[2]], vis: V.vis, ld: V.ld,
     cam: [V.cam[0] - ox, V.cam[1] - oy, V.cam[2]], lens: V.lens[3] > 0 ? [V.lens[0] - ox, V.lens[1] - oy, V.lens[2], V.lens[3]] : V.lens,
-    glowY: V.glowY - oy, core: V.core, frY: V.frY, skyH: V.skyH, fx: [V.near * (S.year == null ? 0 : S.year) / 2, V.near] };
+    glowY: V.glowY - oy, core: V.core, frY: V.frY, skyH: V.skyH, ecl: V.ecl || 0, fx: [V.near * (S.year == null ? 0 : S.year) / 2, V.near] };
   S.room = c.G;
   if(c.move === "dive") camDom(d);
   else if(c.move === "home") wordsAt(V.P);
@@ -16360,7 +16471,8 @@ function startDip(kind){
   dip.onfinish = guard(() => { dip = null; if(!cam || cam.move === null) document.body.classList.remove("diving"); if(mo) mo.takeRecords(); });
 }
 function camIn(dt){
-  const i = dt.i, desk = window.ALMANAC_DESK;
+  const i = dt.i, desk = window.ALMANAC_DESK, door = doorAt;
+  doorAt = null;                                                  // (L46) the door's words serve this dive or none
   if(typeof i !== "number" || !desk.worlds[i]) return;
   if(cam && cam.move !== "home" && cam.move !== "homedip" && dt.from != null){   // room to room: a cut until the flight (P3B, L11)
     if(cam.i !== i){ cam.i = i; cam.move = "cut"; cam.flip = null; }
@@ -16372,7 +16484,8 @@ function camIn(dt){
   const r = canvas.getBoundingClientRect(), wr = byId("fieldwrap").getBoundingClientRect();
   if(!fieldWas || getComputedStyle(canvas).display === "none" || !(r.width > 0)){ camCold(i); return; }   // the field never drawn: no move
   const B = { l: r.left, t: r.top, w: fieldWas.w, h: fieldWas.h, clip: Math.max(0, wr.top - r.top) };
-  cam = { move: "dive", i, d: 0, d0: 0, t0: null, B, F: fieldOf(fieldWas, B), G: null, src: flipSrc(i), flip: null, cold: false };
+  const F = fieldOf(fieldWas, B);
+  cam = { move: "dive", i, d: 0, d0: 0, t0: null, B, F, G: null, src: flipAt(i, F, door), flip: null, cold: false };   // (L46) the near end on the first frame
   camBoxOn(B);
   if(document.documentElement.classList.contains("paper")) cam.move = null;           // A9: a paper room has no canvas: at rest at once (Q7)
   else if(reduced() && !cuts && !document.hidden) startDip("dip");                      // BB Q14: the dip
@@ -16395,7 +16508,7 @@ function roomIn(i){
   hz.classList.remove("df-folded"); hz.hidden = false;           // a new visit starts unfolded (the page's [hidden] rule wins over any display)
   cam.fold = 0; foldGap(hz);
   cam.i = i; horizonText(hz, i);
-  cam.G = roomGeo(innerWidth, innerHeight, hzFoot()); hzPad(cam.G);
+  cam.G = roomGeo(innerWidth, innerHeight, hzFoot()); hzPad(cam.G); lightRail(cam.G);
   if(cam.move === "dive"){ cam.flip = flipOf(hz, cam.src); camDom(cam.d); }
   if(mo) mo.takeRecords();
   need();
@@ -16458,7 +16571,7 @@ function uncam(){
   cam = null; S.view = null; S.room = null;
   if(canvas){ canvas.removeAttribute("data-cam"); CAM_VARS.forEach(n => { canvas.style.removeProperty(n); delete camVars[n]; }); }
   document.body.classList.remove("diving");
-  camDomOff();
+  camDomOff(); railOff();
   const hz = byId("horizon"); if(hz) hz.remove();
 }
 /* read only, for the proofs: the move as it stands, or null at rest */
@@ -16527,6 +16640,7 @@ function follow(){
   on(window, "almanac:home", () => { if(mode === "gl"){ home(); need(); } });
   on(byId("room"), "scroll", e => foldAt(e.target), { capture: true, passive: true });
   on(byId("deepsun"), "click", () => { if(mode === "gl") proof(); });
+  on(window, "click", doorTap, true);                            // (P3B-1, Q12) the CH 19 door's words, before closeSys removes the doors
   on(window, "keydown", e => { if(e.key === "Escape") escOver = !!window.ALMANAC_DESK.docketOpen(); }, true);
   on(window, "keydown", e => { if(e.key === "Escape" && proofOn && !escOver) proof(false); });
   on(byId("field"), "click", ledgerTap);
@@ -16582,6 +16696,8 @@ const RADIO_TAIL = "THE RADIO SYSTEM";                    // (OVAL 12.1) the cla
 function captions(){
   let changed = false;
   const tail = p => p.replace(/<[^>]*>/g, "").trim() === RADIO_TAIL, bc = document.body.classList, nowrap = bc.contains("w-mid") || bc.contains("w-wide");
+  const box = new Map();                                          // (P3B1L-FIX, L48) each caption the page rewrote: its box, read before any write
+  window.ALMANAC_DESK.worlds.forEach(w => { const sg = w.el.querySelector(".sig"); if(sg && !ours(sg, wrapped.get(sg))) box.set(sg, [sg.offsetWidth, sg.offsetHeight]); });
   window.ALMANAC_DESK.worlds.forEach(w => {
     const sg = w.el.querySelector(".sig"); if(!sg) return;
     if(!ours(sg, wrapped.get(sg))){
@@ -16601,6 +16717,8 @@ function captions(){
       const ra = a.getClientRects(), rb = b.getClientRects(); if(!ra.length || !rb.length) return;
       if(Math.abs(ra[ra.length - 1].top - rb[0].top) > 2) x.classList.add("df-brk");
     });
+    const b0 = box.get(sg);                                         // (L48) the wrap changed its box: the collision law must see it
+    if(b0 && (Math.abs(sg.offsetWidth - b0[0]) > .5 || Math.abs(sg.offsetHeight - b0[1]) > .5)) changed = true;
   });
   return changed;
 }
@@ -16656,7 +16774,7 @@ function clearArc(s, R, a0, sg, span, hw, ink){
    dashed orbit and a dash; a hand with unknowns draws its served moonlets and the dashed orbit. */
 function paintMarks(){
   if(!onField()){ away = true; return; }                          // (CUT1-FIX F1) not laid now: laid again on the way home
-  if(captions() && window.ALMANAC_DESK.relay) window.ALMANAC_DESK.relay();   // (OVAL 12.2) a df-cw came or went: the collision law sees it (once)
+  if(captions() && window.ALMANAC_DESK.relay) window.ALMANAC_DESK.relay();   // (OVAL 12.2) a df-cw came or went, or (L48) a wrap changed a caption's box: the collision law sees it (once)
   const desk = window.ALMANAC_DESK, sv = desk.served() || {}, F = fit(), K = MK[F.c];
   const o = canvas.getBoundingClientRect(), ob = byId("orbs").getBoundingClientRect(), g = scene.geo();
   const sts = seatsNow(desk, o);
@@ -17091,7 +17209,7 @@ function screenLine(){
   return "THIS SCREEN · " + (gp.renderer ? String(gp.renderer).toUpperCase().slice(0, 60) : "NOT READ") +
     " · HIGHP " + (gp.highp == null ? "NOT READ" : gp.highp ? "YES" : "NO") +
     " · " + (whole(gp.fragUniforms) != null ? int(gp.fragUniforms) : "NOT READ") + " UNIFORM VECTORS" +
-    " · PROBE " + (pr == null ? "NOT READ" : int(pr) + " MS") + " · CUTS " + (cuts ? "ON" : "OFF") + " · " + int(frames) + (fit().c === "phone" ? " FRAMES" : " FRAMES THIS VISIT");   // (OVAL-FIRST) a phone: three lines
+    " · PROBE " + (pr == null ? "NOT READ" : int(pr) + " MS") + " · CUTS " + (cuts ? "ON" : "OFF") + " · " + int(frames) + " FRAMES AT OPEN";   // (OVAL-FIRST) a phone: three lines
 }
 /* (CUT1-FIX F2) PROOF's controls in one row, 8 px apart, wrapping on a phone: BACK TO THE FIELD, THE LEDGER (a phone: so the
    three take two rows at 340 and 360 wide) and CLASSIC DESK, the way back to today's desk on the glass */
@@ -17168,7 +17286,7 @@ precision mediump float;
 uniform vec2 uRes; uniform float uS;
 uniform vec4 uP[8]; uniform vec3 uH[8];
 uniform vec4 uSun; uniform vec4 uLd; uniform vec4 uEnv; uniform vec4 uCam; uniform vec4 uTl; uniform vec3 uBg; uniform vec2 uFr;
-uniform sampler2D uStars; uniform vec4 uCnt; uniform vec3 uRn; uniform vec4 uLens; uniform vec4 uFx;   /* uFx: x how far GLASS's lit arc is turned, y how near a camera stands to GLASS, z the sun's reach (all 0 on the field), w GLASS is fresh (P2B-1) */
+uniform sampler2D uStars; uniform vec4 uCnt; uniform vec3 uRn; uniform vec4 uLens; uniform vec4 uFx; uniform float uEc;   /* uEc: the eclipse, 0..1 (P3B1-L, L33); uFx: x how far GLASS's lit arc is turned, y how near a camera stands to GLASS, z the sun's reach (all 0 on the field), w GLASS is fresh (P2B-1) */
 const float RG0 = ${RG0.toFixed(3)}; const float RG1 = ${RG1.toFixed(3)}; const float RGH = ${RGH.toFixed(3)}; const float RGHP = ${RGHP.toFixed(3)};
 float gSpec;
 float h21(vec2 p){ p = fract(p*vec2(233.34,851.73)); p += dot(p, p + 23.45); return fract(p.x*p.y); }
@@ -17326,22 +17444,36 @@ void main(){
   float ld = pow(1.0 - sqrt(max(1.0 - cd*cd, 0.0)), 0.72);                      /* 0 at the middle of the disc, 1 at its limb */
   vec3 face = (vec3(1.0) - ld*vec3(0.02,0.215,0.555))*mix(1.10, 1.0, ld);       /* white, then pale gold */
   face = mix(face, vec3(0.80,0.44,0.15), pen*0.80); face = mix(face, vec3(0.17,0.07,0.03), umb);
-  float o1 = max(ds - core, 0.0)/core;                                          /* how far outside the limb, in sun radii */
-  float reach = 1.0 + 0.30*uFx.z;
-  float cor = exp(-o1/(0.42*reach))*0.46 + exp(-o1/(1.9*reach))*0.17 + exp(-o1/(7.5*reach))*0.065;
+  /* (P3B1-L, L33) THE ECLIPSE: while the sun stands behind a world (uEc > 0) its corona is seen round THAT world's limb;
+     with uEc = 0 every line below is today's (tot = 0: cl = core, cv = sv, every mix its first end) */
+  float tot = 0.0, cl = core; vec2 cv = sv;
+  if (uEc > 0.0){
+    float te = smoothstep(0.0, 0.6, uEc);
+    for (int i = 0; i < 7; i++){                               /* GLASS (7) is a ring: it hides no sun */
+      vec4 Q = uP[i]; float dq = length(Q.xy - uSun.xy);
+      float m = te*(1.0 - smoothstep(0.80*Q.z, 1.05*Q.z, dq))*Q.w;
+      if (m > tot){ tot = m; cl = mix(core, Q.z, m); cv = p - mix(uSun.xy, Q.xy, m); }
+    }
+  }
+  float dc = length(cv);
+  float o1 = max(dc - cl, 0.0)/cl;                                            /* how far outside the limb, in sun radii */
+  float reach = 1.0 + 0.30*uFx.z, rc = reach*mix(1.0, 0.30, tot);
+  float cor = exp(-o1/(0.42*rc))*mix(0.46, 0.55, tot) + exp(-o1/(1.9*rc))*mix(0.17, 0.26, tot) + exp(-o1/(7.5*rc))*mix(0.065, 0.06, tot);
   float stre = 0.0;
   for (int k = 0; k < 4; k++){
     float a = k == 0 ? -0.66 : (k == 1 ? 2.74 : (k == 2 ? -2.06 : 1.06));
     float len = k == 0 ? 3.9 : (k == 1 ? 5.4 : (k == 2 ? 2.7 : 3.3));
     vec2 u = vec2(cos(a), sin(a));
-    float t = dot(sv, u)/core, sdist = abs(sv.x*u.y - sv.y*u.x)/core;
-    float tt = clamp((t - 0.85)/(len*reach), 0.0, 1.0), wd = mix(0.30, 0.035, sqrt(tt)) + 0.5*aa/core;
+    float t = dot(cv, u)/cl, sdist = abs(cv.x*u.y - cv.y*u.x)/cl;
+    float tt = clamp((t - 0.85)/(len*reach*mix(1.0, 0.75, tot)), 0.0, 1.0), wd = mix(0.30, 0.035, sqrt(tt))*mix(1.0, 0.85, tot) + 0.5*aa/cl;
     stre += step(0.85, t)*(1.0 - tt)*(1.0 - tt)*exp(-sdist*sdist/(wd*wd))*(k == 1 ? 0.24 : 0.30);
   }
-  vec2 dv = abs(sv);
-  float cross = (exp(-dv.y/0.6)*exp(-dv.x/(core*3.0*reach)) + exp(-dv.x/0.6)*exp(-dv.y/(core*3.0*reach)))*0.30;
-  col += face*disc*Ls*vis*(1.0 - day);
-  col += sunC*(cor + stre + cross)*(1.0 - disc)*Ls*vis*(1.0 - day)*ef;
+  vec2 dv = abs(cv); float cx3 = cl*3.0*reach*mix(1.0, 0.60, tot);          /* at totality the upright arm goes out, the level one stays, shorter */
+  float cross = (exp(-dv.y/0.6)*exp(-dv.x/cx3)*mix(1.0, 0.60, tot) + exp(-dv.x/0.6)*exp(-dv.y/cx3)*(1.0 - tot))*0.30;
+  float dsh = disc*(1.0 - tot);                                                 /* at totality the sun's own disc is behind the world */
+  col += face*dsh*Ls*vis*(1.0 - day);
+  col += sunC*(cor + stre + cross)*(1.0 - dsh)*Ls*vis*(1.0 - day)*ef;
+  col += sunC*exp(-pow((dc - cl)/1.3, 2.0))*0.50*tot*Ls*vis*(1.0 - day)*ef;   /* the limb's ring of light */
   col += vec3(0.42,0.46,0.55)*(exp(-pow((ds - core)/1.3, 2.0)) + (pen - umb)*0.8)*(1.0 - Ls)*0.7*vis*(1.0 - day);   /* the sun out: its rim holds, and so does a spot */
   /* DAYLIGHT: a warm gold disc, deeper toward its edge, inside a fine darker rim. No glow: the day sky stays cool. */
   float rimP = exp(-pow((ds - core + 0.4)/0.75, 2.0));
@@ -17525,7 +17657,7 @@ void main(){
       g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
       starBuf = g.createBuffer(); STAR.dirty = true; STAR.patch.clear();
       aQuad = g.getAttribLocation(prog, "a"); aStarA = g.getAttribLocation(sprog, "a"); aStarB = g.getAttribLocation(sprog, "b");
-      ["uRes", "uS", "uP", "uH", "uSun", "uLd", "uEnv", "uCam", "uTl", "uBg", "uFr", "uStars", "uCnt", "uRn", "uLens", "uFx"].forEach(n => { U[n] = g.getUniformLocation(prog, n); });
+      ["uRes", "uS", "uP", "uH", "uSun", "uLd", "uEnv", "uCam", "uTl", "uBg", "uFr", "uStars", "uCnt", "uRn", "uLens", "uFx", "uEc"].forEach(n => { U[n] = g.getUniformLocation(prog, n); });
       ["uRes", "uBox", "uS", "uCam", "uT"].forEach(n => { SU[n] = g.getUniformLocation(sprog, n); });
       g.useProgram(prog); g.uniform1i(U.uStars, 0); g.uniform3f(U.uRn, RING_N[0], RING_N[1], RING_N[2]);
       hueKey = "";                                          // the hues go up with the first frame (the module reads them after init)
@@ -17599,12 +17731,15 @@ void main(){
         g.uniform4f(U.uEnv, H, S.paper ? 1 : 0, V.vis, V.core);
         g.uniform4f(U.uCam, V.cam[0], V.cam[1], V.cam[2], V.skyH);
         g.uniform4f(U.uTl, 0, 0, V.glowY, S.year == null ? 0 : S.year);
+        g.uniform1f(U.uEc, V.ecl > 0 ? Math.min(V.ecl, 1) : 0);   // (P3B1-L, L33) the system's sun's eclipse through a dive; a room's sun none
       } else {
-      g.uniform4f(U.uSun, S.sun.x, S.sun.y, (SUN_Z[S.cls] || SUN_Z.phone) * k, L);
+      const ec = S.ecl > 0 ? Math.min(S.ecl, 1) : 0, sz0 = (SUN_Z[S.cls] || SUN_Z.phone) * k, v0 = S.dim.sun == null ? 1 : S.dim.sun;   // (P3B-1, A15) RADIO's eclipse
+      g.uniform4f(U.uSun, S.sun.x, S.sun.y, ec > 0 ? lerp(sz0, -sz0, ec) : sz0, L);   // the sun passes behind RADIO
       g.uniform4f(U.uLd, 0, 0, 1, 0);
-      g.uniform4f(U.uEnv, H, S.paper ? 1 : 0, S.dim.sun == null ? 1 : S.dim.sun, (CORE[S.cls] || CORE.phone) * k);
+      g.uniform4f(U.uEnv, H, S.paper ? 1 : 0, ec > 0 ? lerp(v0, 1, ec) : v0, (CORE[S.cls] || CORE.phone) * k);   // its corona up to full
       g.uniform4f(U.uCam, S.sun.x, S.sun.y, 1, S.sky.h);           // (B15) .w: the sky's height from the page top (unread by the sky program before)
       g.uniform4f(U.uTl, 0, 0, S.glowY, S.year == null ? 0 : S.year);
+      g.uniform1f(U.uEc, ec);                                      // (P3B1-L, L33) where the corona stands
       }
       const bg = S.paper ? DAY_BG : NIGHT_BG;
       g.uniform3f(U.uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
