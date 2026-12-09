@@ -3175,32 +3175,39 @@ body.deep .stage:not(.entered) .room{padding-bottom:0}
 body.deep .stage #deep[data-cam]{display:block;position:fixed;left:var(--cam-l);top:var(--cam-t);width:var(--cam-w);height:var(--cam-h);
   clip-path:var(--cam-clip,none);z-index:-1;pointer-events:none}
 :root.paper body.deep .stage.entered #deep{display:none}
-body.deep.diving .stage :is(.orb,.orb .ball,.orb .name,.orb .fig,.orb .sig,.core,.field,.room,#horizon){transition:none}
-body.deep .stage.entered #horizon{display:block;flex:0 0 auto;text-align:center;padding:8px 14px var(--df-hz-pad,2px);pointer-events:none}
+body.deep.diving .stage :is(.orb,.orb .ball,.orb .name,.orb .fig,.orb .sig,.core,.field,.room,:is(#horizon,.df-was)){transition:none}
+body.deep .stage.entered :is(#horizon,.df-was){display:block;flex:0 0 auto;text-align:center;padding:8px 14px var(--df-hz-pad,2px);pointer-events:none}
 /* (HZL, card #582) the room starts under its sunrise: the module writes the header's bottom pad (--df-hz-pad) so #room's top
    stands a gap under the limb where the room's sun rises; paper draws no limb (A9), so 2 px. The room's box carries its own
    ground under its rows (the veil): no spacing clears the glow on a wide screen */
-:root.paper body.deep .stage.entered #horizon:not(.df-folded){padding-bottom:2px}
+:root.paper body.deep .stage.entered :is(#horizon,.df-was):not(.df-folded){padding-bottom:2px}
 :root:not(.paper) body.deep .stage.entered #room{background:linear-gradient(to bottom,rgba(2,5,10,0) 0,rgba(2,5,10,.68) 24px)}
-body.deep #horizon :is(.df-hz-name,.df-hz-n,.df-hz-u){display:block;transform-origin:50% 50%}
-body.deep #horizon .df-hz-name{font:800 13px/1 var(--mono);letter-spacing:.34em;margin-right:-.34em;color:rgb(var(--key));
+body.deep :is(#horizon,.df-was) :is(.df-hz-name,.df-hz-n,.df-hz-u){display:block;transform-origin:50% 50%}
+body.deep :is(#horizon,.df-was) .df-hz-name{font:800 13px/1 var(--mono);letter-spacing:.34em;margin-right:-.34em;color:rgb(var(--key));
   text-shadow:0 0 16px rgba(var(--key),.6)}
-body.deep #horizon .df-hz-n{margin-top:8px;font:200 72px/.95 var(--sans);letter-spacing:-.04em;color:#fff;white-space:nowrap;
+body.deep :is(#horizon,.df-was) .df-hz-n{margin-top:8px;font:200 72px/.95 var(--sans);letter-spacing:-.04em;color:#fff;white-space:nowrap;
   text-shadow:0 0 40px rgba(var(--key),.45)}
-body.deep #horizon .df-hz-u{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;
+body.deep :is(#horizon,.df-was) .df-hz-u{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;
   font:800 13px/1 var(--mono);letter-spacing:.3em;color:var(--mid)}
-body.deep #horizon .df-hz-u::before,body.deep #horizon .df-hz-u::after{content:"";height:1px;width:min(70px,16vw);
+body.deep :is(#horizon,.df-was) .df-hz-u::before,body.deep :is(#horizon,.df-was) .df-hz-u::after{content:"";height:1px;width:min(70px,16vw);
   background:linear-gradient(90deg,transparent,rgba(var(--key),.6))}
-body.deep #horizon .df-hz-u::after{transform:scaleX(-1)}
-body.deep #horizon .df-hz-u:empty{display:none}
-@media (min-width:600px){ body.deep #horizon .df-hz-n{font-size:104px} }
-@media (min-width:1024px) and (min-height:860px){ body.deep #horizon .df-hz-n{font-size:150px} }
-body.deep .stage.entered #horizon.df-folded{display:flex;align-items:center;justify-content:center;gap:12px;height:44px;padding:0 14px;
+body.deep :is(#horizon,.df-was) .df-hz-u::after{transform:scaleX(-1)}
+body.deep :is(#horizon,.df-was) .df-hz-u:empty{display:none}
+@media (min-width:600px){ body.deep :is(#horizon,.df-was) .df-hz-n{font-size:104px} }
+@media (min-width:1024px) and (min-height:860px){ body.deep :is(#horizon,.df-was) .df-hz-n{font-size:150px} }
+body.deep .stage.entered :is(#horizon,.df-was).df-folded{display:flex;align-items:center;justify-content:center;gap:12px;height:44px;padding:0 14px;
   box-sizing:border-box;white-space:nowrap;overflow:hidden}
-body.deep #horizon.df-folded :is(.df-hz-name,.df-hz-n,.df-hz-u){margin:0;font-size:12px;line-height:1}
-body.deep #horizon.df-folded .df-hz-n{font:300 24px/1 var(--sans);letter-spacing:-.02em}
-body.deep #horizon.df-folded .df-hz-u::before,body.deep #horizon.df-folded .df-hz-u::after{display:none}
-:root.paper body.deep #horizon .df-hz-n{color:#121924;text-shadow:none}
+body.deep :is(#horizon,.df-was).df-folded :is(.df-hz-name,.df-hz-n,.df-hz-u){margin:0;font-size:12px;line-height:1}
+body.deep :is(#horizon,.df-was).df-folded .df-hz-n{font:300 24px/1 var(--sans);letter-spacing:-.02em}
+body.deep :is(#horizon,.df-was).df-folded .df-hz-u::before,body.deep :is(#horizon,.df-was).df-folded .df-hz-u::after{display:none}
+:root.paper body.deep :is(#horizon,.df-was) .df-hz-n{color:#121924;text-shadow:none}
+/* (P3B-2, card #582; L40) THE FLIGHT's veil (the mock's, extra-z-fix.css 26-28): while the camera is out in the system
+   the worlds pass behind the masthead, the storm line and the rail; one soft night veil from the top of the glass to
+   just under the rail dims what passes there (its opacity and height are the module's). Inside #stage after the canvas,
+   z -1: over the canvas, under every word and control. Night only: paper never flies. The old header's copy (.df-was)
+   is dressed by the header's own rules above */
+body.deep .df-veil{position:fixed;left:0;right:0;top:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,6,11,.94) 0,rgba(4,6,11,.90) calc(100% - 46px),rgba(4,6,11,.55) calc(100% - 22px),rgba(4,6,11,0) 100%)}
 /* (P3B-1, card #582; A14, Q2, Q14) THE RAIL'S CRESCENTS. In a room today's eight .orb nodes are drawn as crescents lit from
    the room's sun: --ax, --ay (the unit vector from each ball to the sun) and --h (its world's hue) are the renderer's, written
    only when they change. The world he stands in is a hollow ring in its hue; GLASS keeps its ring, lit on the sun's side.
@@ -15852,13 +15859,14 @@ function hzPadOf(G, wordsFoot){
    over the limb; one light direction turns from the one to the other. The stars zoom about the world's seat moving to the
    limb's top (so the room at rest is the same picture however it was reached). */
 function diveFrame(i, F, G, d, o){
-  const s0 = F.worlds[i], sp = F.sun, W = o.W, H = o.H;
+  const s0 = o.seat || F.worlds[i], sp = F.sun, W = o.W, H = o.H;   // (P3B-2, L39) a flight's virtual seat: s0 on every line
   if(!(d > 0)) return { P: F.worlds.map((s, j) => [s.x, s.y, s.r, F.dim[j]]), sun: [sp.x, sp.y, F.sz], vis: F.vis, ld: [0, 0, 1, 0],
     cam: [sp.x, sp.y, 1], lens: [0, 0, 0, 0], glowY: F.glowY, core: F.core, frY: F.frY, skyH: F.skyH, near: 0, e: 0, ecl: F.ecl || 0 };
   const dd = Math.min(d, 1), e = dd >= 1 ? 1 : easeIO(dd);
   const r = dd >= 1 ? G.r : s0.r * Math.pow(G.r / s0.r, Math.pow(e, 1.5)), top = mixTo(s0.y - s0.r, G.hy, e);
   const cx = mixTo(s0.x, G.cx, e), cy = dd >= 1 ? G.cy : top + r, z = r / s0.r, fade = 1 - sstep(.3, .78, dd);
-  const P = F.worlds.map((s, j) => j === i ? [cx, cy, r, lerp(1, F.dim[i] == null ? 1 : F.dim[i], fade)]   // (P3B1-L, L35) from the field's own alpha
+  const P = F.worlds.map((s, j) => j === i ? [o.seat ? cx + (s.x - s0.x) * z : cx, o.seat ? cy + (s.y - s0.y) * z : cy, o.seat ? s.r * z : r,
+    lerp(1, F.dim[i] == null ? 1 : F.dim[i], fade)]   // (P3B1-L, L35) from the field's own alpha; (P3B-2) on a seat, the general line places it
     : [cx + (s.x - s0.x) * z, cy + (s.y - s0.y) * z, s.r * z, fade * F.dim[j]]);
   const k = sstep(.4, 1, dd), mx = cx + (sp.x - s0.x) * z, my = cy + (sp.y - s0.y) * z, core0 = F.core;
   const off = Math.max(-mx, mx - W, -my, my - H, 0), visSys = (1 - sstep(core0 * 2, core0 * 9, off)) * (1 - sstep(.5, .62, dd));
@@ -15872,15 +15880,56 @@ function diveFrame(i, F, G, d, o){
   const nrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return v.map(x => x / l); };
   const a0 = nrm([sp.x - s0.x, sp.y - s0.y, F.sz]), a1 = nrm([G.sun[0] - G.cx, G.sun[1] - G.cy, G.sz]);
   const lk = sstep(0, .22, dd) * (1 - sstep(.5, .86, dd)), le = r * lerp(1.3, 1.08, sstep(.1, .8, dd));
-  return { P, sun, vis, ld: [...nrm(a0.map((v, j) => lerp(v, a1[j], k))), 1], cam: [mixTo(s0.x, G.cx, e), mixTo(s0.y, G.hy, e), z],
-    lens: lk > 0 && o.motion ? [cx, cy, le * le * lk, lk] : [0, 0, 0, 0], glowY: mixTo(F.glowY, H * 1.02, e),
-    core: mixTo(core0, core0 * 1.8, e), frY: mixTo(F.frY, 0, e), skyH: mixTo(F.skyH, H, e), near: sstep(1.6, 9, z), e,
+  return { P, sun, vis, ld: [...nrm(a0.map((v, j) => lerp(v, a1[j], k))), o.fly ? sstep(.3, .5, dd) : 1], cam: [mixTo(s0.x, G.cx, e), mixTo(s0.y, G.hy, e), z],
+    lens: lk > 0 && o.motion && !o.fly ? [cx, cy, le * le * lk, lk] : [0, 0, 0, 0], glowY: mixTo(F.glowY, H * 1.02, e),   // (P3B-2) a flight: no lens,
+    core: mixTo(core0, core0 * 1.8, e), frY: o.fly ? 0 : mixTo(F.frY, 0, e), skyH: mixTo(F.skyH, H, e), near: sstep(1.6, 9, z), e,   // the canvas never moves
     ecl: visSys > .004 ? (F.ecl || 0) : 0 };                       // (P3B1-L, L33) the system's sun carries its eclipse; a room's never
 }
 /* the canvas's box on the glass at e: from the field's box B (the canvas where the scroller showed it; clip = the part of
    it above the scroller, hidden) to the viewport V */
 function camBox(B, V, e){
   return { l: mixTo(B.l, 0, e), t: mixTo(B.t, 0, e), w: mixTo(B.w, V.w, e), h: mixTo(B.h, V.h, e), clip: mixTo(B.clip, 0, e) };
+}
+/* (P3B-2, L39) THE FLIGHT's clock, the mock's (extra-m4-fly.js 17-21, 63-64): its own QUADRATIC ease (easeIO2, never the
+   dive's cubic easeIO); the camera comes out to DM at p = .5 and back; the focus slides from the one world to the other
+   between PAN0 and PAN1. out: the frame's own object, refilled (a flight allocates nothing of its own per frame) */
+const FLY_MS = 900, DM = .27, PAN0 = .16, PAN1 = .84;
+const easeIO2 = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+function flyAt(p, out){
+  const o = out || {};
+  o.t = easeIO2(clamp((p - PAN0) / (PAN1 - PAN0), 0, 1));
+  o.d = p < .5 ? DM + (1 - DM) * (1 - 2 * p) * (1 - 2 * p) : DM + (1 - DM) * (2 * p - 1) * (2 * p - 1);
+  return o;
+}
+/* the virtual seat at t: the x and the top lerped, the radius in log space; at t <= 0 it IS a, at t >= 1 it IS b */
+function flySeat(a, b, t, out){
+  if(!(t > 0)) return a;
+  if(t >= 1) return b;
+  const o = out || {}, r = Math.exp(lerp(Math.log(a.r), Math.log(b.r), t));
+  o.x = lerp(a.x, b.x, t); o.r = r; o.y = lerp(a.y - a.r, b.y - b.r, t) + r;
+  return o;
+}
+/* the room's geometry between two rooms (roomGeo's): every field by mixTo; at t <= 0 it IS a, at t >= 1 it IS b */
+function mixG(a, b, t, out){
+  if(!(t > 0)) return a;
+  if(t >= 1) return b;
+  const o = out || { sun: [0, 0] };
+  o.cx = mixTo(a.cx, b.cx, t); o.cy = mixTo(a.cy, b.cy, t); o.r = mixTo(a.r, b.r, t); o.hy = mixTo(a.hy, b.hy, t);
+  o.sun[0] = mixTo(a.sun[0], b.sun[0], t); o.sun[1] = mixTo(a.sun[1], b.sun[1], t); o.sz = mixTo(a.sz, b.sz, t);
+  return o;
+}
+/* (P3B-2, L38) a flight, or today's cut: a flight only when ALL SIX hold. q: { cam, i (the world named), from, night, motion
+   (no reduced motion, no cuts, the page shown), alive (the context), vw, vh, cls, k (now), plain (the last plain field frame:
+   its vw, vh, cls, k), F (that frame in the viewport's px) } */
+function flyCan(q){
+  const c = q.cam, pl = q.plain, F = q.F, e = 1e-6;
+  if(!c || c.move !== null || !c.G) return false;                                     // 1 a room stands at rest
+  if(q.from == null || c.i === q.i) return false;                                     // 2 another world
+  if(!q.night || !q.motion || !q.alive) return false;                                 // 3 night, motion, shown, alive
+  if(c.cold) return false;                                                            // 4 the room was not entered cold
+  if(!pl || !F || pl.vw !== q.vw || pl.vh !== q.vh || pl.cls !== q.cls || !(Math.abs(pl.k - q.k) <= e)) return false;   // 5 kept, and it fits
+  const s = c.F && c.F.worlds[c.i], t = F.worlds[c.i];
+  return !!(s && t && F.worlds[q.i] && Math.abs(s.r - t.r) <= e && Math.abs(c.F.core - F.core) <= e);   // 6 the room drawn from the same seats
 }
 /* the horizon folds at the first scroll past 8 px of a visit, and stays folded until the room is left */
 function foldNeeded(top, was){ return !!was || top > 8; }
@@ -16146,6 +16195,11 @@ function paint(moving, now){
   }
   fieldWas = { w: cssW, h: cssH, cls, k: S.k, sun: { ...S.sun }, worlds: S.worlds.map(w => ({ x: w.x, y: w.y, r: w.r })),   // (P3A) the dive starts here
     dim: S.dim.worlds.slice(), vis: S.dim.sun == null ? 1 : S.dim.sun, glowY: S.glowY, sky: { ...S.sky }, ecl: S.ecl };
+  /* (P3B-2, L38.5) the last PLAIN field frame, a flight's field: no constellation, no eclipse, no PROOF, the arrival done, no
+     glide; with its own box at scroll 0 (the canvas's rect, the scroller's offset added back) and the glass's size */
+  if(S.ecl === 0 && arrived && S.arrive == null && !fe.hasAttribute("data-proof") && !byId("stage").classList.contains("insys")
+    && !desk.worlds.some(w => w.el.classList.contains("sysparent")) && !gliding())
+    plainWas = Object.assign({}, fieldWas, { B: { l: o.left, t: o.top + fw.scrollTop }, vw: innerWidth, vh: innerHeight });
   return scene.draw(S) === true || S.front >= 0;
 }
 function setVar(name, px){
@@ -16204,6 +16258,7 @@ function inkOf(el, o, out){
    null (a room at rest). B is the field's box on the glass when the move began, F the field as its last frame drew it (the
    viewport's px), G the room's geometry. The page never waits for any of it: the room, its words and its taps are its own. */
 let cam = null, dip = null, fieldWas = null;
+let plainWas = null, fly = null;   // (P3B-2) the last plain field frame (L38.5); the flight in the air, else null
 const camVars = {};
 const CAM_VARS = ["--cam-l", "--cam-t", "--cam-w", "--cam-h", "--cam-clip"];
 function camVar(name, v){
@@ -16403,6 +16458,7 @@ function rest(){
 /* (P3A-FIX) the lamp lit in the middle of a move (paper hides the room's canvas, so no frame would end it): the move ends
    as the paper cut (A9, Q7): a dive or a dip in the room at rest, a home dive on the field */
 function paperCut(){
+  flyOff();                                                       // (P3B-2, L41) a flight ends as a dive does
   if(dip){ dip.cancel(); dip = null; }
   if(cam.move === "home" || cam.move === "homedip") camOff(); else rest();
 }
@@ -16431,11 +16487,15 @@ function paintCam(moving, now){
   const run = motionOK() && !document.documentElement.classList.contains("paper");   // (P3A-FIX) the lamp lit mid-move: the paper cut (A9)
   if(c.move === "dive") d = run ? Math.min(1, c.d0 + (now - c.t0) / DIVE_MS) : 1;
   else if(c.move === "home") d = run ? Math.max(0, c.d0 - (now - c.t0) / DIVE_MS) : 0;
+  else if(c.move === "fly"){ const p = run ? Math.max(0, (now - c.t0) / FLY_MS) : 1;   // (P3B-2, L39) it never draws p = 1: its end, cuts
+    if(p >= 1){ flyOff(); c.move = "cut"; } else { fly.p = p; d = flyAt(p, fly.at).d; } }   // tripping or the lamp: the room at rest
   c.d = d;
   if(c.move === "home" && d <= 0) return land(moving, now);
   const F = c.move === "home" ? fieldNow(desk) : c.F, B = c.move === "home" ? F.B : c.B;
-  if(c.move !== "dive" && c.move !== "home"){ c.G = roomGeo(W, H, hzFoot()); hzPad(c.G); lightRail(c.G); }   // at rest the limb and the rail's light follow the header (its fold, a resize)
-  const V = diveFrame(c.i, F, c.G, d, { W, H, motion: motionOK() }), bv = camBox(B, { w: W, h: H }, V.e);
+  if(c.move !== "dive" && c.move !== "home" && c.move !== "fly"){ c.G = roomGeo(W, H, hzFoot()); hzPad(c.G); lightRail(c.G); }   // at rest the limb and the rail's light follow the header (its fold, a resize)
+  const f = c.move === "fly" ? fly : null, G = f ? mixG(f.Ga, c.G, f.at.t, f.G) : c.G;   // (P3B-2, L39) a flight: the dive's frame on a
+  const V = f ? diveFrame(f.p < .5 ? f.from : c.i, F, G, d, { W, H, motion: motionOK(), seat: flySeat(f.a, f.b, f.at.t, f.s), fly: true })   // virtual
+    : diveFrame(c.i, F, c.G, d, { W, H, motion: motionOK() }), bv = f ? { l: 0, t: 0, w: W, h: H, clip: 0 } : camBox(B, { w: W, h: H }, V.e);   // seat
   camBoxOn(bv);
   const b = deepBudget(bv.w, bv.h, window.devicePixelRatio, cls, moving);
   if(canvas.width !== b.w || canvas.height !== b.h){ canvas.width = b.w; canvas.height = b.h; }
@@ -16455,12 +16515,13 @@ function paintCam(moving, now){
   S.view = { P: V.P.map(p => [p[0] - ox, p[1] - oy, p[2], p[3]]), sun: [V.sun[0] - ox, V.sun[1] - oy, V.sun[2]], vis: V.vis, ld: V.ld,
     cam: [V.cam[0] - ox, V.cam[1] - oy, V.cam[2]], lens: V.lens[3] > 0 ? [V.lens[0] - ox, V.lens[1] - oy, V.lens[2], V.lens[3]] : V.lens,
     glowY: V.glowY - oy, core: V.core, frY: V.frY, skyH: V.skyH, ecl: V.ecl || 0, fx: [V.near * (S.year == null ? 0 : S.year) / 2, V.near] };
-  S.room = c.G;
+  S.room = G;
   if(c.move === "dive") camDom(d);
   else if(c.move === "home") wordsAt(V.P);
+  else if(f) flyDom(f.p, d);
   const more = scene.draw(S) === true;
   if(c.move === "cut" || (c.move === "dive" && d >= 1)){ rest(); return more; }
-  return more || c.move === "dive" || c.move === "home";
+  return more || c.move === "dive" || c.move === "home" || !!f;
 }
 /* (P3A) THE CAMERA (S6's half: when a move starts, and which rung of the ladder it takes, A5) */
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16474,9 +16535,9 @@ function camIn(dt){
   const i = dt.i, desk = window.ALMANAC_DESK, door = doorAt;
   doorAt = null;                                                  // (L46) the door's words serve this dive or none
   if(typeof i !== "number" || !desk.worlds[i]) return;
-  if(cam && cam.move !== "home" && cam.move !== "homedip" && dt.from != null){   // room to room: a cut until the flight (P3B, L11)
-    if(cam.i !== i){ cam.i = i; cam.move = "cut"; cam.flip = null; }
-    need(); return;
+  if(cam && cam.move !== "home" && cam.move !== "homedip" && dt.from != null){   // room to room: the flight when L38 holds (P3B-2),
+    if(cam.i !== i && !flyFrom(i, dt.from)){ flyOff(); cam.i = i; cam.move = "cut"; cam.flip = null; }   // else the cut (L11); the world
+    need(); return;                                               // flown to, tapped again in the air: nothing
   }
   if(dip){ dip.cancel(); dip = null; }
   if(cam) camOff();                                               // HOME's way back cut short by a tap on the field: the field stands
@@ -16501,6 +16562,59 @@ function camCold(i){
   camBoxOn(cam.B);
   need();
 }
+/* (P3B-2, L38 to L40) THE FLIGHT from room to room, when flyCan's six hold: the dive's frame on a virtual seat over the last
+   plain field (cam.F becomes it), 900 ms, under body.diving. At enter-pre, before the page repaints: the old header's copy
+   (.df-was: the header itself cloned, dressed by the header's own rules, over its own box, its hue kept) and the veil inside
+   #stage after the canvas. The rail is not touched: roomIn lights it once, for the new room */
+function flyFrom(i, from){
+  const desk = window.ALMANAC_DESK, pl = plainWas, bx = desk.box(), F = pl ? fieldOf(pl, pl.B) : null;
+  if(!flyCan({ cam, i, from, night: !document.documentElement.classList.contains("paper"), motion: motionOK(),
+    alive: mode === "gl" && !isLost && !!gl && !gl.isContextLost(), vw: innerWidth, vh: innerHeight, cls: bx.c, k: +bx.k > 0 ? +bx.k : 1, plain: pl, F })) return false;
+  fly = { from: cam.i, a: F.worlds[cam.i], b: F.worlds[i], Ga: cam.G, p: 0, at: { d: 1, t: 0 }, s: { x: 0, y: 0, r: 0 },
+    G: { cx: 0, cy: 0, r: 0, hy: 0, sun: [0, 0], sz: 0 }, was: null, veil: null };
+  const hz = byId("horizon"), st = byId("stage"), r = hz && !hz.hidden ? hz.getBoundingClientRect() : null;
+  if(r && r.width > 0 && r.height > 0){                            // a hidden header (no box) is not copied
+    const w = hz.cloneNode(true), key = document.documentElement.style.getPropertyValue("--key");
+    w.removeAttribute("id"); w.classList.add("df-was"); w.inert = true; w.setAttribute("aria-hidden", "true");
+    [["position", "fixed"], ["left", r.left + "px"], ["top", r.top + "px"], ["width", r.width + "px"], ["height", r.height + "px"], ["margin", "0"],
+      ["pointer-events", "none"]].forEach(q => w.style.setProperty(q[0], q[1]));
+    if(key) w.style.setProperty("--key", key);                     // the page has set the new world's hue by the first frame
+    hz.after(w); fly.was = w;
+  }
+  const fe = byId("field"), fb = fe ? fe.getBoundingClientRect().bottom : 0, v = document.createElement("div");   // (L40a) the rail's foot is #field's
+  v.className = "df-veil"; v.setAttribute("aria-hidden", "true");
+  v.style.height = Math.round(Math.max(120, fb + 34)) + "px"; v.style.opacity = "0";
+  if(st) st.appendChild(v);
+  fly.veil = v;
+  cam.move = "fly"; cam.i = i; cam.F = F; cam.d = 1; cam.t0 = null; cam.flip = null;
+  document.body.classList.add("diving");
+  if(mo) mo.takeRecords();
+  return true;
+}
+/* the glass of a flight at p, d (L40's table, the mock's): the old header lifts off in the first .12; the new header's words
+   and the room are not seen before p = .5, then rise as the camera arrives (the room on the dive's own line); no FLIP; the
+   veil full while the system is in frame */
+function flyDom(p, d){
+  const f = fly; if(!f) return;
+  const room = byId("room"), hz = byId("horizon"), on = p >= .5, k = on ? sstep(.5, 1, d) : 0, a = on ? sstep(440 / DIVE_MS, 1, d) : 0;
+  if(f.was){ if(p < .12){ const g = 1 - sstep(0, .12, p); f.was.style.opacity = g.toFixed(3); f.was.style.transform = "translateY(" + (-(1 - g) * 8).toFixed(1) + "px)"; }
+    else { f.was.remove(); f.was = null; } }
+  if(hz) [...hz.children].forEach(sp => { sp.style.opacity = k.toFixed(3); if(on) sp.style.transform = "translateY(" + ((1 - k) * 14).toFixed(1) + "px)"; else sp.style.removeProperty("transform"); });
+  if(room){ room.style.opacity = String(a); if(on) room.style.transform = "translateY(" + ((1 - a) * 14).toFixed(1) + "px)"; else room.style.removeProperty("transform"); }
+  if(f.veil) f.veil.style.opacity = (1 - sstep(.62, .95, d)).toFixed(3);
+  if(mo) mo.takeRecords();
+}
+/* (P3B-2, L41) EVERY END OF A FLIGHT (its own end, a cut, HOME, the lamp, a resize, a hidden page, no trace): the copy and
+   the veil go, and every inline style the flight wrote (#room's, the header's words'). Safe twice and with no flight */
+function flyOff(){
+  const f = fly, st = byId("stage"), left = st ? st.querySelectorAll(".df-was,.df-veil") : [];
+  fly = null;
+  if(!f && !left.length) return;
+  left.forEach(n => n.remove());
+  if(f){ unstyle(byId("room"), ["opacity", "transform"]); const hz = byId("horizon"); if(hz) [...hz.children].forEach(sp => unstyle(sp, ["transform", "opacity"]));
+    if(cam) cam.flip = null; }
+  if(mo) mo.takeRecords();
+}
 /* the room is painted (almanac:enter): its header, the room's geometry at the header's foot, the FLIP's far end */
 function roomIn(i){
   if(!cam || typeof i !== "number") return;
@@ -16510,6 +16624,7 @@ function roomIn(i){
   cam.i = i; horizonText(hz, i);
   cam.G = roomGeo(innerWidth, innerHeight, hzFoot()); hzPad(cam.G); lightRail(cam.G);
   if(cam.move === "dive"){ cam.flip = flipOf(hz, cam.src); camDom(cam.d); }
+  else if(cam.move === "fly" && fly) flyDom(fly.p, cam.d);        // (P3B-2) the flight's glass on the new room (G is the far end)
   if(mo) mo.takeRecords();
   need();
 }
@@ -16522,13 +16637,14 @@ function roomCold(){
 /* HOME (almanac:home-pre): the same tween backwards from where the camera stands, to the field read live each frame */
 function camHome(){
   if(!cam) return;
+  const flew = cam.move === "fly"; flyOff();                       // (P3B-2, L41) HOME in the air: the home CUT
   if(dip){ dip.cancel(); dip = null; }
   camDomOff();
   if(!cam.G) cam.G = roomGeo(innerWidth, innerHeight, hzFoot());
   const hz = byId("horizon"); if(hz){ hz.hidden = true; hz.classList.remove("df-folded"); cam.fold = 0; foldGap(hz); }   // the field: the header goes at once
   const d0 = cam.move === "dive" ? cam.d : 1;
   cam.move = "home"; cam.d0 = d0; cam.t0 = null; cam.flip = null;
-  if(document.documentElement.classList.contains("paper") || cam.cold) cam.d0 = 0;   // a cut: paper (A9), or no field ever led here
+  if(document.documentElement.classList.contains("paper") || cam.cold || flew) cam.d0 = 0;   // a cut: paper (A9), no field ever led here, a flight
   else if(reduced() && !cuts && !document.hidden) startDip("homedip");
   else if(!motionOK()) cam.d0 = 0;                                // cuts, or a hidden page
   document.body.classList.add("diving");
@@ -16538,6 +16654,8 @@ function camHome(){
 /* a resize mid-move ends it at once where it was going (the room at rest, or the field) */
 function camResize(){
   if(!cam) return;
+  if(cam.move === "fly") cam.move = "cut";                        // (P3B-2, L41) a resize in the air: the room at rest
+  flyOff();
   if(cam.move === "dive" || cam.move === "dip"){ if(dip){ dip.cancel(); dip = null; } cam.move = "cut"; cam.flip = null; }
   else if(cam.move === "home" || cam.move === "homedip"){ if(dip){ dip.cancel(); dip = null; } cam.move = "home"; cam.d0 = 0; cam.t0 = null; }
 }
@@ -16559,6 +16677,7 @@ function foldAt(t){
   const lost = Math.max(0, h0 - hz.offsetHeight), c = Math.min(top, lost);
   cam.fold = lost - c; foldGap(hz);
   t.scrollTop = top - c;
+  if(cam.move === "fly"){ cam.G = roomGeo(innerWidth, innerHeight, hzFoot()); hzPad(cam.G); lightRail(cam.G); }   // (P3B-2, L43) the far end re-taken
   need();
 }
 function foldGap(hz){
@@ -16568,6 +16687,7 @@ function foldGap(hz){
    the horizon, the inline look of #room, the rail and the header's words, a running dip */
 function uncam(){
   if(dip){ dip.cancel(); dip = null; }
+  flyOff();                                                       // (P3B-2, L41) a flight leaves no trace
   cam = null; S.view = null; S.room = null;
   if(canvas){ canvas.removeAttribute("data-cam"); CAM_VARS.forEach(n => { canvas.style.removeProperty(n); delete camVars[n]; }); }
   document.body.classList.remove("diving");
@@ -16578,7 +16698,8 @@ function uncam(){
 function camNow(){
   if(!cam || cam.move === null) return null;
   const b = { l: camVars["--cam-l"], t: camVars["--cam-t"], w: camVars["--cam-w"], h: camVars["--cam-h"], clip: camVars["--cam-clip"] };
-  return { move: cam.move, d: cam.d, p: null, from: cam.move === "home" || cam.move === "homedip" ? cam.i : null,
+  const fl = cam.move === "fly" && fly;                         // (P3B-2, L44) a flight: its p, from and to
+  return { move: cam.move, d: cam.d, p: fl ? fly.p : null, from: cam.move === "home" || cam.move === "homedip" ? cam.i : fl ? fly.from : null,
     to: cam.move === "home" || cam.move === "homedip" ? null : cam.i, box: b };
 }
 
@@ -16645,7 +16766,8 @@ function follow(){
   on(window, "keydown", e => { if(e.key === "Escape" && proofOn && !escOver) proof(false); });
   on(byId("field"), "click", ledgerTap);
   on(window, "pagehide", () => { if(raf) cancelAnimationFrame(raf); raf = 0; });
-  on(document, "visibilitychange", () => { if(document.hidden) moveT = []; });   // a move the page slept through is not a slow move
+  on(document, "visibilitychange", () => { if(document.hidden) moveT = [];   // a move the page slept through is not a slow move
+    if(document.hidden && cam && cam.move === "fly"){ flyOff(); cam.move = "cut"; need(); } });   // (P3B-2, L41) never a flight replayed
   ["transitionrun", "transitionend", "transitioncancel"].forEach(t => on(byId("orbs"), t, need));
 }
 
