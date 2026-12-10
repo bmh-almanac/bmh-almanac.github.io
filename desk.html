@@ -3363,6 +3363,16 @@ body.deep #df-orbit .df-o0{stop-color:rgb(214,226,255);stop-opacity:.26} body.de
 body.deep:is(.w-mid,.w-wide) .stage:not(.entered) .orb .sig .df-c{white-space:nowrap}
 body.deep .stage:not(.entered) .orb .sig .df-c.df-cw{white-space:normal}
 body.deep.w-mid .stage:not(.entered) .orb .sig .df-tail{display:none}
+/* ══ DEEP FIELD · THE SPIN AND THE HOLD-LENS (card #583, port step P4). A sideways drag on the field turns the eight worlds
+   about the spine and they settle home. While it turns a world is its body and its figure: its words, its numerals and its
+   marks step out (opacity only: every box keeps its size) and come back at rest. At rest no rule here matches anything but the
+   first (L1: an up-and-down drag is the page's scroll, a pinch is his). The overlay (the tails) is made at a turn's start and
+   removed at its end ══ */
+body.deep .stage:not(.entered):not(.insys) .field{touch-action:pan-y pinch-zoom}
+body.deep #field[data-turn="on"] .orb:not(.sysorb) :is(.name,.sig,.df-k,svg.df-m){opacity:0;transition:opacity .12s}
+body.deep #field[data-turn="back"] .orb:not(.sysorb) :is(.name,.sig,.df-k,svg.df-m){transition:opacity .32s}
+body.deep #field[data-turn="on"],body.deep #field[data-turn="on"] .orb{cursor:grabbing}
+body.deep #orbs > #df-turn{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3851,6 +3861,7 @@ function deepLayout(){
    pushes the lower world DOWN only, never sideways, and the sky grows to hold it (card #401).
    With the picked seats and today's words nothing moves. Then his first screen is measured. */
 function deepSettle(fits){
+  deepSay("settle-pre"); if(!deepOn()) return;   // (P4) a turned world goes home before it is measured; a fault in that answer took the class off
   const B = deepBox(), st = stage.style;
   if(B.c === "wide" && !field.hasAttribute("data-proof")) DEEP_KW = B.k;   // (OVAL 12.5) a room reads the field's last k
   st.setProperty("--sky-h", B.h + "px");
@@ -15860,8 +15871,9 @@ function hzPadOf(G, wordsFoot){
    limb's top (so the room at rest is the same picture however it was reached). */
 function diveFrame(i, F, G, d, o){
   const s0 = o.seat || F.worlds[i], sp = F.sun, W = o.W, H = o.H;   // (P3B-2, L39) a flight's virtual seat: s0 on every line
+  const kp = o.kp > 0 ? o.kp : 0;                                 // (P4, L22) the field's held lens: only a dive from the field hands it
   if(!(d > 0)) return { P: F.worlds.map((s, j) => [s.x, s.y, s.r, F.dim[j]]), sun: [sp.x, sp.y, F.sz], vis: F.vis, ld: [0, 0, 1, 0],
-    cam: [sp.x, sp.y, 1], lens: [0, 0, 0, 0], glowY: F.glowY, core: F.core, frY: F.frY, skyH: F.skyH, near: 0, e: 0, ecl: F.ecl || 0 };
+    cam: [sp.x, sp.y, 1], lens: kp > 0 && o.motion ? lensOf(s0.x, s0.y, s0.r, kp) : [0, 0, 0, 0], glowY: F.glowY, core: F.core, frY: F.frY, skyH: F.skyH, near: 0, e: 0, ecl: F.ecl || 0 };
   const dd = Math.min(d, 1), e = dd >= 1 ? 1 : easeIO(dd);
   const r = dd >= 1 ? G.r : s0.r * Math.pow(G.r / s0.r, Math.pow(e, 1.5)), top = mixTo(s0.y - s0.r, G.hy, e);
   const cx = mixTo(s0.x, G.cx, e), cy = dd >= 1 ? G.cy : top + r, z = r / s0.r, fade = 1 - sstep(.3, .78, dd);
@@ -15879,7 +15891,7 @@ function diveFrame(i, F, G, d, o){
   }
   const nrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return v.map(x => x / l); };
   const a0 = nrm([sp.x - s0.x, sp.y - s0.y, F.sz]), a1 = nrm([G.sun[0] - G.cx, G.sun[1] - G.cy, G.sz]);
-  const lk = sstep(0, .22, dd) * (1 - sstep(.5, .86, dd)), le = r * lerp(1.3, 1.08, sstep(.1, .8, dd));
+  const lk = Math.max(sstep(0, .22, dd), kp) * (1 - sstep(.5, .86, dd)), le = r * lerp(1.3, 1.08, sstep(.1, .8, dd));
   return { P, sun, vis, ld: [...nrm(a0.map((v, j) => lerp(v, a1[j], k))), o.fly ? sstep(.3, .5, dd) : 1], cam: [mixTo(s0.x, G.cx, e), mixTo(s0.y, G.hy, e), z],
     lens: lk > 0 && o.motion && !o.fly ? [cx, cy, le * le * lk, lk] : [0, 0, 0, 0], glowY: mixTo(F.glowY, H * 1.02, e),   // (P3B-2) a flight: no lens,
     core: mixTo(core0, core0 * 1.8, e), frY: o.fly ? 0 : mixTo(F.frY, 0, e), skyH: mixTo(F.skyH, H, e), near: sstep(1.6, 9, z), e,   // the canvas never moves
@@ -15980,6 +15992,119 @@ function orbitPath(cx, cy, a, b, n, N){
     d += (i ? "L" : "M") + f(cx + a * Math.sign(c) * Math.pow(Math.abs(c), e)) + " " + f(cy + b * Math.sign(s) * Math.pow(Math.abs(s), e)); }
   return d + "Z";
 }
+/* (P4) THE SPIN'S PURE PARTS (the mock's extra-m1-spin.js 49-102 and 211-225, on BODIES only; L13, L17). Places are in #orbs'
+   px. The track: at mid and wide the orbit line's own Lame curve (layOrbit's cx, cy, a, b, n) by each seat's own parameter, a
+   forward step that is modular, and each world's home offset x (1 - pullAt(s)); at the phone the closed Catmull-Rom through the
+   eight seats with the .18 corner pull x pullAt(s). At a whole turn the places ARE the measured seats */
+const easeOut3 = t => 1 - Math.pow(1 - t, 3);
+const pullAt = s => sstep(0, .05, Math.abs(s - Math.round(s)));
+const TURN_AIR = 5, TURN_TAIL = .105, LENS_WAIT = 150, LENS_UP = 120, LENS_DOWN = 250, TURN_BACK = 600;
+const lensOf = (x, y, r, k) => k > 0 ? [x, y, (1.3 * r) * (1.3 * r) * k, k] : [0, 0, 0, 0];   // uLens: (x, y, (1.3 r)^2 k, k)
+function lamePoint(o, t){
+  const e = 2 / o.n, c = Math.cos(t), s = Math.sin(t);
+  return [o.cx + o.a * Math.sign(c) * Math.pow(Math.abs(c), e), o.cy + o.b * Math.sign(s) * Math.pow(Math.abs(s), e)];
+}
+function lameParam(o, x, y){
+  const dx = x - o.cx, dy = y - o.cy, h = o.n / 2;
+  return Math.atan2(Math.sign(dy) * Math.pow(Math.abs(dy / o.b), h), Math.sign(dx) * Math.pow(Math.abs(dx / o.a), h));
+}
+const fwdStep = (t0, t1) => (((t1 - t0) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);   // (B10) never a sign, never a first and last
+const dialStep = (a0, a1) => { const d = a1 - a0; return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d; };
+const turnFromTouch = (s0, dir, dx, w) => s0 + dir * dx / (w > 0 ? w : 1) * .5;            // the sky's width is half a turn
+/* the geometry of a turn from what was measured: kind "oval" (ov: the line's own curve), "phone", or "none" with why */
+function turnGeoOf(seats, hub, hubR, sky, cls, ov){
+  const g = { kind: "none", why: "", cls, sky: { w: sky.w, h: sky.h }, hub: { x: hub.x, y: hub.y }, hubR,
+    seats: seats.map(q => ({ x: q.x, y: q.y, r: q.r, radio: !!q.radio })), rank: [], order: [], t: null, off: null, oval: null, knots: null };
+  if(seats.length !== 8 || seats.some(q => !(q.r > 0) || !isFinite(q.x) || !isFinite(q.y))){ g.why = "seats"; return g; }
+  if(!(sky.w > 0 && sky.h > 0) || !(hubR > 0)){ g.why = "sky"; return g; }
+  let key;
+  if(ov){
+    if(!(ov.a > 0 && ov.b > 0 && ov.n > 0)){ g.why = "oval"; return g; }
+    g.oval = { cx: ov.cx, cy: ov.cy, a: ov.a, b: ov.b, n: ov.n };
+    g.t = seats.map(q => lameParam(g.oval, q.x, q.y));
+    g.off = seats.map((q, j) => { const p = lamePoint(g.oval, g.t[j]); return [q.x - p[0], q.y - p[1]]; });
+    key = j => g.t[j];
+  } else key = j => Math.atan2(seats[j].y - hub.y, seats[j].x - hub.x);
+  g.order = seats.map((q, j) => j).sort((a, b) => key(a) - key(b));
+  g.order.forEach((j, m) => { g.rank[j] = m; });
+  for(let m = 0; m < 8; m++) if(fwdStep(key(g.order[m]), key(g.order[(m + 1) % 8])) < 1e-3){ g.why = "seats on one place"; return g; }   // (C7)
+  if(!ov) g.knots = g.order.map(j => { const q = seats[j], pull = cls === "phone" && Math.abs(q.x - hub.x) > 60 && Math.abs(q.y - hub.y) > 60 ? .18 : 0;
+    return { x: q.x, y: q.y, px: (hub.x - q.x) * pull, py: (hub.y - q.y) * pull }; });
+  g.kind = ov ? "oval" : "phone";
+  return g;
+}
+/* world j at u = rank_j + 8 s: on the line between the seats of rank floor(u) and the next, its own home offset faded by pullAt */
+function turnTrack(u, j, g){
+  const w = pullAt((u - g.rank[j]) / 8), fl = Math.floor(u), m = ((fl % 8) + 8) % 8, f = u - fl;
+  if(g.kind === "oval"){
+    const t0 = g.t[g.order[m]], p = lamePoint(g.oval, t0 + f * fwdStep(t0, g.t[g.order[(m + 1) % 8]])), o = g.off[j];
+    return [p[0] + o[0] * (1 - w), p[1] + o[1] * (1 - w)];
+  }
+  const K = n => { const q = g.knots[((n % 8) + 8) % 8]; return [q.x + q.px * w, q.y + q.py * w]; };
+  const p0 = K(fl - 1), p1 = K(fl), p2 = K(fl + 1), p3 = K(fl + 2), f2 = f * f, f3 = f2 * f;
+  const cm = d => .5 * (2 * p1[d] + (p2[d] - p0[d]) * f + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * f2 + (3 * p1[d] - p0[d] - 3 * p2[d] + p3[d]) * f3);
+  return [cm(0), cm(1)];
+}
+/* a body's reach toward (ux, uy): its radius; RADIO's, its ring plane (2.2 r by .93 r, long axis -10 degrees) */
+function turnReach(q, ux, uy){
+  if(!q.radio) return q.r;
+  const c = Math.cos(-10 * Math.PI / 180), sn = Math.sin(-10 * Math.PI / 180), px = ux * c + uy * sn, py = -ux * sn + uy * c;
+  return Math.max(q.r, 1 / Math.sqrt((px / (q.r * 2.2)) ** 2 + (py / (q.r * .93)) ** 2));
+}
+function turnHalf(q){
+  if(!q.radio) return [q.r, q.r];
+  const A = q.r * 2.2, B = q.r * .93, c = Math.cos(10 * Math.PI / 180), s = Math.sin(10 * Math.PI / 180);
+  return [Math.max(q.r, Math.hypot(A * c, B * s)), Math.max(q.r, Math.hypot(A * s, B * c))];
+}
+/* inside the sky box by its reach + 1 px (its home seat always allowed), clear of the sun by min(hubR + reach + 4, home distance) */
+function turnFit(j, x, y, g){
+  const q = g.seats[j], e = turnHalf(q), W = g.sky.w, H = g.sky.h;
+  const box = () => { x = clamp(x, Math.min(e[0] + 1, q.x), Math.max(W - e[0] - 1, q.x)); y = clamp(y, Math.min(e[1] + 1, q.y), Math.max(H - e[1] - 1, q.y)); };
+  box();
+  const dx = x - g.hub.x, dy = y - g.hub.y, d = Math.hypot(dx, dy) || 1;
+  const need = Math.min(g.hubR + turnReach(q, -dx / d, -dy / d) + 4, Math.hypot(q.x - g.hub.x, q.y - g.hub.y));
+  if(d < need){ x = g.hub.x + dx / d * need; y = g.hub.y + dy / d * need; box(); }
+  return [x, y];
+}
+const turnAt = (j, s, g) => turnFit(j, ...turnTrack(g.rank[j] + 8 * s, j, g), g);   // one world alone, no give-way
+/* the eight together at s turns: at a whole turn the measured seats themselves; else up to 10 passes of give-way (bodies only) */
+function turnPlaces(s, g){
+  if(Math.abs(s - Math.round(s)) < 1e-9) return g.seats.map(q => [q.x, q.y]);
+  const L = g.seats.map((q, j) => turnAt(j, s, g));
+  for(let it = 0; it < 10; it++){
+    let moved = false;
+    for(let a = 0; a < 8; a++) for(let b = a + 1; b < 8; b++){
+      const A = L[a], B = L[b], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      const lack = turnReach(g.seats[a], ux, uy) + turnReach(g.seats[b], -ux, -uy) + TURN_AIR - d;
+      if(lack <= 0) continue;
+      const h = lack / 2 + .05; moved = true;
+      L[a] = turnFit(a, A[0] - ux * h, A[1] - uy * h, g); L[b] = turnFit(b, B[0] + ux * h, B[1] + uy * h, g);
+    }
+    if(!moved) break;
+  }
+  return L;
+}
+/* letting go: a whole turn, with the hand's speed (turns a second), never turned back, never over 1.6 s (ms out) */
+function turnRelease(from, v, motion){
+  if(!motion) return { from, target: Math.round(from), T: 0, n: 0 };
+  let v0 = clamp(v || 0, -7, 7); if(Math.abs(v0) < .3) v0 = 0;
+  let target = Math.round(from + v0 * .35);
+  if(v0 && (target - from) * Math.sign(v0) < .02) target += Math.sign(v0);
+  const d = Math.abs(target - from);
+  if(d < 1e-6) return { from, target, T: 0, n: 0 };
+  let T, n = 0;
+  if(!v0) T = clamp(.32 + d * 1.1, .3, .9);
+  else { T = 3 * d / Math.abs(v0); n = 3; if(T > 1.6 || T < .3){ T = clamp(T, .3, 1.6); n = Math.abs(v0) * T / d; } }
+  return { from, target, T: T * 1000, n };
+}
+const turnEase = (n, u) => n >= 2 ? 1 - Math.pow(1 - u, n) : n * u * (1 - u) * (1 - u) + u * u * (3 - 2 * u);
+/* the release speed from the hand's own samples ([timeStamp, s]): the last 80 ms, over a span of more than 12 ms */
+function turnVelocity(sm, now){
+  const last = sm[sm.length - 1];
+  if(!last || !(now - last[0] < 80)) return 0;
+  const old = sm.find(q => now - q[0] <= 80) || last, dt = (last[0] - old[0]) / 1000;
+  return dt > .012 ? (last[1] - old[1]) / dt : 0;
+}
 /* ── END OF THE PURE PARTS ── */
 
 /* the module's state: what was decided, what is drawn, how the context fares */
@@ -15992,7 +16117,8 @@ const S = { w: 0, h: 0, dpr: 1, cls: "phone", paper: false, hot: false, err: fal
   stars: null, cnt: { belts: null, ch19: null, ch21: null, spots: null }, starBox: { w: 0, h: 0 }, ink: [], sky: { y0: 0, h: 1 },
   front: -1, arrive: null,                         // (P2B-2) the arrival: the light's front from the sun, px (-1: none)
   view: null, room: null,                          // (P3A) the camera's frame (null: the field) and the room's geometry
-  ecl: 0 };                                        // (P3B-1) RADIO's eclipse on the field, 0 to 1 (0: today's sun)
+  ecl: 0,                                          // (P3B-1) RADIO's eclipse on the field, 0 to 1 (0: today's sun)
+  lens: [0, 0, 0, 0] };                            // (P4, L22) the field's held lens as uLens, else 0
 let mode = "off", offWhy = null, decided = null, cuts = false, raf = 0, frames = 0, contexts = 0, probeRes = null,
   seats = null, gl = null, loseExt = null, canvas = null, booted = false, waiting = false, final = false,
   isLost = false, lostAt = -Infinity, lostT = 0, title0, mo = null, ro = null, sized = "", hues = [];
@@ -16096,6 +16222,7 @@ function deepOff(reason, kind){
   }
   try{ unmarkAll(); }catch(_){}                                   // (P2B-2) no trace: marks, PROOF, the ledger, the captions
   try{ uncam(); }catch(_){}                                       // (P3A) no trace: the camera, the horizon, a move
+  try{ turnTeardown(); }catch(_){}                                // (P4) no trace: a turn, a press, a lens
   if(document.body.classList.contains("deep") && window.ALMANAC_DESK) window.ALMANAC_DESK.frame(false);
 }
 function mark(reason){
@@ -16190,7 +16317,7 @@ function paint(moving, now){
      never before the class stands (the probe's frames see today's layout) and never per frame of a move */
   const geo = S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1)).join(";") + "|" + S.sun.x.toFixed(1) + "," + S.sun.y.toFixed(1)
     + "|" + S.glowY.toFixed(1) + "|" + cssW;
-  if(document.body.classList.contains("deep") && (reread.ink || (!moving && geo !== inkGeo))){
+  if(document.body.classList.contains("deep") && TURN.phase === "rest" && (reread.ink || (!moving && geo !== inkGeo))){   // (P4, L14) not while a turn stands
     reread.ink = false; inkGeo = geo; S.ink = inkBoxes(desk, fe, o);
   }
   fieldWas = { w: cssW, h: cssH, cls, k: S.k, sun: { ...S.sun }, worlds: S.worlds.map(w => ({ x: w.x, y: w.y, r: w.r })),   // (P3A) the dive starts here
@@ -16198,8 +16325,10 @@ function paint(moving, now){
   /* (P3B-2, L38.5) the last PLAIN field frame, a flight's field: no constellation, no eclipse, no PROOF, the arrival done, no
      glide; with its own box at scroll 0 (the canvas's rect, the scroller's offset added back) and the glass's size */
   if(S.ecl === 0 && arrived && S.arrive == null && !fe.hasAttribute("data-proof") && !byId("stage").classList.contains("insys")
-    && !desk.worlds.some(w => w.el.classList.contains("sysparent")) && !gliding())
+    && !desk.worlds.some(w => w.el.classList.contains("sysparent")) && !gliding() && TURN.phase === "rest" && !carried.some(Boolean))   // (P4, L21) no turn stands
     plainWas = Object.assign({}, fieldWas, { B: { l: o.left, t: o.top + fw.scrollTop }, vw: innerWidth, vh: innerHeight });
+  S.lens = LENS.i >= 0 && LENS.k > 0 && S.worlds[LENS.i] ? lensOf(S.worlds[LENS.i].x, S.worlds[LENS.i].y, S.worlds[LENS.i].r, LENS.k) : [0, 0, 0, 0];   // (P4, L22)
+  lensDrawn = { i: S.lens[3] > 0 ? LENS.i : -1, k: S.lens[3] };   // the k this field frame drew (a dive from it starts there)
   return scene.draw(S) === true || S.front >= 0;
 }
 function setVar(name, px){
@@ -16495,7 +16624,7 @@ function paintCam(moving, now){
   if(c.move !== "dive" && c.move !== "home" && c.move !== "fly"){ c.G = roomGeo(W, H, hzFoot()); hzPad(c.G); lightRail(c.G); }   // at rest the limb and the rail's light follow the header (its fold, a resize)
   const f = c.move === "fly" ? fly : null, G = f ? mixG(f.Ga, c.G, f.at.t, f.G) : c.G;   // (P3B-2, L39) a flight: the dive's frame on a
   const V = f ? diveFrame(f.p < .5 ? f.from : c.i, F, G, d, { W, H, motion: motionOK(), seat: flySeat(f.a, f.b, f.at.t, f.s), fly: true })   // virtual
-    : diveFrame(c.i, F, c.G, d, { W, H, motion: motionOK() }), bv = f ? { l: 0, t: 0, w: W, h: H, clip: 0 } : camBox(B, { w: W, h: H }, V.e);   // seat
+    : diveFrame(c.i, F, c.G, d, { W, H, motion: motionOK(), kp: c.move === "dive" ? c.kp : 0 }), bv = f ? { l: 0, t: 0, w: W, h: H, clip: 0 } : camBox(B, { w: W, h: H }, V.e);   // seat
   camBoxOn(bv);
   const b = deepBudget(bv.w, bv.h, window.devicePixelRatio, cls, moving);
   if(canvas.width !== b.w || canvas.height !== b.h){ canvas.width = b.w; canvas.height = b.h; }
@@ -16546,7 +16675,9 @@ function camIn(dt){
   if(!fieldWas || getComputedStyle(canvas).display === "none" || !(r.width > 0)){ camCold(i); return; }   // the field never drawn: no move
   const B = { l: r.left, t: r.top, w: fieldWas.w, h: fieldWas.h, clip: Math.max(0, wr.top - r.top) };
   const F = fieldOf(fieldWas, B);
-  cam = { move: "dive", i, d: 0, d0: 0, t0: null, B, F, G: null, src: flipAt(i, F, door), flip: null, cold: false };   // (L46) the near end on the first frame
+  cam = { move: "dive", i, d: 0, d0: 0, t0: null, B, F, G: null, src: flipAt(i, F, door), flip: null, cold: false,   // (L46) the near end on the first frame
+    kp: lensDrawn.i === i ? lensDrawn.k : 0 };                   // (P4, L22) the k the last field frame drew; the field's lens ends here
+  lensDrop(); lensPrev = 0;
   camBoxOn(B);
   if(document.documentElement.classList.contains("paper")) cam.move = null;           // A9: a paper room has no canvas: at rest at once (Q7)
   else if(reduced() && !cuts && !document.hidden) startDip("dip");                      // BB Q14: the dip
@@ -16693,6 +16824,7 @@ function uncam(){
   document.body.classList.remove("diving");
   camDomOff(); railOff();
   const hz = byId("horizon"); if(hz) hz.remove();
+  try{ turnTeardown(); }catch(_){}                                // (P4, L19) LAST and wrapped: a throw here never stops the camera's clean-up
 }
 /* read only, for the proofs: the move as it stands, or null at rest */
 function camNow(){
@@ -16704,9 +16836,11 @@ function camNow(){
 }
 
 /* S6 THE FOLLOWER: the DOM moves, one frame is drawn; while a glide runs each frame re-reads the seats */
-function need(){
+function need(p4){
+  if(p4 !== true) pageAsk = true;                                 // (P4, L14) the page's ask; P4's own keep-alive is need(true)
   if(!raf && mode === "gl" && !document.hidden) raf = requestAnimationFrame(tick);
 }
+let pageAsk = false;
 /* (P2B-1) more: the scene asked for one more frame (a fade still runs). A move's frames (a glide or a fade) are drawn at
    the moving budget and timed by the in-move probe; the frame after it ends is drawn once, sharp; then nothing. A slow
    move turns on cuts for this page life (not stored): the look stays and every later fade lands at once. */
@@ -16715,21 +16849,29 @@ const reread = { served: true, ink: true };
 const tick = guard(now => {
   raf = 0;
   if(mode !== "gl") return;
+  const p4 = turnStep(now), asked = pageAsk;                      // (P4, L14) MOVED 1, SHARP 2, IDLE 3, else 0; decided before draw()
+  pageAsk = false;
   const moving = motionOK() && (gliding() || more);
   if(moving){ moveT.push(now); if(moveT.length === 10 && moveVerdict(moveT).slow) cuts = true; }
   else if(moveT.length){ if(moveVerdict(moveT).slow) cuts = true; moveT = []; }
-  more = draw(moving, now) === true;
-  if(!moving && !more && onField() && marksGeo !== seatsKey()){   // (P2B-2) a glide's end: the marks laid where the worlds stand
+  if(p4 !== 3 || asked || moving){                                // an IDLE frame no page caller asked for draws nothing
+  more = draw(moving || p4 === 1, now) === true;
+  if(TURN.phase === "rest" && !moving && !more && onField() && marksGeo !== seatsKey()){   // (P2B-2) a glide's end: the marks laid where the worlds stand
     paintMarks(); if(proofOn) paintProof(); reread.ink = true; more = true;
+  }
   }
   writeCounts(); seenStamp();
   if(moving || more) need();
+  if(turnWants(p4)) need(true);
 });
 function seatsKey(){ return S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1) + "," + w.r.toFixed(1)).join(";") + "|" + S.cls; }
 function gliding(){
   const o = byId("orbs");
-  return !!(o && o.getAnimations) && o.getAnimations({ subtree: true }).some(a => a.transitionProperty && a.playState === "running");
+  return !!(o && o.getAnimations) && o.getAnimations({ subtree: true }).some(a => a.transitionProperty && a.playState === "running" && !capFade(a.effect && a.effect.target));
 }
+/* (P4, L14) a caption's fade is not a glide: the canvas draws none of these nodes */
+const CAP_FADE = ".orb:not(.sysorb) :is(.name,.sig,.df-k,svg.df-m)";
+const capFade = t => !!(t && t.matches && t.matches(CAP_FADE));
 function watch(on){
   if(mo){ mo.disconnect(); ro.disconnect(); }
   if(!on) return;
@@ -16752,13 +16894,19 @@ function watch(on){
 function follow(){
   const on = (t, type, fn, o) => t && t.addEventListener(type, guard(fn), typeof o === "object" ? o : !!o);
   const lay = resized => { if(mode === "gl" && onField()){ paintMarks(); if(proofOn) (resized ? proofOrder() : paintProof()); } else if(mode === "gl") away = true; };   // (CUT1-FIX F1)
-  on(window, "resize", () => { reread.served = reread.ink = true; lay(true); camResize(); need(); });
+  on(window, "resize", () => { turnExit(); reread.served = reread.ink = true; lay(true); camResize(); need(); });   // (P4, L19) the turn home first
   on(window, "almanac:paint", () => { reread.served = reread.ink = true; lay(); if(cam && inRoom()){ const hz = byId("horizon"); if(hz) horizonText(hz, cam.i); } need(); });
   on(window, "almanac:temp", e => { const d = e.detail || {}; S.hot = !!d.hot; S.err = !!d.err; if(mode === "gl"){ quiet(); if(proofOn) paintProof(); } need(); });
-  on(window, "almanac:enter-pre", e => { proof(false, true); if(mode === "gl") camIn(e.detail || {}); });   // (P3A) the camera follows the page
+  on(window, "almanac:enter-pre", e => { proof(false, true); if(mode === "gl") camIn(e.detail || {}); if(!turnOff()) turnExit(); });   // (P3A) the camera follows the page; (P4, Q7) then the turn home
   on(window, "almanac:enter", e => { if(mode === "gl") roomIn((e.detail || {}).i); });
-  on(window, "almanac:home-pre", () => { if(mode === "gl") camHome(); });
+  on(window, "almanac:home-pre", () => { if(mode === "gl") camHome(); if(!turnOff()) turnExit(); });
   on(window, "almanac:home", () => { if(mode === "gl"){ home(); need(); } });
+  on(window, "almanac:settle-pre", () => { if(turnOff()) return; turnExit(); });   // (P4, L20) a turned world home before it is measured
+  on(byId("field"), "pointerdown", turnDown, true);              // (P4, L12) the press, in the capture phase
+  on(byId("field"), "pointermove", turnMove);
+  on(window, "pointerup", turnUp);
+  on(window, "pointercancel", turnUp);
+  on(window, "click", turnClick, true);                          // (P4, L18) one swallow, no clock
   on(byId("room"), "scroll", e => foldAt(e.target), { capture: true, passive: true });
   on(byId("deepsun"), "click", () => { if(mode === "gl") proof(); });
   on(window, "click", doorTap, true);                            // (P3B-1, Q12) the CH 19 door's words, before closeSys removes the doors
@@ -16767,8 +16915,292 @@ function follow(){
   on(byId("field"), "click", ledgerTap);
   on(window, "pagehide", () => { if(raf) cancelAnimationFrame(raf); raf = 0; });
   on(document, "visibilitychange", () => { if(document.hidden) moveT = [];   // a move the page slept through is not a slow move
+    if(document.hidden && !turnOff()) turnExit();                // (P4) a hidden page: the worlds home at once
     if(document.hidden && cam && cam.move === "fly"){ flyOff(); cam.move = "cut"; need(); } });   // (P3B-2, L41) never a flight replayed
-  ["transitionrun", "transitionend", "transitioncancel"].forEach(t => on(byId("orbs"), t, need));
+  ["transitionrun", "transitionend", "transitioncancel"].forEach(t => on(byId("orbs"), t, e => { if(!capFade(e.target)) need(); }));   // (P4, R2)
+}
+
+/* (P4) THE SPIN AND THE HOLD-LENS (card #583; P4-RULINGS L10 to L25). TURN.phase: rest, drag, coast, back. PRESS (the press
+   record) lives from a pointerdown on the field to that pointer's own end. The hand only stores and asks a frame (need(true));
+   tick's turnStep moves the worlds through carry(), the overlay and the lens, then says what kind of frame it was. Rest is home */
+const TURN = { phase: "rest", s: 0, s0: 0, ox: 0, dir: 1, ang: 0, acc: 0, samples: [], want: null, coast: null, back: null, geo: null,
+  tail: 0, h: 0, hT: null, ovl: null, mask: null, maskEl: null, cap: null, lt: null };
+const LENS = { i: -1, id: null, k: 0, st: "off", w0: null, t0: null, from: 0 };
+const SHEETS = ["skyWrap", "circWrap", "pageWrap", "connect"];
+let PRESS = null, SWALLOW = false, p4Was = false, lensPrev = 0, lensDrawn = { i: -1, k: 0 }, orbitWas = null;
+const turnOff = () => mode !== "gl" || !document.body.classList.contains("deep");   // (L19) after a fault none of P4 runs
+/* THE CARRIER (P5 rides it too): a world's offset from its home seat, --tx/--ty on its .orb, the ONE writer. Written only past
+   .01 px against the cache; removed with no property left behind */
+const carried = [];
+let carryMoved = false;
+function carry(j, v){
+  const w = window.ALMANAC_DESK.worlds[j], el = w && w.el; if(!el) return;
+  const was = carried[j];
+  if(!v || (Math.abs(v[0]) <= .01 && Math.abs(v[1]) <= .01)){
+    if(!was && !el.style.getPropertyValue("--tx") && !el.style.getPropertyValue("--ty")) return;
+    el.style.removeProperty("--tx"); el.style.removeProperty("--ty"); if(el.getAttribute("style") === "") el.removeAttribute("style");
+    carried[j] = null; carryMoved = true; return;
+  }
+  if(was && Math.abs(was[0] - v[0]) <= .01 && Math.abs(was[1] - v[1]) <= .01) return;
+  el.style.setProperty("--tx", v[0].toFixed(2) + "px"); el.style.setProperty("--ty", v[1].toFixed(2) + "px");
+  carried[j] = [v[0], v[1]]; carryMoved = true;
+}
+/* (L11) the field free of everything else: the class and gl, on the field, no camera, RADIO's constellation, the docket, the four
+   sheets and PROOF closed */
+function fieldFree(){
+  const desk = window.ALMANAC_DESK, st = byId("stage");
+  return !turnOff() && desk.active() === null && !(st && st.classList.contains("entered")) && !cam && !desk.sys() && !desk.docketOpen()
+    && SHEETS.every(id => { const e = byId(id); return !e || e.hidden; }) && !proofOn;
+}
+function turnGate(press){   // press: asked at a press and at the threshold (a glide, a failed read: no NEW turn)
+  return fieldFree() && motionOK() && arrived && S.arrive == null && (!press || (!gliding() && !S.err));
+}
+function lensGate(i){       // (L22) night, no arrival playing, never RADIO
+  const w = window.ALMANAC_DESK.worlds[i];
+  return fieldFree() && motionOK() && !document.documentElement.classList.contains("paper") && S.arrive == null && !!w && w.room !== "radio";
+}
+function hubAt(){
+  const c = byId("field").querySelector(".core"), r = c ? c.getBoundingClientRect() : null;
+  return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: innerWidth / 2, y: innerHeight / 2 };
+}
+/* (L13) the geometry, measured once at the threshold with every offset removed, in #orbs' px; hubR is the scene's own core */
+function turnMeasure(){
+  const desk = window.ALMANAC_DESK, ob = byId("orbs"), hr = ob.getBoundingClientRect(), fi = fit(), c = byId("field").querySelector(".core");
+  const seats = desk.worlds.map(w => { const r = w.el.querySelector(".ball").getBoundingClientRect();
+    return { x: r.left + r.width / 2 - hr.left, y: r.top + r.height / 2 - hr.top, r: r.width / 2, radio: w.room === "radio" }; });   // (P4 PART 2) RADIO by its room: .ring is GLASS's
+  const cr = c ? c.getBoundingClientRect() : null, hub = cr ? { x: cr.left + cr.width / 2 - hr.left, y: cr.top + cr.height / 2 - hr.top } : { x: hr.width / 2, y: hr.height / 2 };
+  return turnGeoOf(seats, hub, 1.75 * sunAt(fi.c, fi.k).core, { w: hr.width, h: hr.height }, fi.c, byId("df-orbit") ? orbitWas : null);
+}
+/* the overlay: the turn's twin mask (the resting mask's region, filter and holes; one user space with #df-orbit), the tails */
+function turnOverlay(g){
+  const ob = byId("orbs"); if(!ob) return null;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), f = v => v.toFixed(1), W = g.sky.w, H = g.sky.h;
+  svg.id = "df-turn"; svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  let h = `<defs><filter id="df-tmask-b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>`
+    + `<mask id="df-tmask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="${f(W + 80)}" height="${f(H + 80)}">`
+    + `<rect x="-40" y="-40" width="${f(W + 80)}" height="${f(H + 80)}" fill="#fff"/><g fill="#000" filter="url(#df-tmask-b)">`;
+  g.seats.forEach(q => { h += q.radio ? `<ellipse cx="${f(q.x)}" cy="${f(q.y)}" rx="${f(q.r * 2.4 + 3)}" ry="${f(q.r * 1.3 + 3)}"/>`
+                                      : `<circle cx="${f(q.x)}" cy="${f(q.y)}" r="${f(q.r + 3)}"/>`; });
+  h += `</g></mask>`;
+  for(let j = 0; j < 8; j++) h += `<linearGradient id="df-tg${j}" gradientUnits="userSpaceOnUse"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
+  h += `</defs><g mask="url(#df-tmask)">`;
+  for(let j = 0; j < 8; j++) h += `<path class="df-tl" fill="url(#df-tg${j})" d=""/>`;
+  svg.innerHTML = h + `</g>`;
+  const line = byId("df-orbit"); if(line && line.parentNode === ob) line.after(svg); else ob.prepend(svg);
+  return { svg, holes: [...svg.querySelector("mask g").children], tl: [...svg.querySelectorAll(".df-tl")], lg: [...svg.querySelectorAll("linearGradient")] };
+}
+/* the holes at the live places; the tails (the mock's drawOver, 24 segments back along the track, cut at the ball) */
+function turnDraw(P, s){
+  const o = TURN.ovl, g = TURN.geo; if(!o || !g) return;
+  const f = v => v.toFixed(1), paper = document.documentElement.classList.contains("paper"), desk = window.ALMANAC_DESK;
+  P.forEach((p, j) => { const e = o.holes[j]; e.setAttribute("cx", f(p[0])); e.setAttribute("cy", f(p[1])); });
+  const n = 24, wk = g.cls === "wide" ? 1.3 : g.cls === "mid" ? 1.15 : 1, tail = TURN.tail, al = (paper ? .85 : .78) * TURN.h;
+  g.seats.forEach((q, j) => {
+    const path = o.tl[j], l = P[j];
+    if(Math.abs(tail) < 1e-4){ path.setAttribute("d", ""); return; }
+    const p0 = turnAt(j, s, g), ddx = l[0] - p0[0], ddy = l[1] - p0[1], pts = [];
+    for(let k = 0; k <= n; k++){ const p = turnAt(j, s - tail * k / n, g), w = (1 - k / n) ** 2; pts.push([p[0] + ddx * w, p[1] + ddy * w]); }
+    for(let it = 0; it < 2; it++){ const c = pts.map(p => p.slice());
+      for(let k = 1; k < n; k++){ pts[k][0] = (c[k - 1][0] + 2 * c[k][0] + c[k + 1][0]) / 4; pts[k][1] = (c[k - 1][1] + 2 * c[k][1] + c[k + 1][1]) / 4; } }
+    let k0 = 0; while(k0 <= n && Math.hypot(pts[k0][0] - l[0], pts[k0][1] - l[1]) < q.r + 1) k0++;
+    if(k0 >= n){ path.setAttribute("d", ""); return; }
+    const A = [], B = [];
+    for(let k = Math.max(0, k0 - 1); k <= n; k++){ const a = clamp(1 - (k - k0) / (n - k0), 0, 1), hw = (.12 + 1.15 * a * a) * wk;
+      const pa = pts[Math.max(k - 1, 0)], pb = pts[Math.min(k + 1, n)], tx = pb[0] - pa[0], ty = pb[1] - pa[1], tl = Math.hypot(tx, ty) || 1, nx = -ty / tl * hw, ny = tx / tl * hw;
+      A.push(f(pts[k][0] + nx) + " " + f(pts[k][1] + ny)); B.push(f(pts[k][0] - nx) + " " + f(pts[k][1] - ny)); }
+    path.setAttribute("d", "M" + A.join("L") + "L" + B.reverse().join("L") + "Z");
+    const gr = o.lg[j], hue = String(desk.worlds[j].hue).split(",").map(v => Math.round(+v * (paper ? .62 : 1))).join(",");
+    gr.setAttribute("x1", f(pts[k0][0])); gr.setAttribute("y1", f(pts[k0][1])); gr.setAttribute("x2", f(pts[n][0])); gr.setAttribute("y2", f(pts[n][1]));
+    gr.firstChild.setAttribute("stop-color", `rgb(${hue})`); gr.firstChild.setAttribute("stop-opacity", al.toFixed(3)); gr.lastChild.setAttribute("stop-color", `rgb(${hue})`);
+  });
+}
+function turnFade(a){       // back: the tails' strength falls to 0
+  const o = TURN.ovl; if(!o) return;
+  const v = ((document.documentElement.classList.contains("paper") ? .85 : .78) * TURN.h * a).toFixed(3);
+  o.lg.forEach(gr => { if(gr.firstChild.getAttribute("stop-opacity") !== v) gr.firstChild.setAttribute("stop-opacity", v); });
+}
+/* one turn frame's writes at s: the tail and its strength, the offsets (through carry), the overlay */
+function turnApply(s, now){
+  const T = TURN, g = T.geo; if(!g) return;
+  const dt = Math.min(50, Math.max(0, now - (T.hT == null ? now : T.hT))); T.hT = now;
+  T.h += (1 - T.h) * (1 - Math.exp(-dt / 70)); if(T.h > .995) T.h = 1;
+  T.tail = clamp(T.tail + (s - T.s), -TURN_TAIL, TURN_TAIL); T.s = s;
+  const P = turnPlaces(s, g);
+  P.forEach((p, j) => carry(j, [p[0] - g.seats[j].x, p[1] - g.seats[j].y]));
+  turnDraw(P, s);
+}
+function turnMaskBack(){
+  const T = TURN, p = T.maskEl;
+  if(p && p.isConnected){ if(T.mask == null) p.removeAttribute("mask"); else p.setAttribute("mask", T.mask); }
+  T.mask = null; T.maskEl = null;
+}
+function turnCapOff(){
+  const T = TURN, fe = byId("field"), id = T.cap; T.cap = null;
+  if(id == null || !fe) return;
+  try{ if(fe.hasPointerCapture(id)) fe.releasePointerCapture(id); }catch(_){}   // (C2) a release that throws is no fault
+}
+/* the hand takes the wheel: a turn's start at the threshold, or a coast caught (L12) */
+function turnGrab(e, py){
+  const T = TURN, c = hubAt();
+  T.phase = "drag"; T.coast = null; T.back = null; T.want = null; T.samples = [];
+  T.s0 = T.s; T.ox = e.clientX; T.acc = 0; T.ang = Math.atan2(e.clientY - c.y, e.clientX - c.x);
+  T.dir = py <= c.y ? 1 : -1;                                     // above the sun the worlds go the finger's way
+  T.cap = e.pointerId;
+  try{ byId("field").setPointerCapture(e.pointerId); }catch(_){}  // (C2, S12) a capture that throws is caught: the turn goes on
+}
+function turnHand(e){
+  const T = TURN, g = T.geo; let s;
+  if(PRESS.touch) s = turnFromTouch(T.s0, T.dir, e.clientX - T.ox, g.sky.w);
+  else { const c = hubAt(), a = Math.atan2(e.clientY - c.y, e.clientX - c.x); T.acc += dialStep(T.ang, a); T.ang = a; s = T.s0 + T.acc / (2 * Math.PI); }
+  T.samples.push([e.timeStamp, s]); if(T.samples.length > 16) T.samples.shift();   // sampled in the handler, by e.timeStamp
+  T.want = s; need(true);
+}
+/* (L19) an exit: home at once in one task, no back. A press standing that had turned is spent */
+function turnExit(){
+  const T = TURN;
+  if(T.phase === "rest" && !T.ovl && !T.maskEl && !carried.some(Boolean) && LENS.st === "off" && T.cap == null) return;
+  for(let j = 0; j < 8; j++) carry(j, null);
+  turnMaskBack();
+  if(T.ovl){ T.ovl.svg.remove(); T.ovl = null; }
+  const fe = byId("field"); if(fe && fe.hasAttribute("data-turn")) fe.removeAttribute("data-turn");
+  turnCapOff();
+  lensDrop();
+  if(PRESS && PRESS.turned) PRESS.spent = true;
+  T.phase = "rest"; T.s = 0; T.coast = null; T.back = null; T.want = null; T.tail = 0; T.h = 0; T.hT = null; T.samples = []; T.lt = null;
+}
+function turnSettle(now){   // (L17) the coast's end: home, the line's mask back, the words come back (CSS)
+  const T = TURN;
+  for(let j = 0; j < 8; j++) carry(j, null);
+  turnMaskBack(); turnCapOff();
+  T.s = 0; T.coast = null; T.want = null; T.lt = null; T.phase = "back"; T.back = now;
+  byId("field").setAttribute("data-turn", "back");
+}
+function turnEnd(){         // back's end (or a new turn's threshold in it): the overlay node and data-turn go
+  const T = TURN;
+  if(T.ovl){ T.ovl.svg.remove(); T.ovl = null; }
+  const fe = byId("field"); if(fe) fe.removeAttribute("data-turn");
+  T.phase = "rest"; T.back = null; T.tail = 0; T.h = 0; T.hT = null;
+}
+function turnTeardown(){    // an exit's work, and TURN, PRESS and the swallow cleared; safe twice and with no turn
+  turnExit();
+  TURN.geo = null; PRESS = null; SWALLOW = false; p4Was = false; lensPrev = 0;
+  const left = byId("df-turn"); if(left) left.remove();          // the belt last
+}
+function turnBelt(){        // a foreign seat measure the events did not tell: any world's left/top changed since the threshold
+  const lt = TURN.lt; if(!lt) return false;
+  return window.ALMANAC_DESK.worlds.some((w, j) => w.el.style.left + "," + w.el.style.top !== lt[j]);
+}
+/* THE LENS (L22): a press held 150 ms of frame time on a world, the dive's own lens begun early. k is worked out here, in tick */
+function lensPress(i, id){ lensDrop(); Object.assign(LENS, { i, id, st: "wait" }); need(true); }
+function lensLetGo(){
+  const L = LENS; L.id = null;
+  if(L.st === "wait") lensDrop();
+  else if(L.st === "rise" || L.st === "held"){ L.st = "fall"; L.from = L.k; L.t0 = null; need(true); }
+}
+function lensDrop(){ Object.assign(LENS, { i: -1, id: null, k: 0, st: "off", w0: null, t0: null, from: 0 }); }
+const lensBusy = () => LENS.st === "wait" || LENS.st === "rise" || LENS.st === "fall";
+function lensStep(now){
+  const L = LENS;
+  if(L.i >= 0 && !lensGate(L.i)) lensDrop();
+  if(L.st === "wait"){ if(L.w0 == null) L.w0 = now; if(now - L.w0 >= LENS_WAIT){ L.st = "rise"; L.t0 = L.w0 + LENS_WAIT; } }   // (R4) from the first tick's now
+  if(L.st === "rise"){ const u = clamp((now - L.t0) / LENS_UP, 0, 1); L.k = u >= 1 ? 1 : easeOut3(u); if(u >= 1) L.st = "held"; }
+  else if(L.st === "fall"){ if(L.t0 == null) L.t0 = now; const u = clamp((now - L.t0) / LENS_DOWN, 0, 1); L.k = u >= 1 ? 0 : L.from * (1 - easeOut3(u)); if(u >= 1) lensDrop(); }
+  const ch = L.k !== lensPrev; lensPrev = L.k; return ch;
+}
+/* (L14) first in tick: what P4 needs of this frame. 1 MOVED (an offset or the lens's k changed: drawn at the moving budget),
+   2 SHARP (the first frame after the last MOVED one, and the settle's own frame: drawn once, sharp), 3 IDLE (P4 alive, nothing
+   the canvas draws changed), 0 (P4 asks nothing). The turn's own writes wake nothing */
+function turnStep(now){
+  const T = TURN, alive = T.phase !== "rest" || LENS.st !== "off" || carryMoved;
+  if(T.phase !== "rest" && (!turnGate(false) || turnBelt())) turnExit();   // (L17, L19) home at once, no back
+  let settled = false;
+  if(T.phase === "drag"){ if(T.want != null){ const s = T.want; T.want = null; turnApply(s, now); } }
+  else if(T.phase === "coast"){
+    const c = T.coast; if(c.t0 == null) c.t0 = now;
+    const u = c.T > 0 ? clamp((now - c.t0) / c.T, 0, 1) : 1;
+    if(u >= 1){ turnSettle(now); settled = true; } else turnApply(c.from + (c.target - c.from) * turnEase(c.n, u), now);
+  }
+  else if(T.phase === "back"){ const u = clamp((now - T.back) / TURN_BACK, 0, 1); turnFade(1 - u); if(u >= 1) turnEnd(); }
+  const lensMoved = lensStep(now), moved = carryMoved || lensMoved;
+  carryMoved = false;
+  if(alive && mo) mo.takeRecords();
+  const kind = settled ? 2 : moved ? 1 : p4Was ? 2 : alive || T.phase !== "rest" || lensBusy() ? 3 : 0;   // back's last frame is IDLE too
+  p4Was = moved && !settled;
+  return kind;
+}
+const turnWants = kind => kind === 1 || TURN.phase === "coast" || TURN.phase === "back" || lensBusy();
+/* (L12) THE PRESS: a primary button-0 pointerdown on the field, on bare sky inside #orbs' rect or on a world */
+function turnDown(e){
+  if(turnOff()) return;
+  SWALLOW = false;                                                 // (L18) any press on the field clears the swallow
+  if(!e.isPrimary) return;
+  if(TURN.phase === "drag") turnExit();                            // (C1) the old pointer's end was lost
+  PRESS = null;
+  if(e.button !== 0) return;
+  const t = e.target, fe = byId("field"), ob = byId("orbs"), touch = e.pointerType !== "mouse";
+  if(touch && (e.clientX < 24 || e.clientX > innerWidth - 24)) return;   // (C3, B7, L9) the screen's edge band is the system's
+  const orb = t && t.closest ? t.closest(".orb") : null;
+  let world = -1;
+  if(orb){
+    if(orb.classList.contains("sysorb") || !ob || !ob.contains(orb)) return;
+    const b = t.closest("button,a"); if(b && b !== orb && orb.contains(b)) return;
+    world = +orb.dataset.i;
+  } else {
+    if(t !== fe && t !== ob) return;
+    const r = ob ? ob.getBoundingClientRect() : null;
+    if(!r || e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;   // (B5) the sky box only
+  }
+  const can = turnGate(true), lens = world >= 0 && lensGate(world);   // (L22) a failed read or no first light blocks no lens
+  if(!can && !lens) return;
+  PRESS = { id: e.pointerId, touch, x: e.clientX, y: e.clientY, maxd: 0, world, turned: false, spent: false, no: !can };
+  if(can && TURN.phase === "coast"){ turnGrab(e, e.clientY); PRESS.turned = true; need(true); return; }   // (Q15) a coast caught: no lens
+  if(lens) lensPress(world, e.pointerId);
+}
+function turnMove(e){
+  if(turnOff()) return;
+  const p = PRESS; if(!p || e.pointerId !== p.id || p.spent) return;
+  if(p.turned){ if(TURN.phase === "drag") turnHand(e); return; }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y, m = Math.hypot(dx, dy);
+  p.maxd = Math.max(p.maxd, m);
+  if(m < (p.touch ? 12 : 8)) return;                               // (L3, L12) under the threshold nothing moves
+  if(LENS.id === p.id) lensLetGo();
+  if(p.no) return;
+  if(p.touch && Math.abs(dx) <= Math.abs(dy)){ p.no = true; return; }   // up and down is the page's scroll
+  if(!turnGate(true)){ p.no = true; return; }
+  const g = turnMeasure(); TURN.geo = g;
+  if(g.kind === "none"){ p.no = true; return; }
+  if(TURN.phase === "back") turnEnd();
+  turnGrab(e, p.y);
+  p.turned = true;
+  const fe = byId("field"); fe.setAttribute("data-turn", "on");
+  TURN.lt = window.ALMANAC_DESK.worlds.map(w => w.el.style.left + "," + w.el.style.top);
+  TURN.ovl = turnOverlay(g);
+  const line = byId("df-orbit"), path = line && line.querySelector("path");
+  if(path && TURN.ovl){ TURN.maskEl = path; TURN.mask = path.getAttribute("mask"); path.setAttribute("mask", "url(#df-tmask)"); }   // (L16) the twin
+  if(mo) mo.takeRecords();
+  need(true);
+}
+function turnUp(e){
+  if(turnOff()) return;
+  const p = PRESS; if(!p || e.pointerId !== p.id) return;
+  PRESS = null;
+  if(LENS.id === e.pointerId) lensLetGo();                         // a lift with no dive: the lens falls (a dive takes it first)
+  if(p.turned) SWALLOW = true;                                     // (L18) one click is swallowed
+  if(p.turned && !p.spent && TURN.phase === "drag"){
+    const T = TURN, from = T.want != null ? T.want : T.s, v = e.type === "pointerup" ? turnVelocity(T.samples, e.timeStamp) : 0;
+    T.want = null; T.coast = Object.assign(turnRelease(from, v, true), { t0: null }); T.phase = "coast";
+    turnCapOff(); need(true);
+  }
+}
+function turnClick(e){
+  if(turnOff()) return;
+  if(!SWALLOW || !(e.detail > 0)) return;
+  const fe = byId("field"); if(!fe || !e.target || !fe.contains(e.target)) return;
+  SWALLOW = false; e.stopPropagation();                            // the click's default is never cancelled
+}
+function turnNow(){
+  const T = TURN, c = T.coast;
+  return { phase: T.phase, turn: T.s, geo: T.geo ? JSON.parse(JSON.stringify(T.geo)) : null, coast: c ? { from: c.from, target: c.target, T: c.T } : null };
 }
 
 /* S10 THE MARKS AND THE PROOF (P2B-2: the mock's marks, extra-deep.js 874-1139 and 1168-1308, renamed df- and re-sourced
@@ -17117,7 +17549,7 @@ const ORBIT_N = 160;
 function layOrbit(){
   const host = byId("orbs"), desk = window.ALMANAC_DESK;
   let svg = byId("df-orbit");
-  const gone = () => { if(svg) svg.remove(); };
+  const gone = () => { orbitWas = null; if(svg) svg.remove(); };
   if(mode !== "gl" || !host || !onField() || fit().c === "phone") return gone();
   const hr = host.getBoundingClientRect(), f = v => v.toFixed(1);
   const cen = desk.worlds.map(w => { const r = w.el.querySelector(".ball").getBoundingClientRect();
@@ -17126,6 +17558,7 @@ function layOrbit(){
   const cx = (cen[0].x + cen[1].x) / 2, cy = (cen[2].y + cen[5].y) / 2, a = Math.abs(cen[1].x - cen[0].x) / 2, b = Math.abs(cen[5].y - cen[2].y) / 2;
   if(!(a > 0 && b > 0)) return gone();
   const n = orbitN([3, 4, 6, 7].map(i => [Math.abs(cen[i].x - cx) / a, Math.abs(cen[i].y - cy) / b]));
+  orbitWas = { cx, cy, a, b, n };                                 // (P4, L13) the turn rides this curve: never solved a second time
   const holes = [], box = (el, p) => { const r = el.getBoundingClientRect(); if(!(r.width > 0 && r.height > 0)) return;
     holes.push(`<rect x="${f(r.left - hr.left - p)}" y="${f(r.top - hr.top - p)}" width="${f(r.width + 2 * p)}" height="${f(r.height + 2 * p)}" rx="3"/>`); };
   cen.forEach(q => {
@@ -17214,6 +17647,7 @@ function readSeats(on, keep){
   } else if(on) paintMarks();
 }
 function proof(on, keep){
+  if(on === undefined ? !proofOn : on) turnExit();                // (P4, L19) PROOF opens on the home seats
   on = on === undefined ? !proofOn : !!on;
   if(on && !onField()) on = false;
   if(on === proofOn) return proofOn;
@@ -17866,7 +18300,7 @@ void main(){
       const bg = S.paper ? DAY_BG : NIGHT_BG;
       g.uniform3f(U.uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
       g.uniform2f(U.uFr, S.front >= 0 ? S.front : -1, V ? V.frY : S.sky.y0);      // .x the arrival's front (P2B-2); .y the canvas's offset (B15)
-      if(V) g.uniform4f(U.uLens, V.lens[0], V.lens[1], V.lens[2], V.lens[3]); else g.uniform4f(U.uLens, 0, 0, 0, 0);
+      if(V) g.uniform4f(U.uLens, V.lens[0], V.lens[1], V.lens[2], V.lens[3]); else g.uniform4f(U.uLens, S.lens[0], S.lens[1], S.lens[2], S.lens[3]);   // (P4) the field's held lens
       g.uniform4f(U.uFx, V ? V.fx[0] : 0, V ? V.fx[1] : 0, 0, S.fresh ? 1 : 0);
       const c = S.cnt;
       const spots = c.spots == null ? 0 : Math.min(c.spots, 32);
@@ -17895,7 +18329,7 @@ function publish(){
     mode: () => mode === "gl" && classUp() ? "gl" : "off", off: () => mode === "gl" && !classUp() ? "class removed" : offWhy,
     decided: () => decided, loop: () => !!raf, frames: () => frames,
     contexts: () => contexts, probe: () => probeRes, cuts: () => cuts,
-    seats: () => seats && JSON.parse(JSON.stringify(seats)), cam: () => camNow(), counts: () => mode === "gl" && classUp() ? countsNow() : null, gpu: () => scene.gpu(),
+    seats: () => seats && JSON.parse(JSON.stringify(seats)), cam: () => camNow(), turn: () => turnNow(), lens: () => ({ i: LENS.i, k: LENS.k }), counts: () => mode === "gl" && classUp() ? countsNow() : null, gpu: () => scene.gpu(),
     loseContext: guard(() => { if(loseExt && !isLost && !final){ loseExt.loseContext(); lost(); } }),
     restoreContext: guard(() => { if(loseExt && isLost && !final) loseExt.restoreContext(); }) });
 }
