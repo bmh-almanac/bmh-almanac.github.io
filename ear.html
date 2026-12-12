@@ -78,6 +78,15 @@ body{background:var(--void);color:var(--ink);font-family:var(--sans);
   margin-top:4px;text-shadow:0 0 14px rgba(var(--key),.5)}
 .big.on .st{color:#10141A}
 .big.on .st .s2{color:#10141A;text-shadow:0 1px 0 rgba(255,255,255,.28)}
+/* EXPORT NOW (his ask 2026-12-12): the day's ear file to Drive on the spot,
+   beside the schedule it shares a file with — so an episode can be talked
+   through right after listening, not at 4 or 10. */
+.exp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  width:min(92vw,680px);margin:10px 0 2px;font:600 10.5px/1.5 var(--mono);letter-spacing:.1em;color:var(--dim);
+  text-align:center;font-variant-numeric:tabular-nums}
+.exp b{color:var(--mid);font-weight:600}
+.exp .door{color:var(--ink);border-color:rgba(232,163,61,.45)}
+.exp .door:disabled{opacity:.55;cursor:default}
 .counts{font:600 11.5px/1.8 var(--mono);letter-spacing:.1em;color:var(--dim);
   text-align:center;font-variant-numeric:tabular-nums slashed-zero}
 .counts b{color:var(--ink);font-weight:600}
@@ -293,6 +302,8 @@ body{background:var(--void);color:var(--ink);font-family:var(--sans);
     </div>
     <div class="counts" id="counts">the ear is off — nothing is heard, nothing is kept</div>
     <div class="feed" id="feed"><div class="none">the trail prints here — take by take, as words are kept</div></div>
+    <div class="exp" id="exp"><span id="expinfo">TO DRIVE · AUTO <b>4:00 PM</b> &amp; <b>10:00 PM</b> ET</span>
+      <button class="door" id="expbtn" title="write today's ear file to Drive now — the same file the 4 and 10 o'clock exports write">EXPORT NOW</button></div>
     <div class="law">WORDS ARE KEPT · AUDIO IS DESTROYED ON ARRIVAL · THE SAME TAP IS THE MUTE<br>
       LEAVING THIS PAGE CLOSES THE EAR — A CALL, ANOTHER APP, A DARK SCREEN. IT COMES BACK ON WHEN THE PAGE IS YOURS AGAIN.<br>
       ⚑ MARKS WHAT HIT YOU · TALK PAUSES THE EAR AND KEEPS YOUR WHY — NOTHING ANSWERS<br>
@@ -1178,6 +1189,37 @@ function talkResume(){
   loadMarks();
 }
 $("talkbtn").addEventListener("click", () => { E.talking ? talkDone("done") : talkStart(); });
+/* EXPORT NOW: the Mac runs the very export the schedule runs (same Drive
+   folder, same "<date> ear.md"); this page only asks and says what landed.
+   The ear keeps listening the whole time — the tap never leaves the page. */
+const clock12 = iso => { const d = new Date(iso);
+  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+function paintExp(st){
+  if(!st || !st.schedule) return;
+  const last = [st.last_hand, st.last_scheduled].filter(r => r && r.ok)
+    .sort((a, b) => (a.at < b.at ? 1 : -1))[0];
+  $("expinfo").innerHTML = `TO DRIVE · AUTO <b>${st.schedule.join("</b> &amp; <b>")}</b> ${st.zone || "ET"}` +
+    (last ? ` · LAST <b>${clock12(last.at)}</b>${last.by === "hand" ? " BY HAND" : ""}` : "");
+}
+async function loadExp(){
+  try{ const r = await fetch(url("/api/listening/export"), { headers: hdr() });
+       if(r.ok) paintExp(await r.json()); }catch(_){}
+}
+$("expbtn").addEventListener("click", async () => {
+  const b = $("expbtn"); if(b.disabled) return;
+  b.disabled = true; b.textContent = "EXPORTING…";
+  try{
+    const r = await fetch(url("/api/listening/export"), { method: "POST", headers: hdr({ "Content-Type": "application/json" }), body: "{}" });
+    const j = await r.json().catch(() => ({}));
+    if(r.ok && j.ok){
+      const file = (j.written && j.written.slice(-1)[0]) || `${j.day} ear.md`;
+      toast(`exported — ${file} is in Drive · ${j.flags ?? 0} flag${j.flags === 1 ? "" : "s"}, ${j.takes ?? 0} takes`);
+    } else {
+      toast(j.error ? `export didn't land — ${j.error}` : `export didn't land — the Mac answered ${r.status}`);
+    }
+  }catch(e){ toast("export didn't land — the Mac did not answer"); }
+  finally{ b.disabled = false; b.textContent = "EXPORT NOW"; loadExp(); }
+});
 $("tosc").addEventListener("click", () => { location.href = "companion.html"; });
 $("todesk").addEventListener("click", () => { location.href = "desk.html"; });
 /* his standing intent: if the ear was on when this page last closed, it
@@ -1186,6 +1228,7 @@ if(localStorage.getItem(FLAG) === "1") arm();
 paint();
 pullTrail();   // the day's trail meets him on open, armed or not
 loadPages();   // and the lamp says whether a page is waiting
+loadExp();     // the export schedule and when the day's file last went to Drive
 /* what a dead zone left held — even from a page that was killed — goes the
    moment the page is back and again whenever the phone says it is online */
 holdCount().then(n => { if(n) drain(); });
