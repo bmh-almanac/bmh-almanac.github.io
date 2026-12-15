@@ -3392,6 +3392,14 @@ body.deep #deepborn .df-glint::before,body.deep #deepborn .df-glint::after{conte
 body.deep #deepborn .df-glint::after{transform:rotate(90deg)}
 :root.paper body.deep #deepborn .df-glint::before,:root.paper body.deep #deepborn .df-glint::after{background:linear-gradient(90deg,rgba(30,48,86,0) 0,rgba(30,48,86,.55) 30%,#14203A 50%,rgba(30,48,86,.55) 70%,rgba(30,48,86,0) 100%)}
 :root.paper body.deep #deepborn .df-glint{background:radial-gradient(circle,#14203A 0,rgba(30,48,86,.6) 7%,rgba(30,48,86,0) 26%)}
+/* ══ DEEP FIELD · THE CARD BECOMES THE LIGHT (card #584, port step P5-W1). #deepcard is made at a close in THE WORK's room, a child
+   of #stage after #room, and removed at its end: at rest it does not exist and no rule here matches anything. The edge is the 1 px
+   line alone (no glow); the bead's size and halo are set from FEED.CARD by the module ══ */
+body.deep #deepcard{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:visible}
+body.deep #deepcard .df-cclip{position:absolute;left:0;top:0;overflow:hidden}
+body.deep #deepcard .df-cedge{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid rgb(255,247,230);background:none;box-shadow:none;filter:none}
+body.deep #deepcard .df-cbead{position:absolute;left:0;top:0;border-radius:50%;background:rgb(255,247,230)}
+body.deep #deepcard .df-ctail{position:absolute;left:0;top:0;width:2px;margin-left:-1px;background:linear-gradient(to bottom,rgba(255,247,230,.75),rgba(255,247,230,0))}
 </style>
 </head>
 <body>
@@ -16134,6 +16142,8 @@ const FEED = Object.freeze({ IGNITE: 120, FALL: 760, KINDLE: 60, TRAIN_N: 6, GAP
   SWELL: 1.12, SWELL_STEP: .01, SWELL_MAX: 1.15, RING_MS: 900, RING_MAX: 3, RING_PAD: 60, WG: 1, WG_UP: 90, WG_DOWN: 260,
   MARKG: 1.6, MARKD: .6, GLINT: 300, RISE: 600, MARK_HOLD: 2000, MARK_OUT: 500, MARK_GONE: 580, NOTCH: 2000,
   SW: Object.freeze({ k: .10, min: 28, max: 64, a0: .20, a1: .12, fade: .6 }), TICK: 14, QUEUE: 24, SEEN: .35, LOOK: 240, DOCKET: 6,
+  CARD: Object.freeze({ swell: 120, leave: 220, fly: 420, bead: 6, halo: 12, tail: 28, clear: 24, runV: 1.6, runMin: 260,   // (P5-W1, C2) the card's light
+    runMax: 520, after: 300, sunIn: 80, sun: 1, notch: 700, still: 1000, z: .6 }),
   HOT: Object.freeze({ night: Object.freeze(["#FFFFFF", "#FFF6E2", "#FFDCA2"]), paper: Object.freeze(["#FFF7DA", "#F7CB68", "#C98F22"]) }),
   AMB_DAY: Object.freeze(["#F0A632", "#B86A00", "#6E3C00"]), INK: "rgb(48,69,107)" });
 const noKeys = o => { for(const k in o) return false; return true; };   // (P5-1, RC-3) an empty map, asked without making an array
@@ -16317,6 +16327,46 @@ function rideOf(h, g, steps){
   let x = [h[0], h[1]];
   for(let k = 0; k < (steps || 5); k++){ const dd = swellM(x, g); x = [h[0] + dd[0], h[1] + dd[1]]; }
   return x;
+}
+/* (P5-W1, card #584) THE CARD BECOMES THE LIGHT: three pure parts (P5-W1-RULINGS C2). Plain numbers only, in the viewport's css px:
+   rects.card { left, top, width, height } (the card's border box), rects.col { left, top, right, bottom } (its column), rects.btn
+   [x, y] (the button's centre, read once at the event); geo.G the room's geometry as the camera last drew it (cam.G: { cx, cy, r,
+   sun }), geo.ox the canvas's left, geo.card and geo.col the rects as last read (frozen from tc on). No clock, no DOM: t is handed in.
+   cardPlan at the start; cardLand ONCE, in the first frame with t >= land; cardPose every frame. */
+const cardLimb = (G, x) => G.cy - Math.sqrt(Math.max(0, G.r * G.r - (x - G.cx) * (x - G.cx)));   // the limb's y over x
+function cardPlan(rects, geo){
+  const CF = FEED.CARD, k = rects.card, b = rects.btn, land = CF.leave + CF.fly;
+  const off = [b[0] - k.left, b[1] - k.top], sy = b[1], ey = cardLimb(geo.G, b[0]) + 1.2;   // E: ON the lane's line, 1.2 px inside the limb
+  const out = y => Math.hypot(Math.max(k.left - b[0], 0, b[0] - k.left - k.width), Math.max(k.top - y, 0, y - k.top - k.height));
+  let tc = land;                                                  // the clear moment: never after the landing
+  if(out(ey) >= CF.clear){
+    let lo = 0, hi = 1;                                           // u along S to E (u = p squared): the head's first point clear px out
+    for(let i = 0; i < 60; i++){ const m = (lo + hi) / 2; if(out(sy + (ey - sy) * m) >= CF.clear) hi = m; else lo = m; }
+    tc = CF.leave + CF.fly * Math.sqrt(hi);
+  }
+  return { off, tc, land };
+}
+/* the landing record, fixed once: x0 (E's x in that frame), dist (to the room sun's x), run (the glint's time along the limb),
+   at (that frame's own t, at >= land: the lane counts from it, so it is born on the bead's x at any frame phase; C12 L-1) */
+function cardLand(plan, geo, t){
+  const CF = FEED.CARD, x0 = geo.card.left + plan.off[0], dist = Math.abs(geo.G.sun[0] - x0);
+  return { x0, dist, run: clamp(dist / CF.runV, CF.runMin, CF.runMax), at: t };
+}
+/* one frame's pose at t (ms from the first tick): the edge { a, l, t, w, h }, the bead { x, y, s, tail } until the landing, then
+   the lane [x in the canvas's css px, z, w] read from the landing record (never from geo); end: the first t of THE END */
+function cardPose(plan, lnd, t, geo){
+  const CF = FEED.CARD, k = geo.card, sx = k.left + plan.off[0], sy = k.top + plan.off[1], land = plan.land;
+  const edge = { a: t < CF.leave ? 1 : t >= plan.tc ? 0 : 1 - (t - CF.leave) / (plan.tc - CF.leave), l: k.left, t: k.top, w: k.width, h: k.height };
+  if(t < land){
+    const ey = cardLimb(geo.G, sx) + 1.2, f = t < CF.leave ? 0 : (t - CF.leave) / CF.fly, y = sy + (ey - sy) * f * f;
+    return { edge, bead: { x: sx, y, s: clamp(t / CF.swell, 0, 1), tail: Math.min(CF.tail, Math.abs(y - sy)) }, lane: null, end: false };
+  }
+  if(!lnd) throw new Error("cardPose: a pose at the landing with no landing record");
+  const run = lnd.run, ta = lnd.at + run, p = run > 0 ? clamp((t - lnd.at) / run, 0, 1) : 1, sunX = geo.G.sun[0];   // (C12 L-1) from the landing frame's t
+  const x = lnd.x0 + (sunX - lnd.x0) * (1 - (1 - p) * (1 - p));
+  const z = t < ta ? CF.z : CF.z * clamp(1 - (t - ta) / CF.after, 0, 1);
+  const w = t < ta ? 0 : t < ta + CF.sunIn ? CF.sun * (t - ta) / CF.sunIn : CF.sun * clamp(1 - (t - ta - CF.sunIn) / CF.notch, 0, 1);
+  return { edge, bead: null, lane: [x - geo.ox, z, w], end: t >= ta + CF.sunIn + CF.notch };
 }
 /* ── END OF THE PURE PARTS ── */
 
@@ -17118,7 +17168,7 @@ function follow(){
   on(window, "almanac:temp", e => { const d = e.detail || {}; S.hot = !!d.hot; S.err = !!d.err; if(mode === "gl"){ quiet(); if(proofOn) paintProof(); } need(); });
   on(window, "almanac:enter-pre", e => { feedFinish(true); proof(false, true); if(mode === "gl") camIn(e.detail || {}); if(!turnOff()) turnExit(); });   // (P3A) the camera follows the page; (P4, Q7) then the turn home
   on(window, "almanac:enter", e => { if(mode === "gl") roomIn((e.detail || {}).i); });
-  on(window, "almanac:home-pre", () => { if(mode === "gl") camHome(); if(!turnOff()) turnExit(); });
+  on(window, "almanac:home-pre", () => { cardEnd(); if(mode === "gl") camHome(); if(!turnOff()) turnExit(); });   // (P5-W1, C6) the card's light first
   on(window, "almanac:home", () => { if(mode === "gl"){ home(); need(); } });
   on(window, "almanac:settle-pre", () => { if(turnOff()) return; turnExit(); });   // (P4, L20) a turned world home before it is measured
   on(window, "almanac:closed", feedClosed);                       // (P5-1, L12) a close: one token, its ref only compared
@@ -17169,8 +17219,12 @@ function carry(j, v){
    sheets and PROOF closed */
 function fieldFree(){
   const desk = window.ALMANAC_DESK, st = byId("stage");
-  return !turnOff() && desk.active() === null && !(st && st.classList.contains("entered")) && !cam && !desk.sys() && !desk.docketOpen()
-    && SHEETS.every(id => { const e = byId(id); return !e || e.hidden; }) && !proofOn;
+  return !turnOff() && desk.active() === null && !(st && st.classList.contains("entered")) && !cam && !desk.sys()
+    && sheetsShut() && !proofOn;
+}
+/* (P5-W1, C1) the docket and the four sheets closed: ONE function, fieldFree and the card's light both ask it */
+function sheetsShut(){
+  return !window.ALMANAC_DESK.docketOpen() && SHEETS.every(id => { const e = byId(id); return !e || e.hidden; });
 }
 function turnGate(press){   // press: asked at a press and at the threshold (a glide, a failed read: no NEW turn)
   return fieldFree() && motionOK() && arrived && S.arrive == null && (!press || (!gliding() && !S.err));
@@ -18070,6 +18124,7 @@ function feedHanded(h){
 function feedClosed(e){
   if(turnOff()) return;
   const d = e && e.detail, ref = d ? d.ref : null, desk = window.ALMANAC_DESK;
+  cardGo(ref);                                                    // (P5-W1, C1) the card's light: never the token, never a return out of here
   if(ref == null || FD.q.length >= FEED.QUEUE) return;
   const row = rowOf((desk.served() || {}).hand, ref); if(!row) return;
   const st = desk.state() || {};
@@ -18140,6 +18195,7 @@ function feedStep(now){
   }
   const r = FD.train ? feedFly(now) : feedLaunch(now);
   if(r === 2) canvasK = true; else if(r === 3) sharp = true; else if(r === 1) dom = true;
+  const rc = cardStep(now); if(rc === 3) sharp = true; else if(rc === 1) dom = true;   // (P5-W1, C4) the card: DOM or SHARP, never 2
   if(FD.owed){ FD.owed = false; sharp = true; }
   const fk = canvasK ? 2 : sharp ? 3 : dom ? 1 : 0;
   if(fk === 2) more = true;
@@ -18361,6 +18417,7 @@ function feedStill(ready){
 }
 /* (L20) THE END of a train (cut: the marks go too). It leaves one draw owed; safe twice; its last statement wakes what waits */
 function feedFinish(cut){
+  cardEnd();                                                      // (P5-W1, C6) first: every end of the feed ends the card's light
   const T = FD.train;
   let ended = !!T || FD.rising.size > 0 || S.flash !== 0 || S.ringFar !== 0;
   if(T){
@@ -18398,6 +18455,96 @@ function feedTeardown(){
   S.flash = 0; S.notch = 0; S.swell = 1; S.rings = [-1, -1, -1]; S.ringFar = 0; S.wg = ZERO8.slice(); S.starGain = {};
   FD.rising.clear(); FD.dealt = null; FD.owed = false; FD.still = false; FD.look = 0; FD.born = [];
 }
+/* (P5-W1, card #584) THE CARD BECOMES THE LIGHT (P5-W1-RULINGS C1 to C8): a close in THE WORK's room answers his hand. It never
+   reads or changes FD.q (the token is pushed as before, whatever this did); nothing is built from the ref; no listener of its own. */
+FD.card = null; S.rm = [-1, 0, 0, 0];
+/* (C2) the ONE writer of the room's lane, uRm on a camera frame: [world, x in the canvas's css px, z the glint, w the sun's notch] */
+function roomLane(i, x, z, w){ S.rm = [i, x, z, w]; }
+/* (C1, C5) the gates asked at the start and by every frame of a standing card (motion apart: the still form stands without it) */
+function cardGate(){
+  return !turnOff() && !!cam && cam.move === null && !!cam.G && inRoom() && KEYS[cam.i] === "work" && !paperNow() && !document.hidden && sheetsShut();
+}
+const cardBox = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
+const colBox = r => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+/* (C1) at almanac:closed, in feedClosed before the token's own returns: one at a time; the button found by comparison only */
+function cardGo(ref){
+  cardEnd();
+  if(ref == null || !cardGate()) return;
+  const room = byId("room"), want = String(ref);
+  if(!room || room.parentElement !== byId("stage")) return;
+  const btn = [...room.querySelectorAll(".closer[data-close]")].find(b => b.isConnected && b.dataset.close === want);
+  const kc = btn && btn.closest(".kc"), col = btn && btn.closest(".cards");
+  if(!kc || !col) return;
+  const br = btn.getBoundingClientRect(), cr = col.getBoundingClientRect(), CF = FEED.CARD;
+  if(!(br.left >= cr.left && br.right <= cr.right && br.top >= cr.top && br.bottom <= cr.bottom
+    && br.left >= 0 && br.top >= 0 && br.right <= innerWidth && br.bottom <= innerHeight)) return;
+  if(!motionOK()){                                                // (C7) THE STILL FORM: the room's sun one notch up, one sharp draw, one timer
+    roomLane(cam.i, 0, 0, CF.sun);
+    FD.card = { form: 2, t: null, timer: setTimeout(guard(cardEnd), CF.still) };
+    FD.owed = true; need(true); return;
+  }
+  const kr = kc.getBoundingClientRect(), o = canvas.getBoundingClientRect(), rk = { card: cardBox(kr), col: colBox(cr) };
+  const plan = cardPlan({ card: rk.card, col: rk.col, btn: [br.left + br.width / 2, br.top + br.height / 2] }, { G: cam.G, ox: o.left, card: rk.card, col: rk.col });
+  const host = document.createElement("div"), clip = document.createElement("i"), edge = document.createElement("i");
+  const bead = document.createElement("i"), tail = document.createElement("i");
+  host.id = "deepcard"; host.setAttribute("aria-hidden", "true");
+  clip.className = "df-cclip"; edge.className = "df-cedge"; bead.className = "df-cbead"; tail.className = "df-ctail";
+  edge.style.borderRadius = getComputedStyle(kc).borderRadius; edge.style.opacity = "0";
+  bead.style.width = bead.style.height = CF.bead + "px"; bead.style.margin = (-CF.bead / 2) + "px 0 0 " + (-CF.bead / 2) + "px";
+  bead.style.boxShadow = "0 0 " + CF.halo + "px " + (CF.halo / 4) + "px rgba(255,247,230,.8)"; bead.style.transform = "scale(0)";
+  tail.style.height = "0px";
+  clip.appendChild(edge); host.append(clip, tail, bead); room.after(host);
+  FD.card = { form: 1, kc, col, plan, lnd: null, t0: null, t: 0, rk, host, clip, edge, bead, tail, drawn: false, buzzed: false, timer: 0 };
+  need(true);
+}
+/* (C3, C4, C5) one frame of a standing card, in feedStep after the train's step: READS FIRST, then the pose, then the writes.
+   1 (DOM) before the landing, 3 (SHARP) from it to its end; never 2, never more */
+function cardStep(now){
+  const K = FD.card;
+  if(!K) return 0;
+  if(K.form !== 1){ if(!cardGate()) cardEnd(); return 0; }
+  if(K.t0 == null) K.t0 = now;                                    // t0 in the tick: the stepped clock drives t
+  const t = K.t = now - K.t0, reading = t < K.plan.tc;
+  if(!cardGate() || !motionOK() || (reading && !K.kc.isConnected)){ cardEnd(); return 0; }
+  const o = canvas.getBoundingClientRect(), dk = K.host.getBoundingClientRect();
+  if(reading) K.rk = { card: cardBox(K.kc.getBoundingClientRect()), col: colBox(K.col.getBoundingClientRect()) };   // from tc on: no card read
+  const geo = { G: cam.G, ox: o.left, card: K.rk.card, col: K.rk.col };
+  if(t >= K.plan.land && !K.lnd) K.lnd = cardLand(K.plan, geo, t);   // ONCE, first, in the landing frame, handed its t (C12 L-1)
+  const p = cardPose(K.plan, K.lnd, t, geo);
+  if(p.end){ cardEnd(); return 0; }
+  const c = geo.col, e = p.edge, px = v => v.toFixed(2) + "px";
+  K.clip.style.left = px(c.left - dk.left); K.clip.style.top = px(c.top - dk.top);
+  K.clip.style.width = px(Math.max(0, c.right - c.left)); K.clip.style.height = px(Math.max(0, c.bottom - c.top));
+  K.edge.style.left = px(e.l - c.left); K.edge.style.top = px(e.t - c.top); K.edge.style.width = px(e.w); K.edge.style.height = px(e.h);
+  K.edge.style.opacity = e.a.toFixed(4);
+  if(p.bead){
+    const b = p.bead;
+    K.bead.style.transform = "translate(" + px(b.x - dk.left) + ", " + px(b.y - dk.top) + ") scale(" + b.s.toFixed(4) + ")";
+    K.tail.style.transform = "translate(" + px(b.x - dk.left) + ", " + px(b.y - dk.top) + ")"; K.tail.style.height = px(b.tail);
+    if(b.s > 0) K.drawn = true;
+    need(true); return 1;
+  }
+  if(K.bead){ K.bead.remove(); K.tail.remove(); K.bead = K.tail = null; }   // the bead is gone in the landing frame
+  roomLane(cam.i, p.lane[0], p.lane[1], p.lane[2]);
+  if(!K.buzzed){ K.buzzed = true; if(K.drawn) feedBuzz(); }       // (W5 in a room) once, and only for a bead an earlier frame drew
+  need(true); return 3;
+}
+/* (C6) ONE END, and it owes a frame; with nothing standing it changes nothing (safe twice) */
+function cardEnd(){
+  const K = FD.card, host = byId("deepcard"), r = S.rm;
+  if(!K && !host && r[0] === -1 && r[1] === 0 && r[2] === 0 && r[3] === 0) return;
+  roomLane(-1, 0, 0, 0);
+  if(host) host.remove();
+  if(K && K.timer) clearTimeout(K.timer);
+  FD.card = null; FD.owed = true; need(true);
+}
+/* (C8) the report: numbers only, nothing of the ref */
+function cardNow(){
+  const K = FD.card, CF = FEED.CARD;
+  if(!K) return null;
+  if(K.form !== 1) return Object.freeze({ form: 2, t: null, tc: null, land: null, end: null });
+  return Object.freeze({ form: 1, t: K.t, tc: K.plan.tc, land: K.plan.land, end: K.lnd ? K.lnd.at + K.lnd.run + CF.sunIn + CF.notch : null });   // (C12 L-1) end from at
+}
 /* (L22) read only, frozen; nothing in it that counts() does not already serve; no ref, no title */
 function feedNow(){
   const T = FD.train, waiting = FD.q.filter(t => t.st === "waiting").length, ready = FD.q.filter(isReady).length, h = scene.handed();
@@ -18406,7 +18553,7 @@ function feedNow(){
     train: T ? T.plan.n : 0, t: T ? +T.t.toFixed(2) : null, kind: ["none", "dom", "canvas", "sharp"][FD.kind] || "none", seen: !turnOff() && feedSeen(),
     flash: S.flash, notch: S.notch, swell: S.swell, rings: S.rings.slice(), ringFar: S.ringFar, wg: S.wg.slice(), give: FD.give.slice(),
     held: h && h.held ? h.held : 0, owed: FD.owed, seats: T ? T.plan.flights.map(f => [+(f.x - off[0]).toFixed(2), +(f.y - off[1]).toFixed(2)]) : [],
-    born: FD.born.map(b => ({ k: b.k, at: b.at, byRing: b.byRing })), marks: document.querySelectorAll("#deepborn .df-born").length });
+    born: FD.born.map(b => ({ k: b.k, at: b.at, byRing: b.byRing })), marks: document.querySelectorAll("#deepborn .df-born").length, card: cardNow() });
 }
 
 /* S7 THE SCENE (P2B-1: the mock's renderer, extra-deep.js, moved by function and re-sourced from S only).
@@ -18980,7 +19127,7 @@ void main(){
       g.uniform2f(U.uFr, S.front >= 0 ? S.front : -1, V ? V.frY : S.sky.y0);      // .x the arrival's front (P2B-2); .y the canvas's offset (B15)
       if(V) g.uniform4f(U.uLens, V.lens[0], V.lens[1], V.lens[2], V.lens[3]); else g.uniform4f(U.uLens, S.lens[0], S.lens[1], S.lens[2], S.lens[3]);   // (P4) the field's held lens
       g.uniform4f(U.uFx, V ? V.fx[0] : 0, V ? V.fx[1] : 0, V ? 0 : S.flash, S.fresh ? 1 : 0);   // (P5-1, L18) z: the flash, on the field only
-      if(V){ g.uniform4f(U.uRg, -1, -1, -1, 0); g.uniform4f(U.uRm, -1, 0, 0, 0); }
+      if(V){ g.uniform4f(U.uRg, -1, -1, -1, 0); g.uniform4f(U.uRm, S.rm[0], S.rm[1], S.rm[2], S.rm[3]); }   // (P5-W1, C8) the room's lane: [-1, 0, 0, 0] at rest
       else { g.uniform4f(U.uRg, S.rings[0], S.rings[1], S.rings[2], S.ringFar); g.uniform4f(U.uRm, -1, 0, 0, S.notch); }
       const sbx = !V && S.skyBox ? S.skyBox : [0, 0, S.w, S.h]; g.uniform4f(U.uBx, sbx[0], sbx[1], sbx[2], sbx[3]);
       const c = S.cnt;
