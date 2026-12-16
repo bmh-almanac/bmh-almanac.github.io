@@ -3400,6 +3400,11 @@ body.deep #deepcard .df-cclip{position:absolute;left:0;top:0;overflow:hidden}
 body.deep #deepcard .df-cedge{position:absolute;left:0;top:0;box-sizing:border-box;border:1px solid rgb(255,247,230);background:none;box-shadow:none;filter:none}
 body.deep #deepcard .df-cbead{position:absolute;left:0;top:0;border-radius:50%;background:rgb(255,247,230)}
 body.deep #deepcard .df-ctail{position:absolute;left:0;top:0;width:2px;margin-left:-1px;background:linear-gradient(to bottom,rgba(255,247,230,.75),rgba(255,247,230,0))}
+/* ══ DEEP FIELD · THE WEIGHT (card #584, port step P5-W2). Form (b), bodies only: while a swing stands (#field[data-swing], set by
+   the feed before its first offset and removed after its last) the .orb keeps its place and its bodies take the carrier's offset;
+   the name and the caption never move. At rest no rule here matches anything ══ */
+body.deep #field[data-swing] .orb:not(.sysorb){transform:translate(-50%,-50%)}
+body.deep #field[data-swing] .orb:not(.sysorb) > :is(.ball,.df-k,svg.df-m){translate:var(--tx,0px) var(--ty,0px)}
 </style>
 </head>
 <body>
@@ -16144,6 +16149,7 @@ const FEED = Object.freeze({ IGNITE: 120, FALL: 760, KINDLE: 60, TRAIN_N: 6, GAP
   SW: Object.freeze({ k: .10, min: 28, max: 64, a0: .20, a1: .12, fade: .6 }), TICK: 14, QUEUE: 24, SEEN: .35, LOOK: 240, DOCKET: 6,
   CARD: Object.freeze({ swell: 120, leave: 220, fly: 420, bead: 6, halo: 12, tail: 28, clear: 24, runV: 1.6, runMin: 260,   // (P5-W1, C2) the card's light
     runMax: 520, after: 300, sunIn: 80, sun: 1, notch: 700, still: 1000, z: .6 }),
+  SWING: Object.freeze({ k: .28, T: 560, tau: 240, floor: 7, cap: 16, far: .4, knee: 1.5, after: 600, home: .25, wall: 1, seat: .06, grid: 1 }),   // (P5-W2, C1) the weight
   HOT: Object.freeze({ night: Object.freeze(["#FFFFFF", "#FFF6E2", "#FFDCA2"]), paper: Object.freeze(["#FFF7DA", "#F7CB68", "#C98F22"]) }),
   AMB_DAY: Object.freeze(["#F0A632", "#B86A00", "#6E3C00"]), INK: "rgb(48,69,107)" });
 const noKeys = o => { for(const k in o) return false; return true; };   // (P5-1, RC-3) an empty map, asked without making an array
@@ -16248,6 +16254,79 @@ function fallPick(x0, y0, sun, core, tx, ty, wx, wy, boxes){
 /* (L15) the ring: R(e) and the time it reaches d */
 const ringR = (P, e) => P.R0 + (P.R1 - P.R0) * (1 - (1 - e) * (1 - e));
 function reachOf(P, d){ const q = (d - P.R0) / (P.R1 - P.R0); return q <= 0 ? 0 : q >= 1 ? null : (1 - Math.sqrt(1 - q)) * FEED.RING_MS; }
+/* (P5-W2, card #584) THE WEIGHT: the ring moves the worlds (P5-W2-RULINGS C1, C2). Pure: css px, the train's ms and FEED.SWING's
+   numbers; no clock, no DOM. As the ring's line reaches a world's near limb, its bodies swing away from the sun and settle home. */
+/* the swing u ms after a kick, A its first peak (the first peak, at UPK = T/(2 pi) atan(2 pi tau/T), is exactly A; both derived) */
+function swingX(u, A){
+  const W = FEED.SWING, upk = W.T / (2 * Math.PI) * Math.atan(2 * Math.PI * W.tau / W.T), nrm = Math.sin(2 * Math.PI * upk / W.T) * Math.exp(-upk / W.tau);
+  return u < 0 ? 0 : A * Math.sin(2 * Math.PI * u / W.T) * Math.exp(-u / W.tau) / nrm;
+}
+/* the amplitude from the drawn radius r, the centre's distance d to the sun's centre and plan()'s far: the cap wins (never clamp()) */
+function ampOf(r, d, far){ const W = FEED.SWING; return Math.min(W.cap, Math.max(W.floor, W.k * r * (1 - W.far * d / far))); }
+/* the ring knee: x up to A, then a tanh toward knee x A, the sign kept (slope 1 at A) */
+function ringKnee(x, A){
+  const a = Math.abs(x), c = FEED.SWING.knee - 1;
+  return !(A > 0) || a <= A ? x : Math.sign(x) * A * (1 + c * Math.tanh((a / A - 1) / c));
+}
+/* the hold on one component, L the room toward the wall it faces: x up to L/2, then a tanh toward L; 0 with no room (Infinity: x) */
+function glassHold(x, L){
+  if(!(L > 0)) return 0;
+  const a = Math.abs(x), h = L / 2;
+  return a <= h ? x : Math.sign(x) * (h + h * Math.tanh((a - h) / h));
+}
+/* THE ROOMS of one world from plain rects { l, t, r, b, w, h } read at rest (viewport css px): its bodies (.ball, .df-k, svg.df-m and
+   that svg's children), its labels (.name, .sig) and the sky box (#orbs); a box is skipped only when its width AND its height are 0.
+   glass: the bodies' union B to the sky's four edges. label: per side the least gap - wall over the labels lying wholly beyond that
+   side of B, never under 0, Infinity where none faces; a label wholly beyond no side meets B: label 0 on every side (meets true) */
+function roomsOf(bodies, labels, sky, wall){
+  const live = q => !!q && (q.w !== 0 || q.h !== 0);
+  let B = null;
+  bodies.filter(live).forEach(q => { B = B ? { l: Math.min(B.l, q.l), t: Math.min(B.t, q.t), r: Math.max(B.r, q.r), b: Math.max(B.b, q.b) } : { l: q.l, t: q.t, r: q.r, b: q.b }; });
+  if(!B) return { glass: { l: 0, r: 0, t: 0, b: 0 }, label: { l: 0, r: 0, t: 0, b: 0 }, meets: false };
+  const glass = { l: B.l - sky.l, r: sky.r - B.r, t: B.t - sky.t, b: sky.b - B.b }, label = { l: Infinity, r: Infinity, t: Infinity, b: Infinity };
+  let meets = false;
+  labels.filter(live).forEach(q => {
+    const gap = { b: q.t >= B.b ? q.t - B.b : null, t: q.b <= B.t ? B.t - q.b : null, r: q.l >= B.r ? q.l - B.r : null, l: q.r <= B.l ? B.l - q.r : null };
+    if(gap.b == null && gap.t == null && gap.r == null && gap.l == null){ meets = true; return; }
+    ["l", "r", "t", "b"].forEach(sd => { if(gap[sd] != null) label[sd] = Math.min(label[sd], Math.max(0, gap[sd] - wall)); });
+  });
+  return { glass, label: meets ? { l: 0, r: 0, t: 0, b: 0 } : label, meets };
+}
+/* THE OFFSET of world i at train time t, with no home cut: the kicks' terms summed, then the knee; along u; each component held on
+   its side (x: r when x >= 0, else l; y: b when y >= 0, else t) by the label wall both ways and by the glass on the forward swing only */
+function swingOff(sw, i, t){
+  const A = sw.A[i], u = sw.u[i], G = sw.glass[i], Lb = sw.label[i];
+  const s = ringKnee(sw.kicks[i].reduce((a, k) => a + swingX(t - k, A), 0), A), x = s * u[0], y = s * u[1];
+  const lx = x >= 0 ? (s > 0 ? Math.min(G.r, Lb.r) : Lb.r) : (s > 0 ? Math.min(G.l, Lb.l) : Lb.l);
+  const ly = y >= 0 ? (s > 0 ? Math.min(G.b, Lb.b) : Lb.b) : (s > 0 ? Math.min(G.t, Lb.t) : Lb.t);
+  return [glassHold(x, lx), glassHold(y, ly)];
+}
+/* the pose's swing of world i: [0, 0] before its first kick and from its home on */
+function swingAt(sw, i, t){
+  const ks = sw.kicks[i], h = sw.home[i];
+  return !ks.length || t < Math.min(...ks) || (h != null && t >= h) ? [0, 0] : swingOff(sw, i, t);
+}
+/* the plan's swing, per world: A, u (the unit from the sun's seat to the world's, at the launch; [0, 0] when d is 0), the rooms
+   (geo.rooms; absent, no wall is known: Infinity on every side), the kicks (each ringed flight's tl + the ring's reach of the NEAR
+   LIMB, max(0, d - r); none when A is under home), home (THE FIRST t on the grid from ceil(last kick + after) whose offset is under
+   home; the search ends by the last kick + 1500 ms, where every ring's term is under .155 px) */
+function swingPlan(P, geo){
+  const W = FEED.SWING, sun = geo.sun, open = { l: Infinity, r: Infinity, t: Infinity, b: Infinity };
+  const sw = { A: [], u: [], glass: [], label: [], kicks: [], home: [] };
+  geo.worlds.forEach((q, i) => {
+    const d = Math.hypot(q.x - sun.x, q.y - sun.y), A = ampOf(q.r, d, P.far), rm = geo.rooms ? geo.rooms[i] : null, e = reachOf(P, Math.max(0, d - q.r));
+    sw.A.push(A); sw.u.push(d > 0 ? [(q.x - sun.x) / d, (q.y - sun.y) / d] : [0, 0]);
+    sw.glass.push(rm ? rm.glass : open); sw.label.push(rm ? rm.label : open);
+    sw.kicks.push(A < W.home || e == null ? [] : P.flights.filter(f => f.ring).map(f => f.tl + e));
+  });
+  sw.home = sw.kicks.map((ks, i) => {
+    if(!ks.length) return null;
+    const last = Math.max(...ks), stop = last + 1500;          // the search's end, 1500 ms past the last kick (C2)
+    for(let t = Math.ceil(last + W.after); t <= stop; t += W.grid){ const v = swingOff(sw, i, t); if(Math.hypot(v[0], v[1]) < W.home) return t; }
+    return stop;
+  });
+  return sw;
+}
 /* THE PLAN, pure. flights: [{ i, x, y, tx, ty, star, place }] (canvas px; place: the star's home when placeOK, else null);
    geo: { sun, core, box: [x0, y0, x1, y1], worlds: [{ x, y, r }], ink: [boxes] } */
 function plan(flights, geo){
@@ -16271,6 +16350,7 @@ function plan(flights, geo){
     P.flights.push(g);
   });
   P.tFirst = n ? Math.min(...P.flights.map(g => g.tl)) : 0; P.end = end;
+  P.sw = swingPlan(P, geo); P.sw.home.forEach(h => { if(h != null) P.end = Math.max(P.end, h); });   // (P5-W2, C2) the weight; the end at the last home
   return P;
 }
 /* THE POSE at t ms on the train's clock, pure. K: { d } the moonlet's width */
@@ -16306,6 +16386,7 @@ function pose(P, t, K){
   rs.sort((a, b) => b - a);
   out.rings = [0, 1, 2].map(q => rs[q] == null ? -1 : rs[q]); out.ringFar = rs.length ? P.far : 0;
   out.swell = 1 + (P.peak - 1) * out.flash;
+  out.swing = P.sw ? P.sw.A.map((_, i) => swingAt(P.sw, i, t)) : [0, 0, 0, 0, 0, 0, 0, 0].map(() => [0, 0]);   // (P5-W2, C2)
   return out;
 }
 /* (L18, L19) THE SWELL's JS twin: the displacement at p (the shader's swellAt is p minus it); g = { sun, c0, box, rings: [3], far } */
@@ -16555,6 +16636,7 @@ function paint(moving, now){
   S.sun = core ? seatOf(core.getBoundingClientRect(), o) : { x: 0, y: 0, r: 0 };
   S.worlds = desk.worlds.map((w, i) => Object.assign(seatOf(w.el.querySelector(".ball").getBoundingClientRect(), o),
     { hue: hues[i] }));
+  S.off = desk.worlds.map((w, j) => carried[j] ? [carried[j][0], carried[j][1]] : [0, 0]);   // (P5-W2, C4) the offsets the seats were read with
   /* (P2B-1) the rest of the frame's state, read from the DOM; the served values and the words' ink only on a paint */
   S.moving = !!moving; S.motion = motionOK(); S.k = +bx.k > 0 ? +bx.k : 1;
   S.dim = { worlds: desk.worlds.map(w => opacityOf(w.el)), sun: core ? opacityOf(core) : 1 };
@@ -16584,7 +16666,7 @@ function paint(moving, now){
      never before the class stands (the probe's frames see today's layout) and never per frame of a move */
   const geo = S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1)).join(";") + "|" + S.sun.x.toFixed(1) + "," + S.sun.y.toFixed(1)
     + "|" + S.glowY.toFixed(1) + "|" + cssW;
-  if(document.body.classList.contains("deep") && TURN.phase === "rest" && (reread.ink || (!moving && geo !== inkGeo))){   // (P4, L14) not while a turn stands
+  if(document.body.classList.contains("deep") && TURN.phase === "rest" && (reread.ink || (!moving && geo !== inkGeo)) && !FD.sw){   // (P4, L14) not while a turn stands
     reread.ink = false; inkGeo = geo; S.ink = inkBoxes(desk, fe, o);
   }
   fieldWas = { w: cssW, h: cssH, cls, k: S.k, sun: { ...S.sun }, worlds: S.worlds.map(w => ({ x: w.x, y: w.y, r: w.r })),   // (P3A) the dive starts here
@@ -17125,7 +17207,7 @@ const tick = guard(now => {
   else if(moveT.length){ if(moveVerdict(moveT).slow) cuts = true; moveT = []; }
   if(p4 === 1 || p4 === 2 || asked || moving || fk > 1){         // an IDLE frame no page caller asked for draws nothing; (P5-1, L17) nor P4 at rest, nor the feed's DOM
   more = draw(moving || p4 === 1, now) === true;
-  if(TURN.phase === "rest" && !moving && !more && onField() && marksGeo !== seatsKey()){   // (P2B-2) a glide's end: the marks laid where the worlds stand
+  if(TURN.phase === "rest" && !moving && !more && onField() && marksGeo !== seatsKey() && !FD.sw){   // (P2B-2) a glide's end: the marks laid where the worlds stand
     paintMarks(); if(proofOn) paintProof(); reread.ink = true; more = true;
   }
   }
@@ -17441,6 +17523,7 @@ function turnMove(e){
   if(p.no) return;
   if(p.touch && Math.abs(dx) <= Math.abs(dy)){ p.no = true; return; }   // up and down is the page's scroll
   if(!turnGate(true)){ p.no = true; return; }
+  if(FD.train) feedFinish(true);                                  // (P5-W2, C7) a swing ends before the turn measures: it measures home
   const g = turnMeasure(); TURN.geo = g;
   if(g.kind === "none"){ p.no = true; return; }
   if(TURN.phase === "back") turnEnd();
@@ -18087,11 +18170,12 @@ const SVGNS = "http://www.w3.org/2000/svg", ZERO8 = [0, 0, 0, 0, 0, 0, 0, 0];
 const isReady = t => t.st === "ready";
 const paperNow = () => document.documentElement.classList.contains("paper");
 /* (L14) the plain field: ONE test, paint() keeps plainWas by it and the feed asks the same */
-function plainNow(){
+function plainCore(){                                            // (P5-W2, C4) every clause but the carrier's
   const desk = window.ALMANAC_DESK, fe = byId("field");
   return S.ecl === 0 && arrived && S.arrive == null && !fe.hasAttribute("data-proof") && !byId("stage").classList.contains("insys")
-    && !desk.worlds.some(w => w.el.classList.contains("sysparent")) && !gliding() && TURN.phase === "rest" && !carried.some(Boolean);
+    && !desk.worlds.some(w => w.el.classList.contains("sysparent")) && !gliding() && TURN.phase === "rest";
 }
+function plainNow(){ return plainCore() && !carried.some(Boolean); }
 /* at least 35 % of #orbs' height inside both the scroller's box and the viewport, measured now from two rects */
 function seenShare(){
   const ob = byId("orbs"), fw = byId("fieldwrap"); if(!ob || !fw) return false;
@@ -18102,7 +18186,7 @@ function seenShare(){
 /* (L14) SEEN: part = without the 35 % clause (the per-frame gate). It asks neither motion nor quiet */
 function feedSeen(part){
   if(turnOff() || document.hidden || !onField() || cam != null || dip != null || document.body.classList.contains("diving")) return false;
-  if(!plainNow() || !fieldFree()) return false;
+  if(!((part && carried.every((c, j) => !c || !!(FD.sw && FD.sw[j] && Math.abs(FD.sw[j][0] - c[0]) <= .01 && Math.abs(FD.sw[j][1] - c[1]) <= .01))) ? plainCore() : plainNow()) || !fieldFree()) return false;   // (P5-W2, C4)
   return part ? true : seenShare();
 }
 /* (L14) the one net: unseen only by clauses that end inside a frame of their own, off the constellation */
@@ -18222,6 +18306,9 @@ function feedGo(ready, now){
   ready.slice(FEED.TRAIN_N).forEach(t => feedSpend(t, now));
   const desk = window.ALMANAC_DESK, o = canvas.getBoundingClientRect(), ob = byId("orbs"), obr = ob.getBoundingClientRect(), F = fit(), K = MK[F.c], g = scene.geo();
   const sts = seatsNow(desk, o), core = (g.CORE[F.c] || g.CORE.phone) * Math.sqrt(F.k);
+  const rb = n => { const b = n.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };   // (P5-W2, C3) the rooms, at rest
+  const rooms = desk.worlds.map(w => roomsOf([...w.el.querySelectorAll(":scope > .ball, :scope > .df-k:not([hidden]), :scope > svg.df-m, :scope > svg.df-m > *")].map(rb),
+    [...w.el.querySelectorAll(":scope > .name, :scope > .sig")].map(rb), { l: obr.left, t: obr.top, r: obr.right, b: obr.bottom }, FEED.SWING.wall));
   const key = sts.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1) + "," + w.r.toFixed(1)).join(";") + "|" + F.c;
   const fl = [], nth = {};
   toks.forEach(tok => {
@@ -18236,10 +18323,10 @@ function feedGo(ready, now){
   fl.forEach(f => { if(f.star != null) S.starGain[f.star] = 0; });
   const fe = byId("field"), ink = inkBoxes(desk, fe, o);   // (P5-1, F-E, L31) the pick keeps off EVERY word on the field (the scene's own ink boxes), not the sun's two lines alone
   const box = [obr.left - o.left, obr.top - o.top, obr.right - o.left, obr.bottom - o.top];
-  const P = plan(fl, { sun: sts.sun, core, box, worlds: sts.worlds, ink });
+  const P = plan(fl, { sun: sts.sun, core, box, worlds: sts.worlds, ink, rooms });
   const off = [obr.left - o.left, obr.top - o.top];
   FD.born = P.flights.filter(f => f.star != null).map(f => ({ k: f.star, at: +f.tb.toFixed(2), byRing: f.byRing }));
-  FD.train = { t0: now, t: 0, plan: P, key, paper: paperNow(), K, off, core, box, nodes: fallDom(P, o, ob, off, sts), born: [], buzzed: false, drawn: false };
+  FD.train = { t0: now, t: 0, plan: P, key, paper: paperNow(), K, off, core, box, nodes: fallDom(P, o, ob, off, sts), born: [], buzzed: false, drawn: false, seats: { w: sts.worlds.map(q => ({ x: q.x, y: q.y, r: q.r })), c: F.c } };
   P.flights.forEach(f => { if(f.star == null || !f.byRing) return;
     const host = bornHost(), s = starOf(f.star), h = starHome(f.star, S.starBox), c = (TINTS[s.tint] || TINTS[2]).map(v => Math.round(Math.min(1, v) * 255)).join(",");
     const gl = document.createElement("i"); gl.className = "df-glint"; gl.style.left = h.x.toFixed(2) + "px"; gl.style.top = h.y.toFixed(2) + "px";
@@ -18353,11 +18440,16 @@ function filterSweep(){
 function feedFly(now){
   const T = FD.train, t = now - T.t0;
   T.t = t;
-  const keyOK = !(S.t >= T.t0 / 1000) || seatsKey() === T.key;
+  const sv = T.seats, keyOK = !(S.t >= T.t0 / 1000) || (S.cls === sv.c && S.worlds.every((w, j) => !!sv.w[j] && Math.abs(w.x - S.off[j][0] - sv.w[j].x) <= FEED.SWING.seat && Math.abs(w.y - S.off[j][1] - sv.w[j].y) <= FEED.SWING.seat && w.r.toFixed(1) === sv.w[j].r.toFixed(1)));   // (P5-W2, C4) THE SEAT TEST
   if(!(feedSeen(true) && motionOK() && !S.err && paperNow() === T.paper && keyOK)){ feedFinish(true); return 3; }
   if(t >= T.plan.end){ feedFinish(false); return 3; }
   const p = pose(T.plan, t, T.K);
   poseDom(T, p, t);
+  if(FD.sw || p.swing.some(v => Math.abs(v[0]) > .01 || Math.abs(v[1]) > .01)){   // (P5-W2, C5) THE WRITE: the attribute and the record before the first offset
+    if(!FD.sw){ byId("field").setAttribute("data-swing", ""); FD.sw = p.swing.map(() => null); }
+    p.swing.forEach((v, j) => { carry(j, v); FD.sw[j] = Math.abs(v[0]) <= .01 && Math.abs(v[1]) <= .01 ? null : [v[0], v[1]]; });
+    carryMoved = false; if(mo) mo.takeRecords();
+  }
   S.flash = p.flash; S.swell = p.swell; S.rings = p.rings; S.ringFar = p.ringFar; S.wg = p.wg;
   p.births.forEach(b => { if(b.gain >= 1) delete S.starGain[b.k]; else S.starGain[b.k] = b.gain; });
   if(p.beads.some(b => b.alpha > 0)) T.drawn = true;
@@ -18434,6 +18526,13 @@ function feedFinish(cut){
   if(filterSweep()) ended = true;
   const fall = byId("deepfall"); if(fall){ fall.remove(); ended = true; }
   if(cut){ if(FD.sets.length || byId("deepborn")) ended = true; dropMarks(); } else bornGone();
+  if(FD.sw){                                                      // (P5-W2, C7) the swing's end, by the record: the feed's own offsets, then the attribute
+    let gone = false; const stood = FD.sw.some(Boolean);
+    FD.sw.forEach((v, j) => { const c = carried[j]; if(v && c && Math.abs(c[0] - v[0]) <= .01 && Math.abs(c[1] - v[1]) <= .01){ carry(j, null); gone = true; } });
+    byId("field").removeAttribute("data-swing"); FD.sw = null;
+    if(gone){ carryMoved = false; if(mo) mo.takeRecords(); }
+    if(stood) ended = true;
+  }
   if(ended){ FD.owed = true; need(true); }
   feedWake();
 }
@@ -18458,6 +18557,7 @@ function feedTeardown(){
 /* (P5-W1, card #584) THE CARD BECOMES THE LIGHT (P5-W1-RULINGS C1 to C8): a close in THE WORK's room answers his hand. It never
    reads or changes FD.q (the token is pushed as before, whatever this did); nothing is built from the ref; no listener of its own. */
 FD.card = null; S.rm = [-1, 0, 0, 0];
+FD.sw = null;   // (P5-W2, C5) the swing's record: null at rest, else eight [x, y] last passed to carry() by the feed, or null
 /* (C2) the ONE writer of the room's lane, uRm on a camera frame: [world, x in the canvas's css px, z the glint, w the sun's notch] */
 function roomLane(i, x, z, w){ S.rm = [i, x, z, w]; }
 /* (C1, C5) the gates asked at the start and by every frame of a standing card (motion apart: the still form stands without it) */
@@ -18553,7 +18653,8 @@ function feedNow(){
     train: T ? T.plan.n : 0, t: T ? +T.t.toFixed(2) : null, kind: ["none", "dom", "canvas", "sharp"][FD.kind] || "none", seen: !turnOff() && feedSeen(),
     flash: S.flash, notch: S.notch, swell: S.swell, rings: S.rings.slice(), ringFar: S.ringFar, wg: S.wg.slice(), give: FD.give.slice(),
     held: h && h.held ? h.held : 0, owed: FD.owed, seats: T ? T.plan.flights.map(f => [+(f.x - off[0]).toFixed(2), +(f.y - off[1]).toFixed(2)]) : [],
-    born: FD.born.map(b => ({ k: b.k, at: b.at, byRing: b.byRing })), marks: document.querySelectorAll("#deepborn .df-born").length, card: cardNow() });
+    born: FD.born.map(b => ({ k: b.k, at: b.at, byRing: b.byRing })), marks: document.querySelectorAll("#deepborn .df-born").length, card: cardNow(),
+    swing: FD.sw ? FD.sw.map(v => v ? [+v[0].toFixed(2), +v[1].toFixed(2)] : [0, 0]) : null });   // (P5-W2, C5b) numbers only
 }
 
 /* S7 THE SCENE (P2B-1: the mock's renderer, extra-deep.js, moved by function and re-sourced from S only).
