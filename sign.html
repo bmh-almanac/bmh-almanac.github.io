@@ -257,6 +257,7 @@ $("file-btn").onclick = () => $("file-input").click();
 $("new-file").onclick = () => { location.href = location.pathname; };
 
 let openedRow = null;   // set when the load card opened this load's own rate con (card #382)
+let origMeta = null;    // a picked file's name, size and sha256, so the save finds its folder
 function showDoc() {
   $("picker-wrap").style.display = "none";
   $("dock").style.display = "block";
@@ -269,7 +270,16 @@ $("file-input").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   origName = f.name;
   origBytes = new Uint8Array(await f.arrayBuffer());
-  openedRow = null;      // a picked file saves the way it always has: by its <LOAD>_ name
+  openedRow = null;
+  // The picker gives the file, never its folder: the spine finds this exact file
+  // (name, size, sha256) in his Drive and saves the signed copy next to it
+  // (his ask 2026-12-17: "save to the same folder he opened the PDF from").
+  origMeta = null;
+  try {
+    const h = await crypto.subtle.digest("SHA-256", origBytes);
+    origMeta = { name: f.name, size: origBytes.length,
+                 sha256: [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("") };
+  } catch (_) {}
   await renderPdf();
   showDoc();
 };
@@ -770,14 +780,9 @@ $("undo").onclick = () => { const p = placements.pop(); if (p) p.el.remove(); };
 /* ── Save ── */
 $("save").onclick = async () => {
   if (!placements.length) { toast("Nothing placed yet", true); return; }
-  // A picked file with no <LOAD>_ in its name (a broker agreement, a W-9)
-  // has no load folder to go to: it goes to the phone, said plainly — not a
-  // server refusal dressed up as a failure.
-  if (openedRow == null && !/^[A-Za-z0-9-]+_/.test(origName)) {
-    await downloadFallback();
-    toast("No load number in this file's name — saved to your phone");
-    return;
-  }
+  // A picked file goes to the spine with its original's fingerprint, so it
+  // lands back in the folder it was opened from, whatever its name. One the
+  // spine cannot place (not in Drive) still goes to the phone, said plainly.
   $("save").textContent = "⏳ Saving…";
   try {
     const doc = await PDFLib.PDFDocument.load(origBytes);
@@ -808,11 +813,13 @@ $("save").onclick = async () => {
     const TOK = localStorage.getItem("almanac_token") || "";
     const resp = await fetch(API + "/api/hotshot/sign/save", { method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + TOK },
-      body: JSON.stringify(openedRow == null ? { filename: name, data: b64 }
+      body: JSON.stringify(openedRow == null ? { filename: name, data: b64, orig: origMeta }
                                              : { filename: name, data: b64, row: openedRow }) });
     const j = await resp.json().catch(() => ({}));
     if (resp.ok && j.saved) {
-      toast("✔ Saved to load folder: " + String(j.saved).split("/").pop());   // the name actually written (a re-sign is '… 2')
+      const parts = String(j.saved).split("/");                                // the name actually written (a re-sign is '… 2')
+      toast(j.where ? "✔ Saved next to the original, in " + parts[parts.length - 2] + ": " + parts.pop()
+                    : "✔ Saved to load folder: " + parts.pop());
     } else {
       throw new Error(j.error || ("HTTP " + resp.status));
     }
