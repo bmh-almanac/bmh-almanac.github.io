@@ -3405,6 +3405,40 @@ body.deep #deepcard .df-ctail{position:absolute;left:0;top:0;width:2px;margin-le
    the name and the caption never move. At rest no rule here matches anything ══ */
 body.deep #field[data-swing] .orb:not(.sysorb){transform:translate(-50%,-50%)}
 body.deep #field[data-swing] .orb:not(.sysorb) > :is(.ball,.df-k,svg.df-m){translate:var(--tx,0px) var(--ty,0px)}
+/* ══ DEEP FIELD · THE RETURN (card #584, port step P5-2). While you were away: a changed world's .orb carries data-tk, and a
+   tall bone bar stands before its name and rides with it by the name's own rules; one row under the line (the module's df-k
+   node) says how many changed and since when, and opens the list of what each showed. The row shows only while #field
+   carries data-since, off PROOF and off a room. With no tick no rule here matches anything ══ */
+body.deep .stage:not(.entered) .orb[data-tk]:not(.sysorb) .name{position:relative}
+body.deep .stage:not(.entered) .orb[data-tk]:not(.sysorb) .name::before{content:"";position:absolute;right:100%;top:50%;width:2.5px;height:1.15em;margin:-.575em 7px 0 0;border-radius:1.5px;background:#F4ECD8;box-shadow:0 0 0 1px rgba(4,7,14,.62),0 0 7px rgba(244,236,216,.38)}
+:root.paper body.deep .stage:not(.entered) .orb[data-tk]:not(.sysorb) .name::before{background:#121924;box-shadow:0 0 0 1px rgba(240,245,252,.75)}
+body.deep .stage:not(.entered) #field[data-since]:not([data-proof]) #deepaway{display:flex;justify-content:center;align-items:center;height:24px;position:relative;z-index:6}
+body.deep #deepsince{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:-10px 0;padding:0 12px;background:none;border:0;
+  border-radius:8px;font:800 12px/1 var(--mono);letter-spacing:.14em;color:#F4ECD8;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.deep #deepsince::before{content:"";flex:none;width:2.5px;height:1.15em;border-radius:1.5px;background:#F4ECD8;
+  box-shadow:0 0 0 1px rgba(4,7,14,.62),0 0 7px rgba(244,236,216,.38)}
+body.deep #deepsince i{display:inline-block;font-style:normal;opacity:.7;margin-left:1px}
+body.deep #deepsince[aria-expanded="true"] i{transform:rotate(90deg)}
+body.deep #deepsince:focus-visible{outline:2px solid #F4ECD8;outline-offset:-8px}
+body.deep #deepsincelist{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(100% + 2px);width:min(320px,calc(100vw - 24px));
+  box-sizing:border-box;padding:4px;background:#0A0F1C;border:1px solid rgba(244,236,216,.30);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.62)}
+body.deep #deepsincelist[hidden]{display:none}
+body.deep .df-srow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;box-sizing:border-box;border:0;border-radius:8px;
+  background:none;font:800 12px/1 var(--mono);letter-spacing:.14em;color:#F4ECD8;text-align:left;cursor:pointer}
+body.deep .df-srow + .df-srow{box-shadow:0 -1px 0 rgba(244,236,216,.10)}
+body.deep .df-srow:is(:hover,:focus-visible){background:rgba(244,236,216,.07);outline:none}
+body.deep .df-sn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal}
+body.deep .df-srow b{font:800 16px/1 var(--sans);letter-spacing:-.01em;color:#fff}
+body.deep .df-sw{font:600 12px/1 var(--mono);letter-spacing:.02em;color:var(--mid);white-space:nowrap;font-style:normal}
+:root.paper body.deep #deepsince{color:#121924}
+:root.paper body.deep #deepsince::before{background:#121924;box-shadow:0 0 0 1px rgba(240,245,252,.75)}
+:root.paper body.deep #deepsince:focus-visible{outline-color:#121924}
+:root.paper body.deep #deepsincelist{background:#F4F7FB;border-color:rgba(18,25,36,.28);box-shadow:0 14px 30px rgba(40,60,90,.22)}
+:root.paper body.deep .df-srow,:root.paper body.deep .df-srow b{color:#121924}
+:root.paper body.deep .df-srow + .df-srow{box-shadow:0 -1px 0 rgba(18,25,36,.10)}
+body.deep.w-wide .stage:not(.entered) #field[data-since]:not([data-proof]){grid-template-areas:"sky plate" "line plate" "away plate"}
+body.deep.w-wide .stage:not(.entered) #field[data-since]:not([data-proof]) #deepaway{grid-area:away;align-self:start}
+body.deep.w-wide #deepsincelist{top:auto;bottom:calc(100% + 2px)}
 </style>
 </head>
 <body>
@@ -16449,6 +16483,69 @@ function cardPose(plan, lnd, t, geo){
   const w = t < ta ? 0 : t < ta + CF.sunIn ? CF.sun * (t - ta) / CF.sunIn : CF.sun * clamp(1 - (t - ta - CF.sunIn) / CF.notch, 0, 1);
   return { edge, bead: null, lane: [x - geo.ox, z, w], end: t >= ta + CF.sunIn + CF.notch };
 }
+const AWAY = Object.freeze({ MS: 600000, OPEN: 60000, PULSE: 250, LAG: 90, AMP: .6, AMP1: .6, SPREAD: 450, FRONT: 900, PAD: 26, MAXPAD: 60 });
+
+function awayHash(salt, text){
+  const s = String(salt) + "|" + String(text);
+  let h = 0x811c9dc5;
+  for(let j = 0; j < s.length; j++){ h ^= s.charCodeAt(j); h = Math.imul(h, 0x01000193); }
+  return h >>> 24;
+}
+
+function awayKind(n, u, salt){
+  const tn = String(n == null ? "" : n).trim(), tu = String(u == null ? "" : u).trim();
+  if(/^\d+(\/\d+)?$/.test(tn)) return { k: "n", f: tn, u: tu.replace(/\d+/g, "#") };
+  if(/\d/.test(tn)) return { k: "h", f: awayHash(salt, tn + "|" + tu), u: null };
+  return null;
+}
+
+function awayStep(st, now, ctx){
+  const rec0 = st.rec.w, w = rec0.slice(), added = [], dropped = [];
+  const read = ctx.at !== st.last;
+  let base = st.base, how = "follow";
+  if(read && !st.took) how = "first";
+  else if(st.took && base){
+    if(!ctx.touched || (read && ctx.at - st.first <= AWAY.OPEN)) how = "opening";
+    else if(read) base = null;
+    else how = "hand";
+  }
+  if(how === "follow" && read && st.hid && (ctx.dark || ctx.at - st.last >= AWAY.MS)) how = "arrival";
+  const same = (a, b) => a.k === b.k && (a.k === "h" || a.u === b.u);
+  if(base) base = base.map((b, i) => { const e = rec0[i]; return b && e && e.t === 0 && !(same(b, e) && b.f === e.f) ? e : b; });
+  const ref = how === "first" || how === "opening" ? base : how === "arrival" ? rec0 : null;
+  const mk = (n, t) => ({ k: n.k, f: n.f, u: n.u, at: ctx.at, c: ctx.c, wk: ctx.wk, d: ctx.d, t });
+  for(let i = 0; i < 8; i++){
+    const e = rec0[i], n = now[i], was = !!(e && e.t === 1);
+    let tick = was;
+    if(!n) continue;
+    if(ctx.look[i]){ w[i] = mk(n, 0); tick = false; }
+    else if(ref){
+      const r = ref[i];
+      if(ctx.own[i] || !r || !same(r, n) || r.f === n.f){ w[i] = mk(n, 0); tick = false; }
+      else { w[i] = Object.assign({}, r, { t: 1 }); tick = true; }
+    } else if(was){
+      if(!same(e, n) || e.f === n.f){ w[i] = mk(n, 0); tick = false; }
+    } else w[i] = mk(n, 0);
+    if(tick && !was) added.push(i); else if(!tick && was) dropped.push(i);
+  }
+  return { rec: { v: 1, s: st.rec.s, at: st.rec.at, w }, base, how, added, dropped };
+}
+
+function awayBeats(pend, d, now, arrive){
+  const first = !!arrive && arrive.t0 === now, max = first ? arrive.max : Math.max(0, ...d) + AWAY.MAXPAD, out = [];
+  pend.forEach(i => {
+    const e = 1 - Math.sqrt(1 - Math.min(1, (d[i] + AWAY.PAD) / max));
+    if(first) out.push({ i, at: arrive.t0 + e * AWAY.FRONT + AWAY.LAG, a: AWAY.AMP });
+    else { const s = now + e * AWAY.SPREAD; out.push({ i, at: s, a: AWAY.AMP1 }, { i, at: s + AWAY.PULSE + AWAY.LAG, a: AWAY.AMP }); }
+  });
+  return out;
+}
+
+function awayGain(beats, now){
+  const g = [0, 0, 0, 0, 0, 0, 0, 0];
+  beats.forEach(b => { const u = (now - b.at) / AWAY.PULSE; if(u > 0 && u < 1) g[b.i] = Math.max(g[b.i], b.a * Math.sin(Math.PI * u)); });
+  return g;
+}
 /* ── END OF THE PURE PARTS ── */
 
 /* the module's state: what was decided, what is drawn, how the context fares */
@@ -16530,6 +16627,7 @@ function probe(){
 /* the class on, and the first frame drawn from the seats it gives, in the same task: no paint between */
 function goOn(){
   mode = "gl"; offWhy = null;
+  rtBoot();                                                       // (P5-2, S7) the return: the store read once, the first compare, the bars and the row
   if(!window.ALMANAC_DESK.frame(true)) throw new Error("the frame did not stand");
   live();                                                         // (P2B-2) the sun live, quiet, the marks and captions
   draw(false, performance.now());
@@ -16662,6 +16760,7 @@ function paint(moving, now){
   }
   S.front = -1;
   if(S.arrive){ const f = (now - S.arrive.t0) / 900; if(f < 1 && S.motion) S.front = easeOut(Math.max(0, f)) * S.arrive.max; else S.arrive = null; }
+  rtFrame(now);                                                   // (P5-2, S5) the return's beats and its owed row, on this field frame's clock
   /* the ink is measured on a paint or a resize, and when a still frame finds the seats moved (deepSettle, a glide's end);
      never before the class stands (the probe's frames see today's layout) and never per frame of a move */
   const geo = S.worlds.map(w => w.x.toFixed(1) + "," + w.y.toFixed(1)).join(";") + "|" + S.sun.x.toFixed(1) + "," + S.sun.y.toFixed(1)
@@ -16705,6 +16804,7 @@ function inkBoxes(desk, fe, o){
   desk.worlds.forEach(w => { inkOf(w.el.querySelector(".name"), o, out); inkOf(w.el.querySelector(".sig"), o, out);
     inkOf(w.el.querySelector(".df-k"), o, out); w.el.querySelectorAll(".df-p").forEach(p => inkOf(p, o, out)); });   // (P2B-2) its own words too
   inkOf(fe.querySelector(".core .t"), o, out); inkOf(fe.querySelector(".core .s"), o, out); inkOf(byId("deepline"), o, out);
+  inkOf(byId("deepaway"), o, out);                               // (P5-2, T8) the row's words are ink: the stars keep off its letters
   return out;
 }
 function inkOf(el, o, out){
@@ -17270,6 +17370,7 @@ function follow(){
     if(document.hidden && !turnOff()) turnExit();                // (P4) a hidden page: the worlds home at once
     if(document.hidden && cam && cam.move === "fly"){ flyOff(); cam.move = "cut"; need(); } if(document.hidden) feedFinish(true); });   // (P3B-2, L41) never a flight replayed
   ["transitionrun", "transitionend", "transitioncancel"].forEach(t => on(byId("orbs"), t, e => { if(!capFade(e.target)) need(); }));   // (P4, R2)
+  rtFollow(on);                                                   // (P5-2, S7) the return's six listeners, after every pinned one
 }
 
 /* (P4) THE SPIN AND THE HOLD-LENS (card #583; P4-RULINGS L10 to L25). TURN.phase: rest, drag, coast, back. PRESS (the press
@@ -17964,6 +18065,7 @@ function unmarkAll(){
   if(fe) fe.removeAttribute("data-proof");
   if(ob) ob.removeAttribute("data-quiet");
   if(canvas) canvas.removeAttribute("data-counts");
+  rtGone();                                                       // (P5-2, S2) no trace: the row, the list, the bars, data-since, the beats
   LAY = []; proofOn = false; marksGeo = ""; countsWas = "";
 }
 
@@ -18207,6 +18309,7 @@ function feedHanded(h){
 /* (L12) a close heard: one token, the ref only compared */
 function feedClosed(e){
   if(turnOff()) return;
+  RT.shut++; RT.fresh++; if(document.hidden) rtSave();            // (P5-2, Y3, Z1, V1, R11 W1) his close heard and counted, and not yet shown by a read: THE WORK is spared where its count falls; heard while the page is hidden, it is stored at once
   const d = e && e.detail, ref = d ? d.ref : null, desk = window.ALMANAC_DESK;
   cardGo(ref);                                                    // (P5-W1, C1) the card's light: never the token, never a return out of here
   if(ref == null || FD.q.length >= FEED.QUEUE) return;
@@ -18655,6 +18758,242 @@ function feedNow(){
     held: h && h.held ? h.held : 0, owed: FD.owed, seats: T ? T.plan.flights.map(f => [+(f.x - off[0]).toFixed(2), +(f.y - off[1]).toFixed(2)]) : [],
     born: FD.born.map(b => ({ k: b.k, at: b.at, byRing: b.byRing })), marks: document.querySelectorAll("#deepborn .df-born").length, card: cardNow(),
     swing: FD.sw ? FD.sw.map(v => v ? [+v[0].toFixed(2), +v[1].toFixed(2)] : [0, 0]) : null });   // (P5-W2, C5b) numbers only
+}
+
+/* (P5-2) THE RETURN (card #584, port step P5-2; P5-2-RULINGS C3 to C5). While you were away: a world whose figure changed since
+   his last look carries a bar, one row under the line says how many changed and since when and opens the list, and each changed
+   world answers twice. One record in the store, read by rtRead alone and written by rtSave alone. THE CLOCKS, two and only two:
+   THE FRAME CLOCK, the now handed to paint, read only in rtFrame and the beats it makes; THE READ STAMPS, state().at, turned
+   into parts only by rtStamp. No wall clock is read in this section. */
+const RT = { ok: false, booted: false, boot: false, rec: null, base: null, last: 0, took: false, hid: false, dark: 0, seen: 0, first: 0, over: 0, shut: 0, fresh: 0, owed: false, open: false, pend: [], beats: [], cut: false };
+/* (T7) the ONE helper for a stamp's parts. Clock: THE READ STAMP handed in */
+function rtStamp(at){
+  const ms = at.getTime();
+  return { at: ms, c: at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\s+/g, " "),
+    wk: at.toLocaleString("en-US", { weekday: "short" }).toUpperCase(), d: Math.floor((ms - at.getTimezoneOffset() * 60000) / 86400000) };
+}
+/* (C3, U3) the ONE reader: null NEWER (or a read that throws), false NONE (missing or broken), else the record. Writes nothing */
+function rtRead(){
+  let sv = null, o = null;
+  try{ sv = localStorage.getItem("almanac_away_v1"); }catch(_){ return null; }
+  if(sv == null) return false;
+  try{ o = JSON.parse(sv); }catch(_){ return false; }
+  if(o && typeof o === "object" && typeof o.v === "number" && o.v !== 1) return null;
+  const fin = v => typeof v === "number" && Number.isFinite(v);
+  const good = !!o && typeof o === "object" && !Array.isArray(o) && o.v === 1 && Number.isInteger(o.s) && o.s >= 0 && o.s < 4294967296
+    && fin(o.at) && Array.isArray(o.w) && o.w.length === 8
+    && o.w.every(x => x === null || (!!x && typeof x === "object" && !Array.isArray(x)
+      && ((x.k === "n" && typeof x.f === "string" && typeof x.u === "string") || (x.k === "h" && Number.isInteger(x.f) && x.f >= 0 && x.f < 256))
+      && fin(x.at) && typeof x.c === "string" && typeof x.wk === "string" && Number.isInteger(x.d) && (x.t === 0 || x.t === 1)));
+  return good ? o : false;
+}
+/* (C4) goOn, before frame(true): the store read once, the first compare, the bars and the row. RT.boot is true only inside */
+function rtBoot(){
+  RT.boot = true;
+  try{
+    if(!RT.booted){
+      RT.booted = true;
+      const got = rtRead(), salt = typeof crypto === "object" && !!crypto && typeof crypto.getRandomValues === "function";
+      if(got !== null && salt){
+        RT.rec = got || { v: 1, s: crypto.getRandomValues(new Uint32Array(1))[0], at: 0, w: [null, null, null, null, null, null, null, null] };
+        RT.base = RT.rec.w.slice(); RT.ok = true;
+      }
+    }
+    S.pg = [0, 0, 0, 0, 0, 0, 0, 0];
+    if(RT.ok){ rtPaint(); rtLay(); }
+  }finally{ RT.boot = false; }
+}
+/* (C4) a paint: a read taken and the eight figures compared. Clock: THE READ STAMP (state().at). Steps 1 and 2 stand before G */
+function rtPaint(e){
+  const desk = window.ALMANAC_DESK, st = desk.state() || {};
+  const all = !!st.at && !st.err && Object.keys(st).every(k => !k.endsWith("ReadAt") || st[k] === st.at || st[k.slice(0, -6) + "Err"]);
+  if(e && all){ RT.seen = st.at.getTime(); if(document.hidden) RT.dark = RT.seen; }
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  if(document.hidden || !st.at || st.err) return;
+  const ua = typeof navigator === "object" && navigator ? navigator.userActivation : null;
+  const touched = !ua || ua.hasBeenActive === true;
+  const p = rtStamp(st.at);
+  if(p.at !== RT.last && p.at !== RT.seen && (RT.took || !all)) return;
+  if(p.at !== RT.last){
+    const got = rtRead(); if(got === null){ rtGone(); RT.ok = false; return; }
+    if(got && got.at > RT.rec.at && got.at <= p.at){ RT.rec = got; if(RT.base) RT.base = got.w.slice(); }
+    if(got && got.at > p.at + AWAY.OPEN) RT.over = got.at;
+  }
+  const q = (el, s) => { const n = el && el.querySelector(".fig " + s); return n ? n.textContent : ""; };
+  const now = desk.worlds.map(w => awayKind(q(w.el, ".n"), q(w.el, ".u"), RT.rec.s));
+  if(!now.some(Boolean)) return;
+  const look = desk.worlds.map((w, i) => desk.active() === i || (w.room === "radio" && desk.sys()));
+  const W = RT.shut ? desk.worlds.findIndex(w => w.room === "work") : -1, was = RT.rec.w[W], fell = !!(was && was.t === 0 && now[W] && +now[W].f < +was.f);
+  const own = desk.worlds.map((w, i) => (fell && i === W) || FD.q.some(t => t.i === i || (w.ring && t.star != null)));
+  const r = awayStep({ rec: RT.rec, base: RT.base, last: RT.last, took: RT.took, hid: RT.hid, first: RT.first }, now,
+    { at: p.at, c: p.c, wk: p.wk, d: p.d, touched, look, own, dark: p.at === RT.dark });
+  RT.rec = r.rec; RT.base = r.base;
+  if(p.at !== RT.last){
+    RT.last = p.at;
+    RT.fresh = 0;
+    if(!RT.took) RT.first = p.at;
+    RT.took = true; RT.rec.at = p.at;
+    if(p.at !== RT.dark) RT.hid = false;
+  }
+  if(fell) RT.shut = Math.max(0, RT.shut - (+was.f - +now[W].f));
+  if(r.added.length || r.dropped.length) rtSave();
+  const stg = byId("stage"), here = RT.boot ? !(stg && stg.classList.contains("entered")) : onField();
+  if(here) r.added.forEach(i => { if(!RT.pend.includes(i)) RT.pend.push(i); });
+  rtLay();
+}
+/* (C4, C5) the bars, the row's node, its line and its list. Clock: none but the read stamp of state().at, for today */
+function rtLay(){
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  const desk = window.ALMANAC_DESK;
+  const tk = desk.worlds.map((w, i) => i).filter(i => RT.rec.w[i] && RT.rec.w[i].t === 1);
+  let box = byId("deepaway");
+  if(!tk.length && !box) return;
+  desk.worlds.forEach((w, i) => { const has = tk.includes(i); if(w.el.hasAttribute("data-tk") !== has){ if(has) w.el.setAttribute("data-tk", ""); else w.el.removeAttribute("data-tk"); } });
+  if(!box){
+    box = document.createElement("div"); box.id = "deepaway"; box.className = "df-k";
+    const b = document.createElement("button"); b.id = "deepsince"; b.type = "button";
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "deepsincelist");
+    const lb = document.createElement("div"); lb.id = "deepsincelist"; lb.setAttribute("role", "group");
+    lb.setAttribute("aria-label", "Changed since you were last here"); lb.hidden = true;
+    box.append(b, lb);
+    const dl = byId("deepline"); if(dl) dl.after(box);
+  }
+  const btn = byId("deepsince"), list = byId("deepsincelist"), st = desk.state() || {};
+  if(tk.length){
+    let m = tk[0]; tk.forEach(i => { if(RT.rec.w[i].at < RT.rec.w[m].at) m = i; });
+    const e = RT.rec.w[m];
+    const s = st.at ? rtStamp(new st.at.constructor(e.at)) : e;
+    const wk = !st.at || rtStamp(st.at).d !== s.d ? s.wk + " " : "";
+    const txt = tk.length + " CHANGED SINCE " + wk + s.c;
+    if(btn.textContent !== txt + "▸"){ btn.textContent = txt; const a = document.createElement("i"); a.setAttribute("aria-hidden", "true"); a.textContent = "▸"; btn.append(a); }
+  } else if(btn.firstChild) btn.textContent = "";
+  if(!tk.length) RT.open = false;
+  const ex = RT.open ? "true" : "false";
+  if(btn.getAttribute("aria-expanded") !== ex) btn.setAttribute("aria-expanded", ex);
+  if(list.hidden === RT.open) list.hidden = !RT.open;
+  if(RT.open){
+    const rows = tk.map(i => { const v = RT.rec.w[i], w = desk.worlds[i], sp = w.el.querySelector(".fig .n");
+      return v.k === "h" ? [i, w.k + " · MOVED"] : [i, w.k, sp ? sp.textContent : "", "· was " + v.f]; });
+    if(list.children.length !== rows.length || list.textContent !== rows.map(x => x.slice(1).join("")).join("")){
+      list.textContent = "";
+      rows.forEach(x => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "df-srow"; b.setAttribute("data-i", String(x[0]));
+        const nm = document.createElement("i"); nm.className = "df-sn"; nm.textContent = x[1]; b.append(nm);
+        if(x.length > 2){ const f = document.createElement("b"); f.textContent = x[2]; const u = document.createElement("i"); u.className = "df-sw"; u.textContent = x[3]; b.append(f, u); }
+        list.append(b);
+      });
+    }
+  } else if(list.firstChild) list.textContent = "";
+  rtRow();
+}
+function rtRow(){
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  const desk = window.ALMANAC_DESK, fe = byId("field");
+  const want = RT.rec.w.some(v => v && v.t === 1);
+  if(!fe || fe.hasAttribute("data-since") === want){ RT.owed = false; return; }
+  if(inRoom()){ if(want) fe.setAttribute("data-since", ""); else fe.removeAttribute("data-since"); RT.owed = false; return; }
+  if(FD.train || cam || TURN.phase !== "rest"){ RT.owed = true; return; }
+  if(want) fe.setAttribute("data-since", ""); else fe.removeAttribute("data-since");
+  RT.owed = false;
+  if(!RT.boot){ desk.relay(); paintMarks(); if(proofOn) paintProof(); need(); }
+}
+/* (S5) paint, after the arrival's line, field frames only: RADIO's clear, the owed row, the beats. Clock: THE FRAME CLOCK now */
+function rtFrame(now){
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  const desk = window.ALMANAC_DESK, R = desk.worlds.findIndex(w => w.room === "radio");
+  if(R >= 0 && RT.rec.w[R] && RT.rec.w[R].t === 1 && desk.sys()){
+    const st = desk.state() || {}, el = desk.worlds[R].el, q = s => { const n = el.querySelector(".fig " + s); return n ? n.textContent : ""; };
+    const k = st.at ? awayKind(q(".n"), q(".u"), RT.rec.s) : null;
+    RT.rec.w[R] = k ? Object.assign({}, k, rtStamp(st.at), { t: 0 }) : Object.assign({}, RT.rec.w[R], { t: 0 });
+    rtSave(); rtLay();
+  }
+  if(RT.owed) rtRow();
+  if(RT.pend.length){
+    if(!S.motion || proofOn || desk.sys() || FD.train || FD.q.length) RT.pend = [];
+    else { const d = S.worlds.map(w => Math.hypot(w.x - S.sun.x, w.y - S.sun.y)); RT.beats.push(...awayBeats(RT.pend, d, now, S.arrive)); RT.pend = []; }   // the frame clock
+  }
+  if(RT.beats.length && (proofOn || !S.motion || desk.sys())){ RT.beats = []; need(); }
+  S.pg = awayGain(RT.beats, now);                                 // the frame clock
+  RT.beats = RT.beats.filter(b => now < b.at + AWAY.PULSE);       // the frame clock: a beat over leaves the list
+  if(RT.beats.length) need();
+}
+/* (C3) the one write, of out: NEWER turns the feature off; a later record of another page is kept unless a wrong clock's */
+function rtSave(){
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  const desk = window.ALMANAC_DESK;
+  const was = rtRead(); if(was === null){ rtGone(); RT.ok = false; return; }
+  if(was && was.at > RT.rec.at && was.at !== RT.over) return;
+  const W = RT.fresh ? desk.worlds.findIndex(w => w.room === "work") : -1, e = RT.rec.w[W];
+  const out = e && e.t === 0 && e.k === "n" && /^\d+$/.test(e.f) ? Object.assign({}, RT.rec, { w: RT.rec.w.map((x, i) => i === W ? Object.assign({}, x, { f: String(Math.max(0, +x.f - RT.fresh)) }) : x) }) : RT.rec;
+  try{ localStorage.setItem("almanac_away_v1", JSON.stringify(out)); }catch(_){ rtGone(); RT.ok = false; }
+}
+/* (S2) no trace, from unmarkAll: the row, the list, the bars, data-since, the beats. No guard; the record and its stamps are kept */
+function rtGone(){
+  const box = byId("deepaway"); if(box) box.remove();
+  const fe = byId("field"); if(fe) fe.removeAttribute("data-since");
+  document.querySelectorAll("#orbs .orb[data-tk]").forEach(o => o.removeAttribute("data-tk"));
+  RT.open = false; RT.pend = []; RT.beats = []; S.pg = [0, 0, 0, 0, 0, 0, 0, 0]; RT.owed = false;
+}
+/* (S6) the document's click: the row toggles its list, a row of the list opens its world, any other tap closes the list */
+function rtTap(e){
+  if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+  const desk = window.ALMANAC_DESK, t = e && e.target && typeof e.target.closest === "function" ? e.target : null;
+  const btn = t ? t.closest("#deepsince") : null, row = t ? t.closest("#deepsincelist .df-srow") : null;
+  if(btn){ if(RT.rec.w.some(v => v && v.t === 1)){ RT.open = !RT.open; rtLay(); } }
+  else if(row){ const i = +row.getAttribute("data-i"); RT.open = false; rtLay();
+    desk.enter(i);
+  }
+  else if(RT.open){ RT.open = false; rtLay(); }
+}
+/* (C4) the last line of follow: SIX listeners, through follow's own on(), after every pinned one */
+function rtFollow(on){
+  on(window, "almanac:paint", rtPaint);
+  on(window, "almanac:enter-pre", e => {
+    if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+    const desk = window.ALMANAC_DESK, j = (e.detail || {}).i, x = RT.rec.w[j];
+    RT.open = false; RT.beats = []; RT.pend = []; S.pg = [0, 0, 0, 0, 0, 0, 0, 0]; need();
+    if(x && x.t === 1){
+      const st = desk.state() || {}, el = desk.worlds[j].el, q = s => { const n = el.querySelector(".fig " + s); return n ? n.textContent : ""; };
+      const k = st.at ? awayKind(q(".n"), q(".u"), RT.rec.s) : null;
+      RT.rec.w[j] = k ? Object.assign({}, k, rtStamp(st.at), { t: 0 }) : Object.assign({}, RT.rec.w[j], { t: 0 });
+      rtSave();
+    }
+    rtLay();
+    const fe = byId("field"), want = RT.rec.w.some(v => v && v.t === 1); if(RT.ok && fe && fe.hasAttribute("data-since") !== want){ if(want) fe.setAttribute("data-since", ""); else fe.removeAttribute("data-since"); } RT.owed = false;
+  });
+  on(document, "visibilitychange", () => {
+    if(document.hidden){ RT.hid = true;
+      if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+      RT.cut = RT.beats.length > 0; RT.beats = []; RT.pend = [];
+      S.pg = [0, 0, 0, 0, 0, 0, 0, 0]; rtSave();
+    } else {
+      if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+      rtPaint();
+      if(RT.cut){ RT.cut = false; need(); }
+    }
+  });
+  on(window, "pagehide", () => {
+    if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+    RT.beats = []; RT.pend = []; S.pg = [0, 0, 0, 0, 0, 0, 0, 0]; rtSave();
+  });
+  on(document, "click", rtTap);
+  on(window, "keydown", e => {
+    if(!(RT.ok && mode === "gl" && (RT.boot || document.body.classList.contains("deep")))) return;
+    if(e.key !== "Escape" || !RT.open || escOver) return;
+    const list = byId("deepsincelist"), inside = !!list && list.contains(document.activeElement);
+    RT.open = false; rtLay();
+    if(inside){ const b = byId("deepsince"); if(b) b.focus(); }
+  });
+}
+/* (U4, O4) published as since: TOTAL, never throws; never a figure, never a hash, never the salt */
+function sinceNow(){
+  const ticks = [], btn = byId("deepsince"), fe = byId("field");
+  if(RT.rec) RT.rec.w.forEach((v, i) => { if(v && v.t === 1) ticks.push(i); });
+  const ln = btn ? btn.textContent.replace("▸", "").trim() : "";
+  return { on: RT.ok && mode === "gl" && document.body.classList.contains("deep"),
+    opening: !!RT.rec && RT.took && RT.base !== null, ticks, line: RT.rec && ticks.length && ln ? ln : null,
+    row: !!fe && fe.hasAttribute("data-since"), owed: RT.owed, open: RT.open, pend: RT.pend.slice(),
+    beats: RT.beats.map(b => ({ i: b.i, at: b.at, a: b.a })), g: (S.pg || [0, 0, 0, 0, 0, 0, 0, 0]).slice(), last: RT.last };
 }
 
 /* S7 THE SCENE (P2B-1: the mock's renderer, extra-deep.js, moved by function and re-sourced from S only).
@@ -19203,7 +19542,7 @@ void main(){
       g.useProgram(prog); g.bindBuffer(g.ARRAY_BUFFER, quadBuf);
       g.enableVertexAttribArray(aQuad); g.vertexAttribPointer(aQuad, 2, g.FLOAT, false, 0, 0);
       g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, fboTex);
-      const wgs = V ? ZERO_W : S.wg, hk5 = hk + "|" + wgs.join(",");   // (P5-1, L18) the key gains the eight gains as handed (a camera frame: 0)
+      const wgs = V ? ZERO_W : S.wg.map((v, i) => Math.max(v || 0, (S.pg && S.pg[i]) || 0)), hk5 = hk + "|" + wgs.join(",");   // (P5-1, L18) the key gains the eight gains as handed (a camera frame: 0)
       if(hk5 !== hueKey){ hueKey = hk5; const hv = new Float32Array(32); S.worlds.slice(0, 8).forEach((w, i) => { if(w.hue) hv.set(w.hue, i * 4); hv[i * 4 + 3] = wgs[i] || 0; }); g.uniform4fv(U.uH, hv); }
       g.uniform2f(U.uRes, S.w, S.h); g.uniform1f(U.uS, s);
       g.uniform4fv(U.uP, P);
@@ -19259,7 +19598,7 @@ function publish(){
     mode: () => mode === "gl" && classUp() ? "gl" : "off", off: () => mode === "gl" && !classUp() ? "class removed" : offWhy,
     decided: () => decided, loop: () => !!raf, frames: () => frames,
     contexts: () => contexts, probe: () => probeRes, cuts: () => cuts,
-    seats: () => seats && JSON.parse(JSON.stringify(seats)), cam: () => camNow(), turn: () => turnNow(), lens: () => ({ i: LENS.i, k: LENS.k }), feed: () => feedNow(), counts: () => mode === "gl" && classUp() ? countsNow() : null, gpu: () => scene.gpu(),
+    seats: () => seats && JSON.parse(JSON.stringify(seats)), cam: () => camNow(), turn: () => turnNow(), lens: () => ({ i: LENS.i, k: LENS.k }), feed: () => feedNow(), since: () => sinceNow(), counts: () => mode === "gl" && classUp() ? countsNow() : null, gpu: () => scene.gpu(),
     loseContext: guard(() => { if(loseExt && !isLost && !final){ loseExt.loseContext(); lost(); } }),
     restoreContext: guard(() => { if(loseExt && isLost && !final) loseExt.restoreContext(); }) });
 }
