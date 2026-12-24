@@ -10,7 +10,13 @@
 as a broken instrument. The class lands on <html> so every :root.paper rule
 and every canvas ink helper can read one source of truth. */
 try{ if(localStorage.getItem("almanac_theme")==="paper")
-  document.documentElement.classList.add("paper"); }catch(e){}</script>
+  document.documentElement.classList.add("paper"); }catch(e){}
+/* (P6-A, B1) a device that remembers DEEP FIELD (or whose address asks for it) shows the ground only, today's desk
+unpainted, until the renderer's first frame or a decline lets go; the head's own timer lets go when nothing does */
+try{ const m = /(?:^#|&)deep=(off|on|cuts)(?=&|$)/.exec(location.hash || ""), h = document.documentElement,
+    w = m ? m[1] : localStorage.getItem("almanac_deep");
+  if((w === "on" || w === "cuts") && !document.hidden){ h.classList.add("deephold");
+    h.__deephold = setTimeout(() => h.classList.remove("deephold"), 1500); } }catch(e){}</script>
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <!-- Leaflet, vendored (sw-cached): the book's live map — OSM tiles, no key,
      $0 by design. The static-bytes map remains the fallback words. -->
@@ -3142,14 +3148,34 @@ body.deep .hlStop .role,body.deep .hlChip,body.deep .hlStamp{font-size:12px}
    writes to the pill's text never fight it. With the switch off it is never set (his choice). */
 #deep{display:none}
 #shellv[data-deep-off]::after{content:" · CLASSIC"}
-/* (P2A-FIX, awaiting the lead's word: it widens S4's one rule) on a phone today's masthead runs off the glass
-   (the pill sits at x 490 at 360), so there the same mark leaves the pill for one small red line in the
-   masthead's empty top strip, the reason in words (a phone has no title to hover); taps pass through it */
+/* (P6-A, A8; was P2A-FIX's red line) on a phone today's masthead runs off the glass (the pill sits at x 490 at 360), so the
+   mark's words there would only widen the pill's row: at 700 px and under it paints nothing, the pill keeps the box of a page
+   with no fault, and the switch at the glass's top left (#deepswitch) carries the fault in words */
 @media (max-width:700px){
-  #shellv[data-deep-off]::after{content:"CLASSIC · " attr(data-deep-off);position:fixed;left:26px;top:12px;
-    max-width:calc(100vw - 52px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-    font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--hot);pointer-events:none}
+  #shellv[data-deep-off]::after{content:none}
 }
+/* (P6-A, A6 A7 B2) THE SWITCH HE CAN TOUCH, AND THE HOLD. #deepswitch is the module's and never stands under the class: fixed at
+   the glass's top left, over the masthead and under the four overlays (60 to 70), the toast and the connect panel; gone in a
+   room, back at HOME. Its word is the old red line's type. html.deephold (the head's first script) leaves the ground only until
+   DEEP FIELD's first frame: no box moves, nothing leaves the flow; the overlays, the toast and the connect panel are never held */
+#deepswitch{position:fixed;left:0;top:0;z-index:10}
+.stage.entered #deepswitch{display:none}
+#deepswitch-s{display:block;min-width:88px;min-height:44px;padding:12px 12px 0 26px;list-style:none;cursor:pointer;white-space:nowrap;
+  font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+#deepswitch-s::-webkit-details-marker{display:none}
+#deepswitch-s::after{content:" \25B8"}
+#deepswitch[open] > #deepswitch-s::after{content:" \25BE"}
+#deepswitch[data-kind="red"] > #deepswitch-s{color:var(--hot)}
+#deepswitch-s:focus-visible,#deepswitch-p button:focus-visible{outline:2px solid var(--mid);outline-offset:2px}
+#deepswitch-p{width:max-content;max-width:200px;margin-left:18px;padding:10px;background:var(--panel);border:1px solid var(--line);
+  border-radius:4px}
+#deepswitch-l{margin-bottom:2px;font:700 9px/1.5 var(--mono);letter-spacing:.18em;color:var(--mid);overflow-wrap:break-word}
+#deepswitch-p button{display:block;width:100%;min-height:44px;margin-top:6px;padding:0 10px;cursor:pointer;background:none;
+  color:var(--ink);border:1px solid var(--line);border-radius:3px;font:700 9px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+@media (min-width:701px){
+  #deepswitch-s{padding-top:3px}
+}
+html.deephold canvas.stars,html.deephold .grid,html.deephold #stage > .bar,html.deephold #skyAlarm,html.deephold #fieldwrap,html.deephold #room{visibility:hidden}
 body.deep .sky,body.deep canvas.stars,body.deep .grid{display:none}
 body.deep .stage:not(.entered) .fieldwrap{isolation:isolate}
 body.deep .stage:not(.entered) #deep{display:block;position:absolute;left:calc(50% - var(--deep-w,100%)/2);top:0;
@@ -15659,12 +15685,12 @@ else {
 /* ══ DEEP FIELD · THE RENDERER (card #581, port step P2A; his word 12-05: "this is the one. Build it") ══
    The sky's renderer, in a script of its own: a parse error or a throw here can never stop the desk.
    It reads the page ONLY through window.ALMANAC_DESK and the DOM, and says what it did through
-   window.__deepfield (read only). His switch is the address: #deep=off, #deep=on or #deep=cuts,
-   remembered in almanac_deep. With no hash and nothing remembered it does NOTHING (DEEP_DEFAULT is
-   "off" until the ship): no context, no listener, no class. Otherwise, while the page is visible: a
-   WebGL context, the scene compiled, a timing probe unless he forced it, then the class
-   (ALMANAC_DESK.frame(true)) and the first frame in one task. Any fault takes the class off (today's
-   field comes back through frame(false)) and the version pill says " · CLASSIC" and why. It draws
+   window.__deepfield (read only). His switch is the address (#deep=off, #deep=on or #deep=cuts) or the
+   switch at the glass's top left (#deepswitch, P6-A), remembered in almanac_deep. With no hash and nothing
+   remembered it follows DEEP_DEFAULT: "off" does NOTHING (no context, no listener, no class), "probe" tries.
+   Otherwise, while the page is visible: a WebGL context, the scene compiled, a timing probe unless he forced
+   it, then the class (ALMANAC_DESK.frame(true)) and the first frame in one task. Any fault takes the class off
+   (frame(false)), the pill's title keeps why and the switch turns red with it in plain words. It draws
    only when the DOM it follows moves: no timer, no loop, nothing at rest.
    (P2B-1) The scene is the real sky: the sun, eight lit worlds, one star for each point of the build,
    hot and cold, daylight; a fade asks for the frames it needs (hot 1.6 s, the light 0.9 s) and then stops.
@@ -15679,6 +15705,16 @@ const DEEP_DEFAULT = "off";
 function deepToken(hash){
   const m = /(?:^#|&)deep=(off|on|cuts)(?=&|$)/.exec(hash || "");
   return m ? m[1] : null;
+}
+/* (P6-A, A4) the red switch's words for a fault's reason: fixed words, never the reason itself, never a figure */
+function offWord(reason){
+  const r = String(reason || "");
+  if(r === "no webgl" || r === "context failed") return "THIS BROWSER GAVE NO WEBGL";
+  if(r === "no highp" || r.startsWith("uniform vectors") || r === "shader failed") return "THIS GPU CANNOT DRAW IT";
+  if(r === "slow") return "TOO SLOW ON THIS DEVICE";
+  if(r === "context lost") return "THE GPU DROPPED THE PICTURE";
+  if(r === "context lost twice") return "THE GPU DROPPED THE PICTURE TWICE";
+  return "AN ERROR IN THE PAGE";
 }
 /* the switch: the hash wins and is remembered; then what was remembered; then the default */
 function deepDecide(hashValue, storedValue, dflt){
@@ -16578,6 +16614,7 @@ function decide(){
   if(decided.run !== "no") return true;
   if(decided.fault !== null) deepOff(decided.fault, "fault");   // loud until he acts
   else offWhy = hv === "off" || sv === "off" ? "switch off" : "default off";
+  if(decided.fault === null && offWhy === "switch off") swMake("quiet", "OFF ON THIS DEVICE");   // (P6-A, A1) his word off: the quiet switch
   return false;
 }
 function save(v){ try{ localStorage.setItem(KEY, v); }catch(_){} }
@@ -16629,6 +16666,7 @@ function goOn(){
   mode = "gl"; offWhy = null;
   rtBoot();                                                       // (P5-2, S7) the return: the store read once, the first compare, the bars and the row
   if(!window.ALMANAC_DESK.frame(true)) throw new Error("the frame did not stand");
+  unhold();                                                       // (P6-A, B3) the hold lets go in the class's task: the marks and the first frame read painted words
   live();                                                         // (P2B-2) the sun live, quiet, the marks and captions
   draw(false, performance.now());
   writeCounts();
@@ -16656,6 +16694,7 @@ function fail(e){
 }
 /* kind "fault": off for this page life, the mark shown; "lost": off until the context is restored */
 function deepOff(reason, kind){
+  unhold();                                                       // (P6-A, B3) every decline and every fault lets the hold go first
   if(raf) cancelAnimationFrame(raf);
   raf = 0; mode = "off"; offWhy = reason;
   watch(false);
@@ -16671,6 +16710,7 @@ function deepOff(reason, kind){
 }
 function mark(reason){
   const sv = byId("shellv");
+  swMake("red", offWord(reason));                                 // (P6-A, A2) the red switch, with or without the pill
   if(!sv) return;
   if(title0 === undefined) title0 = sv.getAttribute("title");
   sv.setAttribute("data-deep-off", reason);
@@ -16680,9 +16720,41 @@ function mark(reason){
 }
 function unmark(){
   const sv = byId("shellv");
+  swDrop();                                                       // (P6-A, A2) the context is back: the red switch goes, with or without the pill
   if(!sv || title0 === undefined) return;
   sv.removeAttribute("data-deep-off");
   if(title0 === null) sv.removeAttribute("title"); else sv.setAttribute("title", title0);
+}
+/* (P6-A, B3) the hold lets go: the head's timer cleared and its class taken off, only when the class stands; it never throws */
+function unhold(){
+  try{ const h = document.documentElement; if(h.classList.contains("deephold")){ clearTimeout(h.__deephold); h.classList.remove("deephold"); } }catch(_){}
+}
+/* (P6-A, A1 A3 A7) THE SWITCH HE CAN TOUCH: one details node, made closed as #stage's last child, kept in swEl and dropped
+   through it (never looked up by its id); making one drops any that stands. Every node's id begins deepswitch, none has a class */
+let swEl = null;
+function swMake(kind, line){
+  swDrop();
+  const st = byId("stage"); if(!st) return;
+  const mk = (tag, id, text) => { const n = document.createElement(tag); n.id = id; if(text) n.textContent = text;
+    if(tag === "button") n.setAttribute("type", "button"); return n; };
+  const red = kind === "red", d = mk("details", "deepswitch"), p = mk("div", "deepswitch-p");
+  d.setAttribute("data-kind", kind);
+  d.appendChild(mk("summary", "deepswitch-s", red ? "DEEP FIELD STOPPED" : "DEEP FIELD"));
+  p.appendChild(mk("p", "deepswitch-l", line));
+  p.appendChild(mk("button", "deepswitch-on", red ? "TRY AGAIN" : "TURN IT ON"));
+  if(red) p.appendChild(mk("button", "deepswitch-keep", "KEEP CLASSIC"));
+  d.appendChild(p);
+  d.addEventListener("click", guard(switchTap));
+  st.appendChild(d); swEl = d;
+}
+function swDrop(){ if(swEl){ swEl.remove(); swEl = null; } }
+/* (P6-A, A5) his tap: TURN IT ON and TRY AGAIN store his word (cuts kept), KEEP CLASSIC stores off; then the address forgets
+   its deep= word and the desk loads again. A tap anywhere else does nothing (the summary opens and folds by itself) */
+function switchTap(e){
+  const t = e.target && e.target.closest && e.target.closest("#deepswitch-on,#deepswitch-keep"); if(!t) return;
+  save(t.id === "deepswitch-keep" ? "off" : decided.cuts ? "cuts" : "on");
+  bare();
+  location.reload();
 }
 /* a lost context: the class off at once; marked if it is not back in 5 s; a second loss in 10 minutes is final */
 function lost(){
@@ -18249,7 +18321,12 @@ function classic(){
   final = true;
   deepOff("switch off");
   if(gl && !gl.isContextLost()) scene.dispose();
-  /* the address forgets its #deep=on (a reload would turn it on again); the rest of the hash stays as it was */
+  swMake("quiet", "OFF ON THIS DEVICE");                          // (P6-A, A1) his word off: the quiet switch, in this page life
+  bare();
+}
+/* (P6-A, A5: classic()'s own two lines, moved whole) the address forgets its #deep=on (a reload would turn it on again); the
+   rest of the hash stays as it was */
+function bare(){
   const h0 = location.hash, h1 = h0.replace(/(^#|&)deep=(?:off|on|cuts)(?=&|$)/, "$1").replace(/&&/, "&").replace(/^#&/, "#").replace(/&$/, "");
   if(h1 !== h0) history.replaceState(history.state, "", location.pathname + location.search + (h1 === "#" ? "" : h1));
 }
