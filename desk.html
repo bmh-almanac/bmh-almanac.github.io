@@ -4029,7 +4029,9 @@ function deepLine(){
    itself moves the same way on a resize). So the frame keeps what it found: the field's height and
    every world's seat and ball. OFF puts exactly that back while nothing glides, gives the glides
    back, and runs layout() only if today's page would have re-cast the worlds (layout() ran: a
-   resize, a room, the constellation) or he is in a room. A paint while the class stood is not
+   resize, a room, the constellation), or he is in a room, or (P6-M) the card is taller than when the
+   frame took its seats: it grew while the class stood, and the kept seats are of a desk that no
+   longer exists. A paint while the class stood is not
    replayed: on a crowded phone separate() is a two-state cycle (360x780: 101 px balls and no clash,
    118 px and one clash), and today's page rests on the clear one only because of how its paints
    fall in time; one call here would land on the other. Today's next paint (the refresh) settles any
@@ -4039,6 +4041,7 @@ function deepLine(){
    class held still (the masthead's padding, the card's transform) lands at once. Returns whether
    the class stands. */
 let DEEP_HOME = null, DEEP_RO = null;
+function deepCard(){ const c = $("consider"); return c && !c.hidden ? c.offsetHeight : 0; }   // (P6-M, card #599) the card's own height, read with today's styles
 function deepFrame(on){
   on = !!on;
   if(on !== deepOn()){
@@ -4048,7 +4051,7 @@ function deepFrame(on){
     still.forEach(e => { e.style.transition = "none"; });
     let home = null;
     if(on){
-      DEEP_HOME = { doors: [[cue, cue.parentNode, cue.nextSibling], [sv, sv.parentNode, sv.nextSibling]], laid: false,
+      DEEP_HOME = { doors: [[cue, cue.parentNode, cue.nextSibling], [sv, sv.parentNode, sv.nextSibling]], laid: false, card: deepCard(),
         field: field.style.height, seats: D.map(o => [o.el.style.left, o.el.style.top, ball(o).style.width, ball(o).style.height]) };
       DEEP_HOME.paper = PAPER();   // (P2B-1) the lamp as the class found it (dust() waits under the class)
       bc.add("deep"); $("consider").append(cue);
@@ -4080,6 +4083,7 @@ function deepFrame(on){
       stage.classList.add("entered"); layout(); }
     if(still.length){ void host.offsetWidth; still.forEach(e => e.style.removeProperty("transition")); }
     if(relay){ void host.offsetWidth; stage.classList.remove("entered"); }
+    if(!on && home && !home.laid && !SYS && !stage.classList.contains("entered") && deepCard() > home.card) home.laid = true;   // (P6-M) the card grew under the class: the snapshot counts as laid
     if(on || (home && (home.laid || stage.classList.contains("entered")))) layout();
     else if(home) layoutSys();
     if(on){ DEEP_HOME.laid = false; deepWatch(true); }   // the frame's own layout() is not a re-cast
